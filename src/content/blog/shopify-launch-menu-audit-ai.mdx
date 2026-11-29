@@ -1,0 +1,63 @@
+---
+title: "Use AI to Review a Shopify Launch Menu Before Editing It"
+excerpt: "Turn a menu export or manual link list into a task-based review, then verify labels and destinations on the storefront."
+date: "2026-11-28"
+category: "Ecommerce"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "learn"
+topics: ["start-a-store", "ai-commerce"]
+tags: ["Shopify", "Launch decisions", "Merchant AI"]
+image: "/images/editorial/shopify-launch-menu-audit-ai.png"
+imageAlt: "Review the buyer path: Find: Product category is clear; Decide: Delivery and product details; Get help: Contact and return route."
+---
+
+Examples and worksheets are original editorial planning aids, not observed merchant results. Sources checked November 28, 2026.
+
+![Review the buyer path: Find: Product category is clear; Decide: Delivery and product details; Get help: Contact and return route.](/images/editorial/shopify-launch-menu-audit-ai.png)
+
+*Original AdsX explanatory illustration.*
+
+Before asking AI to redesign your Shopify navigation, write down three things a first-time shopper needs to do: find a relevant product, understand the buying conditions, and get help. Review the existing menu against those tasks. More menu items do not necessarily make a small catalog easier to shop.
+
+This is a read-only planning workflow. It does not require Sidekick access, theme code, Flow, or an externally hosted app. You can use an AI assistant to critique a non-sensitive list, then make approved changes in Shopify yourself.
+
+## Build a small link inventory
+
+Copy each visible menu label and destination into a table. Include the main menu, footer, and any mobile-only links. Mark whether the destination is a product, collection, information page, or external website.
+
+For a hypothetical six-product tea shop, labels such as “Our world” and “Discover” may hide the difference between products and brand information. A clearer proposal could use “Shop tea,” “Delivery,” and “Contact.” That is an editorial example, not a measured conversion result.
+
+| Current label | Destination | Review question |
+| --- | --- | --- |
+| Discover | Product collection | Would a new visitor know this means shop? |
+| Information | Mixed policy page | Which question does it answer? |
+| Contact | Contact page | Does the form actually reach us? |
+
+Shopify recommends descriptive link text in its [site structure guidance](https://help.shopify.com/en/manual/promoting-marketing/seo/optimize-site). Treat clarity as the objective; do not promise ranking gains from renaming a menu.
+
+## Give the model a bounded task
+
+This prompt is **untested**:
+
+```text
+Review this Shopify menu for a first-time shopper.
+For each link, identify the task it supports and any ambiguous label.
+Suggest clearer labels without inventing products, policies, or pages.
+Keep the supplied URLs unchanged. Put missing information in a question
+list. Do not claim that you opened or tested any destination.
+[Paste labels, destination URLs, and short page summaries.]
+```
+
+A useful answer should identify uncertainty. If the assistant proposes “Free returns” but your input never established that policy, reject the suggestion. A navigation label is a customer-facing claim.
+
+## Apply a small set of changes
+
+Use Shopify's [menu editing instructions](https://help.shopify.com/en/manual/online-store/menus-and-links/editing-menus). Check that the theme uses the menu you changed. Changing a menu label does not rewrite the destination page or make an unavailable product purchasable.
+
+Review desktop and mobile separately. Open dropdowns with a keyboard, follow each changed link, and check the back path. Verify the [contact form](/blog/shopify-contact-form-launch-test) and delivery information instead of only checking that their pages load.
+
+## Keep a record that can be measured
+
+Save the old labels, new labels, date, and reason. Avoid changing the entire navigation repeatedly while trying to interpret a small amount of traffic. If analytics are available, compare relevant navigation use and downstream shopping behavior over a suitable period, while accounting for traffic mix.
+
+For an unopened store, link this task to the wider [Start a Shopify Store checklist](/start-a-shopify-store). A launch menu is finished when customers can complete the important tasks, not when an AI assistant has generated the maximum number of categories.

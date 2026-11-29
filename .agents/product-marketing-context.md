@@ -54,3 +54,8 @@ Dennis approved the eight-article Whop Ads cluster on October 4, and it is publi
 On October 4, Dennis requested broad Whop coverage for specific service businesses and solopreneurs, including HVAC, auto detailing, nails, hair, esthetics, brows, and lashes. The resulting 24-guide batch is tracked in `docs/growth/publication-2026-10-04-whop-services.json`. Explain which documented payment/booking features fit the service and which specialist operations still need another tool. Do not imply universal industry approval or unverified field-service, salon, medical-record, routing, or session-credit functionality.
 
 Dennis also prioritized minimum infrastructure cost with good performance. Follow `docs/growth/deployment-cost-controls.md`; batch publishing and avoid documentation-only rebuilds. Keep precise billing/account reports private. Measure actual savings rather than extrapolating a partial month's usage into a guaranteed reduction.
+
+
+## November 28 outcome-led expansion
+
+Dennis sets a combined minimum goal of $1,000 per month from Shopify affiliate signups and Whop partners. Report each provider and pending, approved, reversed, and paid outcomes separately; this supersedes the earlier statement that no combined target exists. Continue daily publishing informed by the private weekly article-outcome report, with optional article-attributed newsletter CTAs. A separate requested expansion of three guides and ten supporting posts is tracked in docs/growth/publication-2026-11-28-outcome-expansion.json; it does not change the daily minimum. Preserve quality, distinct intent, primary-source verification, and live release checks.
