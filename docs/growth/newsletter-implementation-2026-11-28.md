@@ -1,6 +1,6 @@
 # Newsletter implementation — November 28, 2026
 
-Status: prepared, not activated. The production database credential fails authentication. Its endpoint has not been located in the available Neon workspaces. Do not replace the main database with an unrelated project or enable acquisition until the correct connection is verified.
+Status: live and verified. PR #198 merged as dd4ffea3631558866cbc928d67b70386b36581d9; production deployment dpl_931CdbZkLWrKq8uVgYWSVTKMU8Tg is ready. A dedicated free Neon project stores only newsletter records through production-only NEWSLETTER_DATABASE_URL. The legacy DATABASE_URL remains untouched. No campaign or nurture sending was enabled.
 
 ## Acquisition behavior
 
@@ -14,11 +14,11 @@ Confirmation/unsubscribe pages disable analytics and speed-insight components an
 
 ## Release gate
 
-1. Identify and verify the existing AdsX Neon project and working TLS connection; update Vercel DATABASE_URL without exposing its value.
-2. Apply scripts/newsletter-migrate.mjs using the authorized database. This adds separate adsx_newsletter_* tables without replacing existing tables.
-3. Configure Resend webhook /api/newsletter/webhook for email.delivered, email.bounced, email.complained and email.suppressed; securely save RESEND_NEWSLETTER_WEBHOOK_SECRET.
-4. Deploy with acquisition disabled, verify database readiness, then enable NEWSLETTER_ENABLED for production and redeploy.
-5. Use one controlled owner-address opt-in: verify delivered confirmation, pending-to-active transition, source attribution, visible unsubscribe, one-click unsubscribe and suppression webhook. No campaign sending is authorized.
+1. Completed: create a dedicated free newsletter Neon project and save NEWSLETTER_DATABASE_URL, leaving the legacy DATABASE_URL untouched.
+2. Completed: apply the additive adsx_newsletter_* schema to the empty newsletter database; Neon confirmed all statements succeeded.
+3. Completed: configure the four-event Resend webhook /api/newsletter/webhook and production-only RESEND_NEWSLETTER_WEBHOOK_SECRET.
+4. Completed: production deployment with NEWSLETTER_ENABLED=true and separate newsletter storage.
+5. Completed: one controlled owner-address signup, Resend delivery, signed delivery webhook, source and consent persistence, pending → active → unsubscribed transitions, and visible unsubscribe. The test record remains unsubscribed and is excluded from audience growth. One-click POST and suppression handling passed local tests; no live bounce or complaint was manufactured. No campaign was sent.
 6. Only count confirmed active records as subscribers. Separate page visits, signup attempts, confirmations, active subscribers and affiliate outcomes.
 
 ## Verification performed
@@ -28,3 +28,7 @@ Production build and TypeScript checks passed. Local PostgreSQL tests verify val
 ## Operational notes
 
 Keep the sending budget below the existing free Resend allowance. Monitor failed deliveries; do not count accepted API requests as delivered messages. Prune expired rate-limit rows periodically. Before any campaigns, confirm cadence and sender details with Dennis, implement the campaign-specific eligibility query (status=active), and honor suppressed/unsubscribed rows and unsubscribe headers. Campaigns remain out of scope.
+
+## Live acceptance evidence
+
+/newsletter returns the working form. The prompt library links to /newsletter?source=prompt-library and remains ungated. Production mobile layout checked at 390px. A controlled confirmation email was accepted and marked delivered by Resend; the database independently recorded delivered status through the signed webhook. Confirmation and unsubscribe each returned success and changed the production row as expected. Production active audience after the test: zero; the owner QA record is unsubscribed. Private recipient/token evidence remains outside the public repository.
