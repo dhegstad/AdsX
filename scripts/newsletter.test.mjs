@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import pg from 'pg';
+import {createNewsletter,normalizeSignup,hash} from '../src/lib/newsletter/core.mjs';
+const url=process.env.NEWSLETTER_TEST_DATABASE_URL;
+test('signup validation excludes missing consent, malformed email and unsafe source',()=>{
+ assert.equal(normalizeSignup({email:'a@b.com',consent:false}),null);
+ assert.equal(normalizeSignup({email:'a\nb@c.com',consent:true}),null);
+ assert.deepEqual(normalizeSignup({email:' A@B.com ',consent:true,source:'https://evil.test'}),{email:'a@b.com',source:'/newsletter',trap:false});
+});
+test('database subscription lifecycle and abuse controls',{skip:!url},async()=>{
+ const pool=new pg.Pool({connectionString:url});const sent=[];
+ try {
+ await pool.query(fs.readFileSync(new URL('../src/lib/newsletter/schema.sql',import.meta.url),'utf8'));
+ await pool.query('TRUNCATE adsx_newsletter_subscribers,adsx_newsletter_limits');
+ const service=createNewsletter({pool,from:'AdsX <newsletter@adsx.com>',send:async(payload)=>{sent.push(payload);return {data:{id:'test'}};}});
+ const input={email:'qa@example.com',consent:true,source:'/resources/shopify-merchant-prompt-library'};
+ assert.equal(await service.subscribe(input,'test-ip'),'accepted');
+ let row=(await pool.query('SELECT * FROM adsx_newsletter_subscribers')).rows[0];
+ assert.equal(row.status,'pending');assert.equal(row.source_path,input.source);assert.equal(row.delivery_status,'sent');
+ const confirmToken=sent[0].text.match(/confirm\?token=([a-f0-9]+)/)[1];const unsubscribeToken=sent[0].text.match(/unsubscribe\?token=([a-f0-9]+)/)[1];
+ assert.equal(row.confirmation_hash,hash(confirmToken));assert.equal(row.unsubscribe_hash,hash(unsubscribeToken));
+ await Promise.all([service.subscribe(input,'test-ip'),service.subscribe(input,'test-ip')]);assert.equal(sent.length,1);
+ assert.equal(await service.confirm('bad'),false);assert.equal(await service.confirm('0'.repeat(64)),false);
+ await pool.query("UPDATE adsx_newsletter_subscribers SET confirmation_expires=now()-interval '1 hour'");
+ assert.equal(await service.confirm(confirmToken),false);
+ await pool.query("UPDATE adsx_newsletter_subscribers SET confirmation_expires=now()+interval '1 hour'");
+ assert.equal(await service.confirm(confirmToken),true);assert.equal(await service.confirm(confirmToken),true);
+ assert.equal(await service.unsubscribe(unsubscribeToken),true);assert.equal(await service.unsubscribe(unsubscribeToken),true);
+ assert.equal(await service.confirm(confirmToken),false);
+ row=(await pool.query('SELECT * FROM adsx_newsletter_subscribers')).rows[0];assert.equal(row.status,'unsubscribed');
+ await pool.query("UPDATE adsx_newsletter_subscribers SET last_requested_at=now()-interval '2 hours'");
+ await service.subscribe(input,'new-ip');assert.equal(sent.length,2);assert.equal((await pool.query('SELECT status FROM adsx_newsletter_subscribers')).rows[0].status,'pending');
+ const failed=createNewsletter({pool,from:'test',send:async()=>({error:{message:'fail'}})});
+ await failed.subscribe({email:'failed@example.com',consent:true},'failure-ip');
+ row=(await pool.query("SELECT * FROM adsx_newsletter_subscribers WHERE email='failed@example.com'")).rows[0];assert.equal(row.status,'pending');assert.equal(row.delivery_status,'failed');
+ await pool.query("UPDATE adsx_newsletter_subscribers SET status='suppressed',last_requested_at=now()-interval '2 hours' WHERE email='qa@example.com'");
+ await service.subscribe(input,'other-ip');assert.equal(sent.length,2);
+ assert.equal(await service.subscribe({...input,email:'trap@example.com',website:'spam'},'trap-ip'),'accepted');assert.equal(sent.length,2);
+ for(let i=0;i<5;i++)await service.subscribe({email:`limit${i}@example.com`,consent:true},'limit-ip');
+ assert.equal(await service.subscribe({email:'limit6@example.com',consent:true},'limit-ip'),'limited');
+ assert.equal(sent.length,7);
+ await pool.query("UPDATE adsx_newsletter_subscribers SET provider_message_id='message-unique' WHERE email='failed@example.com'");
+ await service.delivery({type:'email.complained',data:{email_id:'unrelated'}});
+ assert.equal((await pool.query("SELECT status FROM adsx_newsletter_subscribers WHERE email='failed@example.com'")).rows[0].status,'pending');
+ await service.delivery({type:'email.complained',data:{email_id:'message-unique'}});
+ await service.delivery({type:'email.delivered',data:{email_id:'message-unique'}});
+ assert.equal((await pool.query("SELECT status FROM adsx_newsletter_subscribers WHERE email='failed@example.com'")).rows[0].status,'suppressed');
+ } finally {await pool.end();}
+});
