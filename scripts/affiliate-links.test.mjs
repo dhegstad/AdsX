@@ -98,7 +98,7 @@ test('affiliate navigation does not depend on a browser or GA4 being available',
     const events = [];
     globalThis.window.gtag = (...args) => events.push(args);
     trackAffiliateClick(tags);
-    assert.deepEqual(events, [['event', 'affiliate_click', { post_slug: tags.slug, placement: tags.placement }]]);
+    assert.deepEqual(events, [['event', 'affiliate_click', { provider: 'shopify', post_slug: tags.slug, placement: tags.placement }]]);
   } finally {
     delete globalThis.window;
   }

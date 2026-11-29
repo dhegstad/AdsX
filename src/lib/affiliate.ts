@@ -115,6 +115,7 @@ export function trackAffiliateClick(opts: AffiliateTagOptions): void {
     window as unknown as { gtag?: (...args: unknown[]) => void }
   ).gtag;
   gtag?.("event", "affiliate_click", {
+    provider: "shopify",
     post_slug: opts.slug,
     placement: opts.placement,
   });
