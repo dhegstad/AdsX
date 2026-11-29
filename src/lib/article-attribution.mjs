@@ -1,3 +1,4 @@
+import {guideConversion} from './guide-conversions.mjs';
 import {publishedArticleSlugs} from './newsletter/published-articles.mjs';
 const bridges = new Set(['/is-shopify-right-for-you','/topics/start-a-store','/start-a-shopify-store','/shopify-free-trial-deal','/tools/shopify-startup-cost-calculator','/resources/shopify-launch-checklist']);
 export function sourceArticle(pathname, query = '') {
@@ -22,5 +23,8 @@ export function assistedAffiliateHref(href, article) {
   // Never carry a copied article's stale assist into a different visit.
   for (const key of [...url.searchParams.keys()]) if (/^subid3$/i.test(key)) url.searchParams.delete(key);
   if (publishedArticleSlugs.has(article)) url.searchParams.set('subId3', article);
+  const change=guideConversion(article);
+  for(const key of [...url.searchParams.keys()])if(/^sharedid$/i.test(key) && (change || url.searchParams.get(key)?.startsWith('cro-')))url.searchParams.delete(key);
+  if(change)url.searchParams.set('sharedId',change.id);
   return url.toString();
 }

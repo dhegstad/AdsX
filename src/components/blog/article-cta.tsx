@@ -1,10 +1,13 @@
 "use client";
 
+import {guideConversion} from '@/lib/guide-conversions.mjs';
+import {GuideConversionCTA} from './guide-conversion-cta';
 import Link from "@/components/article-aware-link";
 import { AffiliateCTA } from "./affiliate-cta";
 import type { ContentIntent } from "@/lib/publication";
 
 export function ArticleCTA({ slug, intent, placement }: { slug: string; intent: ContentIntent; placement: "cta-top" | "cta-mid" | "cta-footer" }) {
+  if (guideConversion(slug)) return <GuideConversionCTA slug={slug} placement={placement}/>;
   if (intent === "affiliate") return <AffiliateCTA slug={slug} placement={placement} variant={placement === "cta-top" ? "compact" : "full"} />;
   if (placement !== "cta-footer") return null;
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import {guideConversion} from '@/lib/guide-conversions.mjs';
 import Link from "@/components/article-aware-link";
 import {articleJourneyHref} from '@/lib/article-attribution.mjs';
 import ReactMarkdown from "react-markdown";
@@ -638,6 +639,7 @@ export function BrutalistBlogPostContent({ post, slug, relatedPosts, relatedPage
               )}
             </article>
             <NewsletterArticleCTA slug={slug} />
+            {guideConversion(slug) && <ArticleCTA slug={slug} intent={intent} placement="cta-footer" />}
           </div>
         </div>
       </div>
@@ -791,7 +793,7 @@ export function BrutalistBlogPostContent({ post, slug, relatedPosts, relatedPage
 
       {/* Closing CTA — tracked Shopify signup (replaces the legacy agency CTA). */}
       <div className="p-6 md:p-10">
-        <ArticleCTA slug={slug} intent={intent} placement="cta-footer" />
+        {!guideConversion(slug) && <ArticleCTA slug={slug} intent={intent} placement="cta-footer" />}
       </div>
     </BrutalistLayout>
   );
