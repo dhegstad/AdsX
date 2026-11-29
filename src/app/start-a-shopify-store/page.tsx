@@ -205,6 +205,9 @@ export default function StartAShopifyStorePage() {
       ]}
       relatedTitle="Keep reading"
       related={[
+        { title: "Monthly vs annual billing", href: "/blog/shopify-monthly-vs-annual-billing-launch" },
+        { title: "Check your store currency", href: "/blog/shopify-store-currency-before-first-sale" },
+        { title: "Launch one-of-a-kind inventory", href: "/blog/shopify-one-of-a-kind-inventory-launch" },
         { title: "Move craft-fair sales online", href: "/blog/shopify-craft-fair-to-online-store" },
         { title: "Choose payment capture", href: "/blog/shopify-manual-vs-automatic-payment-capture" },
         { title: "Choose your first launch market", href: "/blog/shopify-domestic-vs-international-launch" },

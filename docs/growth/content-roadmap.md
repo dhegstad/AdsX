@@ -393,3 +393,7 @@ Published schedule time-zone review, mobile banner crop review, and shared metao
 ## November 28 progress
 
 Published Flow Get-data coverage, translation source-change maintenance and TinySEO versus Crush costs. Library now has 110 prompts. Researched candidates: changing a default store language and preserving translations, plus localized URL-slug change review, using [official language management documentation](https://help.shopify.com/en/manual/international/languages/manage-languages). The documentation describes destructive default-language effects and localized URL behavior; check existing migration and redirect guides before selecting a distinct new intent. Keep recently published comparisons stable. TinySEO partner enrollment remains a separate account/terms task, not a monetization result.
+
+## November 28 outcome-led launch decisions
+
+Prepared monthly-versus-annual billing, pre-launch store currency and quantity-one inventory guides; see publication-2026-11-28-launch-decisions.json for actual release status. These support prospective merchants with distinct commitment, price and availability decisions. Keep recent commercial refreshes stable. Use the next completed weekly outcome report to choose follow-ups; do not infer subscriber success from a newly published CTA. The existing researched language-management candidates remain available only when they meet a distinct reader need.
