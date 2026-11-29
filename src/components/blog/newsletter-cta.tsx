@@ -1,4 +1,5 @@
 'use client';
+import {guideConversion} from '@/lib/guide-conversions.mjs';
 import Link from 'next/link';
 import {articleNewsletterSources,newsletterArticleHref} from '@/lib/newsletter/sources.mjs';
 const copy:Record<string,{title:string;body:string}>={
@@ -7,14 +8,17 @@ const copy:Record<string,{title:string;body:string}>={
   growth:{title:'Keep improving your store',body:'Get practical Shopify growth workflows, app decisions, and useful AI prompts by email.'},
   ai:{title:'Put Shopify and AI ideas to work',body:'Get practical merchant prompts, theme workflows, and app-cost decisions by email.'},
 };
-export function NewsletterArticleCTA({slug}:{slug:string}){
+export function NewsletterArticleCTA({slug,placement='article-end'}:{slug:string;placement?:'article-end'|'article-mid'}){
+  const change=guideConversion(slug);
+  if(change && placement==='article-end')return null;
   const href=newsletterArticleHref(slug);if(!href)return null;
-  const item=copy[articleNewsletterSources[slug as keyof typeof articleNewsletterSources]] || copy.growth;
+  const base=copy[articleNewsletterSources[slug as keyof typeof articleNewsletterSources]] || copy.growth;
+  const item=change?{title:change.newsletterTitle,body:change.newsletterBody}:base;
   return <aside aria-label="Optional AdsX newsletter" className="my-10 border border-[#333] bg-[#111] p-6 rounded">
     <h2 className="text-xl text-[#EAEAEA] mb-3">{item.title}</h2>
     <p className="text-[#bbb] mb-4">{item.body} Confirm your email to join; unsubscribe anytime.</p>
     <Link href={href} className="inline-flex px-5 py-3 bg-[#10b981] text-black font-semibold rounded" onClick={()=>{
-      (window as unknown as {gtag?:(...args:unknown[])=>void}).gtag?.('event','newsletter_cta_click',{post_slug:slug,placement:'article-end'});
+      (window as unknown as {gtag?:(...args:unknown[])=>void}).gtag?.('event','newsletter_cta_click',{post_slug:slug,placement,change_id:change?.id||'baseline'});
     }}>Join the AdsX newsletter</Link>
     <p className="mt-3 text-sm text-[#aaa]">Optional. Our guides and prompt library remain free without subscribing.</p>
   </aside>;
