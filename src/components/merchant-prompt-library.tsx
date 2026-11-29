@@ -20,7 +20,7 @@ export function MerchantPromptLibrary() {
       <p className="text-[#bbb] mb-4"><strong>Bring:</strong> {p.inputs}</p>
       <blockquote className="border-l-2 border-[#10b981] pl-4 text-lg leading-relaxed whitespace-pre-wrap">{p.prompt}</blockquote>
       <button type="button" className="border border-[#10b981] px-4 py-2 my-5 hover:bg-[#10b981]/10" aria-label={`Copy prompt: ${p.title}`} onClick={async()=>{try{await navigator.clipboard.writeText(p.prompt);setMessage(`Copied: ${p.title}`);}catch{setMessage("Copy was unavailable. Select and copy the visible prompt text.");}}}>Copy prompt</button>
-      <p className="text-[#bbb]"><strong>Expected output:</strong> {p.output}</p><p className="text-[#bbb] mt-3"><strong>Review:</strong> {p.review}</p><p className="text-sm text-[#888] mt-4">{p.status}</p>{"guide" in p && p.guide && <Link href={p.guide} className="inline-block mt-4 text-[#10b981] underline">Read the guide and savings assumptions →</Link>}
+      <p className="text-[#bbb]"><strong>Expected output:</strong> {p.output}</p><p className="text-[#bbb] mt-3"><strong>Review:</strong> {p.review}</p><p className="text-sm text-[#888] mt-4">{p.status}</p>{"guide" in p && p.guide && <Link href={p.guide} className="inline-block mt-4 text-[#10b981] underline">Read the related guide →</Link>}
     </article>)}</div>
   </section>;
 }
