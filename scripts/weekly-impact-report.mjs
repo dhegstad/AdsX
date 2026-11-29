@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import {affiliateOutcomes} from './article-outcomes-lib.mjs';
+const [start,end,previousStart]=process.argv.slice(2);
+if([start,end,previousStart].some(x=>!x||!/(Z|[+-]\d\d:\d\d)$/.test(x)||!Number.isFinite(Date.parse(x)))||!(Date.parse(previousStart)<Date.parse(start)&&Date.parse(start)<Date.parse(end)))throw new Error('Pass explicit START END PREVIOUS_START ISO timestamps, respecting Chicago week boundaries.');
+const root='.local-audits/reporting/impact-data';
+const snapshot=JSON.parse(fs.readFileSync(`${root}/latest.json`,'utf8'));
+const actions=JSON.parse(fs.readFileSync(`${snapshot.dir}/actions.json`,'utf8'));
+const shopify=actions.filter(a=>String(a.CampaignId)==='13624');
+const window=(from,to)=>affiliateOutcomes(shopify.filter(a=>Date.parse(a.EventDate)>=Date.parse(from)&&Date.parse(a.EventDate)<Date.parse(to)));
+const report={generatedAt:new Date().toISOString(),provider:'impact-shopify',programId:'13624',snapshot:{start:snapshot.startDate,end:snapshot.endDate,pulledAt:snapshot.pulledAt},period:{start,endExclusive:end},previousPeriod:{start:previousStart,endExclusive:start},current:window(start,end),previous:window(previousStart,start),lookback:affiliateOutcomes(shopify),invalidEventDates:shopify.filter(a=>!Number.isFinite(Date.parse(a.EventDate))).length,excludedOtherPrograms:actions.length-shopify.length,notes:['Amounts are action payouts at extraction time, not cash payments.','Only Full Price Shop is treated as a new qualifying shop; trial and retention events stay separate.','Action states can mature after the event week; compare dated snapshots.','Missing article IDs remain unattributed. Payment attribution requires separate settlement evidence.','This is Impact only; subscriber and organic results must be joined with their own dated sources.']};
+const folder='.local-audits/reporting/weekly';fs.mkdirSync(folder,{recursive:true,mode:0o700});
+const name=`${start.slice(0,10)}-impact.json`;fs.writeFileSync(`${folder}/${name}`,JSON.stringify(report,null,2)+'\n',{mode:0o600});console.log(`Saved private weekly Impact report: ${folder}/${name}`);

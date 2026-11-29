@@ -25,16 +25,17 @@ export function loadCredentials() {
   let account_sid = process.env.IMPACT_ACCOUNT_SID;
   let auth_token = process.env.IMPACT_AUTH_TOKEN;
   let source = "env";
-  if ((!account_sid || !auth_token) && fs.existsSync("impact-auth.json")) {
+  const authFile = process.env.IMPACT_AUTH_FILE || (fs.existsSync(".local-audits/reporting/credentials/impact-auth.json") ? ".local-audits/reporting/credentials/impact-auth.json" : "impact-auth.json");
+  if ((!account_sid || !auth_token) && fs.existsSync(authFile)) {
     let j;
     try {
-      j = JSON.parse(fs.readFileSync("impact-auth.json", "utf8"));
+      j = JSON.parse(fs.readFileSync(authFile, "utf8"));
     } catch {
       throw new Error("impact-auth.json is not valid JSON.");
     }
     account_sid = account_sid || j.account_sid || j.AccountSid || j.accountSid;
     auth_token = auth_token || j.auth_token || j.AuthToken || j.authToken;
-    source = "impact-auth.json";
+    source = "private credential file";
   }
   if (!account_sid || !auth_token) return null; // caller decides: skip vs. fail
   return { account_sid, auth_token, source };
