@@ -7,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import Image from "next/image";
 import { getBlogDisplayImage } from "@/lib/blog-display-image";
 import { BrutalistLayout } from "@/components/brutalist-layout";
+import { NewsletterArticleCTA } from "@/components/blog/newsletter-cta";
 import { ArticleCTA } from "@/components/blog/article-cta";
 import { getContentIntent, getTopicSlugs, publicationTopics } from "@/lib/publication";
 import type { BlogPost, BlogPostMeta } from "@/lib/blog";
@@ -635,6 +636,7 @@ export function BrutalistBlogPostContent({ post, slug, relatedPosts, relatedPage
                 </ReactMarkdown>
               )}
             </article>
+            <NewsletterArticleCTA slug={slug} />
           </div>
         </div>
       </div>

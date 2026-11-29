@@ -15,7 +15,7 @@ test('database subscription lifecycle and abuse controls',{skip:!url},async()=>{
  await pool.query(fs.readFileSync(new URL('../src/lib/newsletter/schema.sql',import.meta.url),'utf8'));
  await pool.query('TRUNCATE adsx_newsletter_subscribers,adsx_newsletter_limits');
  const service=createNewsletter({pool,from:'AdsX <newsletter@adsx.com>',send:async(payload)=>{sent.push(payload);return {data:{id:'test'}};}});
- const input={email:'qa@example.com',consent:true,source:'/resources/shopify-merchant-prompt-library'};
+ const input={email:'qa@example.com',consent:true,source:'/blog/claude-code-shopify-theme-liquid-build-guide'};
  assert.equal(await service.subscribe(input,'test-ip'),'accepted');
  let row=(await pool.query('SELECT * FROM adsx_newsletter_subscribers')).rows[0];
  assert.equal(row.status,'pending');assert.equal(row.source_path,input.source);assert.equal(row.delivery_status,'sent');
@@ -27,6 +27,7 @@ test('database subscription lifecycle and abuse controls',{skip:!url},async()=>{
  assert.equal(await service.confirm(confirmToken),false);
  await pool.query("UPDATE adsx_newsletter_subscribers SET confirmation_expires=now()+interval '1 hour'");
  assert.equal(await service.confirm(confirmToken),true);assert.equal(await service.confirm(confirmToken),true);
+ row=(await pool.query('SELECT * FROM adsx_newsletter_subscribers')).rows[0];assert.equal(row.status,'active');assert.equal(row.source_path,input.source);
  assert.equal(await service.unsubscribe(unsubscribeToken),true);assert.equal(await service.unsubscribe(unsubscribeToken),true);
  assert.equal(await service.confirm(confirmToken),false);
  row=(await pool.query('SELECT * FROM adsx_newsletter_subscribers')).rows[0];assert.equal(row.status,'unsubscribed');
