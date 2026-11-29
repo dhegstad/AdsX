@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/article-aware-link";
 import { AffiliateCTA } from "./affiliate-cta";
 import type { ContentIntent } from "@/lib/publication";
 

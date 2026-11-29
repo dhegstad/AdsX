@@ -26,7 +26,9 @@
     "test:whop-referral": "node --test scripts/whop-referral.test.mjs",
     "indexnow": "node scripts/indexnow-submit.mjs",
     "test:indexnow": "node --test scripts/indexnow.test.mjs",
-    "test:auth": "node --test scripts/auth-regression.test.mjs"
+    "test:auth": "node --test scripts/auth-regression.test.mjs",
+    "prebuild": "node scripts/generate-article-sources.mjs",
+    "predev": "node scripts/generate-article-sources.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.71.2",

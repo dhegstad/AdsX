@@ -1,5 +1,6 @@
 "use client";
 
+import {articleJourneyHref} from '@/lib/article-attribution.mjs';
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Image from "next/image";
@@ -92,7 +93,7 @@ export function MDXContent({ content, slug }: MDXContentProps) {
         // External links open in new tab
         a: ({ href, children, ...props }) => {
           const isExternal = !!href && /^(https?:)?\/\//i.test(href);
-          const linkHref = href && isExternal ? withShopifyAffiliate(href, { slug, placement: "inline" }) : href;
+          const linkHref = href && isExternal ? withShopifyAffiliate(href, { slug, placement: "inline" }) : href ? articleJourneyHref(href, slug) : href;
           const isAffiliate = !!linkHref && isAffiliateUrl(linkHref);
           return (
             <a

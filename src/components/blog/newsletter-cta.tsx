@@ -9,7 +9,7 @@ const copy:Record<string,{title:string;body:string}>={
 };
 export function NewsletterArticleCTA({slug}:{slug:string}){
   const href=newsletterArticleHref(slug);if(!href)return null;
-  const item=copy[articleNewsletterSources[slug as keyof typeof articleNewsletterSources]];
+  const item=copy[articleNewsletterSources[slug as keyof typeof articleNewsletterSources]] || copy.growth;
   return <aside aria-label="Optional AdsX newsletter" className="my-10 border border-[#333] bg-[#111] p-6 rounded">
     <h2 className="text-xl text-[#EAEAEA] mb-3">{item.title}</h2>
     <p className="text-[#bbb] mb-4">{item.body} Confirm your email to join; unsubscribe anytime.</p>

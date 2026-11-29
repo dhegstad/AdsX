@@ -1,0 +1,26 @@
+import {publishedArticleSlugs} from './newsletter/published-articles.mjs';
+const bridges = new Set(['/is-shopify-right-for-you','/topics/start-a-store','/start-a-shopify-store','/shopify-free-trial-deal','/tools/shopify-startup-cost-calculator','/resources/shopify-launch-checklist']);
+export function sourceArticle(pathname, query = '') {
+  const direct = pathname.startsWith('/blog/') ? pathname.slice(6).replace(/\/$/,'') : '';
+  if (publishedArticleSlugs.has(direct)) return direct;
+  if (!bridges.has(pathname)) return null;
+  const carried = new URLSearchParams(query).get('from_article');
+  return publishedArticleSlugs.has(carried) ? carried : null;
+}
+export function articleJourneyHref(href, article) {
+  if (!publishedArticleSlugs.has(article)) return href;
+  let url; try { url = new URL(href, 'https://www.adsx.com'); } catch { return href; }
+  if (url.origin !== 'https://www.adsx.com') return href;
+  if (url.pathname === '/newsletter') url.searchParams.set('source', article);
+  else if (bridges.has(url.pathname)) url.searchParams.set('from_article', article);
+  else return href;
+  return url.pathname + url.search + url.hash;
+}
+export function assistedAffiliateHref(href, article) {
+  let url; try { url = new URL(href); } catch { return href; }
+  if (url.origin !== 'https://shopify.pxf.io' || url.pathname !== '/c/6318547/3797171/13624') return href;
+  // Never carry a copied article's stale assist into a different visit.
+  for (const key of [...url.searchParams.keys()]) if (/^subid3$/i.test(key)) url.searchParams.delete(key);
+  if (publishedArticleSlugs.has(article)) url.searchParams.set('subId3', article);
+  return url.toString();
+}

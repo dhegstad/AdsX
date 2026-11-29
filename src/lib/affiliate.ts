@@ -1,3 +1,4 @@
+import {assistedAffiliateHref} from './article-attribution.mjs';
 // AdsX's Impact link for the Shopify affiliate program. Keep the publisher,
 // asset and campaign IDs together; changing these can change who gets credit.
 export const SHOPIFY_AFFILIATE_LINK =
@@ -41,14 +42,14 @@ function sanitizeSubId(value: string): string {
 }
 
 // The host page owns its source tags, even when an editor copies a previously
-// tagged link. Preserve brand metadata and all other reporting parameters.
+// tagged link. Preserve brand metadata; rebuild the article assist separately.
 function tagImpactLink(url: URL, opts: AffiliateTagOptions): string {
   for (const key of [...url.searchParams.keys()]) {
     if (/^subid[12]$/i.test(key)) url.searchParams.delete(key);
   }
   url.searchParams.set("subId1", sanitizeSubId(opts.slug));
   url.searchParams.set("subId2", opts.placement);
-  return url.toString();
+  return assistedAffiliateHref(url.toString(), opts.slug);
 }
 
 function shopifyDestination(href: string): string {
