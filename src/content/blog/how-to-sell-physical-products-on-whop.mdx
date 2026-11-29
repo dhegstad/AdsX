@@ -2,6 +2,7 @@
 title: "How to Sell Physical Products on Whop: A Launch Guide"
 excerpt: "Plan your offer, collect fulfillment details, connect order delivery, and check exceptions before selling a physical product through Whop."
 date: "2026-10-04"
+updated: "2026-11-28"
 category: "Guides"
 author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
 intent: "learn"
@@ -13,11 +14,23 @@ imageAlt: "The required information and checks between a paid order and a shippe
 
 To sell a physical product on Whop, choose the native storefront or an appropriate payment-and-fulfillment connection, configure the catalog and price, and define how paid orders will be delivered. Before sharing the checkout publicly, verify that a successful payment produces the correct order and that a failed or refunded payment does not result in an unwanted shipment.
 
-This guide follows Whop’s public documentation as reviewed on October 4, 2026. We have not run a warehouse or test store through this flow. The launch checks below are our recommended acceptance criteria. AdsX may earn a commission from qualifying Whop referrals.
+This guide follows Whop’s public documentation as reviewed on November 28, 2026. We have not run a warehouse or test store through this flow. The launch checks below are our recommended acceptance criteria. AdsX may earn a commission from qualifying Whop referrals.
 
 **Disclosure:** AdsX owner Dennis Hegstad is employed at Whop. This article is published by AdsX. See our [editorial policy](/editorial-policy) for our relationships and research standards.
 
 ![A physical order needs a product identifier, quantity, address, payment reference, and one fulfillment handoff.](/images/whop/physical-product-handoff.png)
+
+## Choose your starting route
+
+| Your starting point | What to evaluate | What must be established before launch |
+| --- | --- | --- |
+| A new business with one physical offer | A hosted Whop website and product | How the selected item, quantity and address reach fulfillment |
+| An existing Shopify operation | Whop checkout with the advertised Shopify connection | Exact product mapping, inventory ownership and exception handling |
+| An external website or custom fulfillment system | Checkout plus a documented integration | Delivery of payment events, duplicate protection and reconciliation |
+
+Whop's current [Blueprints guide](https://whop.com/blog/whop-blueprints/) describes AI website creation, templates and other website setup paths. Its [physical-products page](https://whop.com/network/solutions/physical-products/) advertises Shopify order syncing. Its [DTC documentation](https://docs.whop.com/supported-business-models/dtc-ecommerce) separately describes a webhook-based fulfillment route. Those sources describe different setups; they do not prove that every warehouse or Shopify configuration works without additional setup.
+
+If your intended route is documented and the product fits, [create your Whop business through our referral link](https://whop.com/start/?code=YDMPYR), then verify the checks below before accepting customer orders. Creating an account is the beginning of the launch process.
 
 ## 1. Start with an offer you can describe precisely
 
@@ -72,6 +85,14 @@ Use the platform’s supported testing process for your integration. Where a rea
 Verify a normal order, an unavailable option, a failed payment, a duplicate event, an invalid address, and a cancellation before dispatch. Confirm which messages the customer receives and where they can find support. Keep operational order messages separate from optional marketing consent.
 
 The free [Whop launch checklist](/resources/whop-launch-checklist) gives you a place to track these checks. The [checkout-link guide](/blog/whop-checkout-links-guide) covers the payment settings; the [fee guide](/blog/whop-fees-ecommerce) helps you model what remains after costs.
+
+## Complete the first-order handoff
+
+Keep a simple launch record with the offer URL, product/variant identifiers, fulfillment owner, support contact and the evidence for each check. Move through four states: configured, checked, ready to accept orders, and reconciled after an actual order. Do not mark a state complete because a website has been generated.
+
+For the hypothetical mug launch, inspect the blue mug's title, price and quantity, confirm the delivery charge and address fields, and verify how the fulfillment owner receives a paid order. Follow the supported test procedure; do not create fake sales or assume a refund returns every fee. Once an actual customer order arrives, compare the payment, shipment and customer notification before expanding the offer.
+
+If something fails, record the missing field or event and the responsible system. A screenshot of a successful checkout does not establish that the parcel can be shipped. The [ungated launch checklist](/resources/whop-launch-checklist) can organize the work; it does not require a newsletter signup.
 
 ## When is Whop a sensible first step?
 
