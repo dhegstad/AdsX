@@ -1,3 +1,4 @@
+import {ArticleAttribution} from '@/components/article-attribution';
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
@@ -118,6 +119,7 @@ export default function RootLayout({
         <ThemeProvider>
           {children}
         </ThemeProvider>
+        <ArticleAttribution />
         <PrivateAwareSpeedInsights />
       </body>
     </html>

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/article-aware-link";
 import { ReactNode, useState } from "react";
 
 interface BrutalistLayoutProps {

@@ -2,12 +2,12 @@ export function articleId(source){
  if(typeof source!=='string'||!source)return '(unattributed)';
  return source.startsWith('/blog/')?source.slice(6):source;
 }
-export function affiliateOutcomes(actions){
+export function affiliateOutcomes(actions, sourceField = 'SubId1'){
  const groups=new Map();const seen=new Set();
  for(const action of actions){
   const id=action.Id||action.ActionId;
   if(id&&seen.has(id))continue;if(id)seen.add(id);
-  const article=articleId(action.SubId1);
+  const article=articleId(action[sourceField]);
   const event=action.ActionTrackerName||action.EventTypeName||action.ActionTracker?.Name||'(event unspecified)';
   const state=String(action.State||action.Status||'UNKNOWN').toUpperCase();
   const currency=action.Currency||'(currency unspecified)';

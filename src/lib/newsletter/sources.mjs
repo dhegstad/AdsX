@@ -1,3 +1,4 @@
+import {publishedArticleSlugs} from './published-articles.mjs';
 // Selected from the latest complete 28-day Search Console report, ending Nov 26.
 // Keep private traffic and referral counts outside the public repository.
 export const articleNewsletterSources = {
@@ -35,9 +36,16 @@ export const articleNewsletterSources = {
 };
 export function newsletterSourcePath(source) {
   if (source === 'prompt-library') return '/resources/shopify-merchant-prompt-library';
-  if (typeof source === 'string' && Object.hasOwn(articleNewsletterSources, source)) return `/blog/${source}`;
+  if (typeof source === 'string' && publishedArticleSlugs.has(source)) return `/blog/${source}`;
   return '/newsletter';
 }
 export function newsletterArticleHref(slug) {
-  return Object.hasOwn(articleNewsletterSources,slug) ? `/newsletter?source=${encodeURIComponent(slug)}` : null;
+  return publishedArticleSlugs.has(slug) ? `/newsletter?source=${encodeURIComponent(slug)}` : null;
+}
+
+// Validate submitted paths too: clients cannot invent article records.
+export function validatedNewsletterPath(path) {
+  if (path === '/resources/shopify-merchant-prompt-library') return path;
+  return typeof path === 'string' && path.startsWith('/blog/')
+    ? newsletterSourcePath(path.slice(6)) : '/newsletter';
 }

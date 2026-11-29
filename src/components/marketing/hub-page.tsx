@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/article-aware-link";
 import { BrutalistLayout } from "@/components/brutalist-layout";
 import { AffiliateCTA } from "@/components/blog/affiliate-cta";
 import {

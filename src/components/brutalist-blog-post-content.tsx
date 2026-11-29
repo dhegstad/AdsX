@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/article-aware-link";
+import {articleJourneyHref} from '@/lib/article-attribution.mjs';
 import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -195,7 +196,7 @@ function createMarkdownComponents(slug: string): Components {
       const linkHref =
         href && isExternal
           ? withShopifyAffiliate(href, { slug, placement: "inline" })
-          : href;
+          : href ? articleJourneyHref(href, slug) : href;
       const isWhopReferral = !!linkHref && isWhopReferralUrl(linkHref);
       const isAffiliate = !!linkHref && (isAffiliateUrl(linkHref) || isWhopReferral);
       return (
