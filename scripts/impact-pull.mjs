@@ -43,6 +43,7 @@ import {
   dateWindows,
 } from "./impact-lib.mjs";
 
+process.umask(0o077); // Private reporting artifacts must be owner-only.
 const DATA_DIR = process.env.IMPACT_DATA_DIR || ".local-audits/reporting/impact-data";
 
 function arg(flag, fallback) {
@@ -207,18 +208,10 @@ async function pullClicks(creds, startDate, endDate) {
 // --------------------------------------------------------------------- probe
 async function probe(creds) {
   console.log(`\n  IMPACT PROBE — account ${maskSid(creds.account_sid)} (creds from ${creds.source})`);
-  const j = await apiGet(creds, "/Reports");
-  const reports = j.Reports || [];
-  console.log(`  ✓ auth OK — ${reports.length} reports visible. ApiAccessible ones:`);
-  for (const r of reports.filter((r) => r.ApiAccessible === true || r.ApiAccessible === "true").slice(0, 25)) {
-    console.log(`      ${r.Id}  —  ${r.Name || ""}`);
-  }
-  const sample = await apiGet(creds, "/Actions", { PageSize: 1 }).catch((e) => ({ error: e.message }));
-  console.log(
-    sample.error
-      ? `  Actions probe: ${sample.error}`
-      : `  Actions probe: @total=${sample["@total"] ?? "?"} (conversions in the default 7-day window)`,
-  );
+  const sample = await apiGet(creds, "/Actions", { PageSize: 1 });
+  console.log(`  Actions access OK; total=${sample["@total"] ?? "unknown"}`);
+  const reports = await apiGet(creds, "/Reports").catch(() => null);
+  console.log(reports ? "  Reports access available" : "  Reports access unavailable; action reporting remains usable");
   console.log("");
 }
 
@@ -237,6 +230,7 @@ function windowRow(days, actionAgg, clicks) {
 async function main() {
   const creds = loadCredentials();
   if (!creds) {
+    if (hasFlag("--require-credentials")) throw new Error("Impact reporting credentials are missing; no report was collected.");
     console.log(
       `\n  IMPACT PULL — skipped: no credentials.\n` +
         `  Set IMPACT_ACCOUNT_SID + IMPACT_AUTH_TOKEN (or create impact-auth.json).\n` +
@@ -334,7 +328,7 @@ async function main() {
       `${s.APPROVED?.count || 0} approved, ${s.PENDING?.count || 0} pending, ${s.REVERSED?.count || 0} reversed`,
   );
   console.log(
-    `  earnings        : ${actionAgg.currency} ${actionAgg.payoutNet.toFixed(2)} net ` +
+    `  earnings        : ${actionAgg.currency} ${actionAgg.payoutNet.toFixed(2)} approved + pending ` +
       `(approved ${(s.APPROVED?.payout || 0).toFixed(2)} + pending ${(s.PENDING?.payout || 0).toFixed(2)})`,
   );
   if (clicks?.total != null && summary.totals.clickThroughToSignup != null) {
@@ -353,14 +347,14 @@ function writeReport(summary) {
     `## Affiliate (impact.com) — ${summary.startDate} → ${summary.endDate}`,
     ``,
     `- **Outbound clicks:** ${t.clicks == null ? "_(report not configured — see IMPACT-SETUP.md)_" : t.clicks.toLocaleString()}`,
-    `- **Conversions:** ${t.actions}  ·  **Net earnings:** ${money(t.payoutNet)}` +
-      (t.clickThroughToSignup != null ? `  ·  **Click→signup:** ${t.clickThroughToSignup}%` : ``),
+    `- **Actions (all event types):** ${t.actions}  ·  **Approved + pending action payout (not paid):** ${money(t.payoutNet)}` +
+      (t.clickThroughToSignup != null ? `  ·  **Actions/clicks (not signup conversion):** ${t.clickThroughToSignup}%` : ``),
     `- **By state:** ${Object.entries(t.byState)
       .map(([k, v]) => `${k.toLowerCase()} ${v.count} (${money(v.payout)})`)
       .join(" · ")}`,
   ];
   if (summary.byPost.length) {
-    lines.push(``, `**Top earning posts (subId1):**`);
+    lines.push(``, `**Article action payouts (states combined; use weekly breakdown for decisions):**`);
     for (const p of summary.byPost.slice(0, 10)) {
       lines.push(`- \`${p.subId1}\` — ${p.actions} action(s), ${money(p.payout)}`);
     }

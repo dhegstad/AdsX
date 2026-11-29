@@ -1,0 +1,27 @@
+# Weekly article outcome reporting
+
+A Monday 8:30 a.m. America/Chicago automation reports the previous complete Monday–Sunday week and compares it with the prior week. The daily publishing automation reads the latest private recommendations before choosing its batch. The schedule is managed in Codex, not a public GitHub workflow.
+
+Private outputs live in ignored `.local-audits/reporting/weekly/`: dated evidence, `latest.json`, `latest.md`, and `latest-priorities.json`. Reports must record each source's period, freshness, extraction method and completeness. A skipped or failed collection is unknown, never zero.
+
+## Collection
+
+Use the existing Impact API connection when securely configured; otherwise collect authorized dashboard exports. Revisit older action cohorts for status changes, deduplicate action IDs, and filter to the verified Shopify program before joining article `SubId1` and placement `SubId2`. Trial, full-price and retention events remain separate. Group by event, state and currency. Payments require settlement evidence; approved or locked action payout is not proof of payment. Untagged and unmatched records stay explicit. Never combine Whop or app programs with Shopify.
+
+Use `scripts/newsletter-weekly.sql` with explicit UTC timestamps corresponding to Chicago calendar-week boundaries (respect daylight saving), plus an array of QA addresses to exclude. It reports confirmations by `confirmed_at`, separately from signups by `consent_at` and current active/pending counts. Resubscriptions overwrite timestamps/source in the existing subscriber table; disclose that historical event counts are not immutable. Do not label `newsletter-report.sql` signup-cohort counts as weekly confirmation events.
+
+Reuse completed Search Console reports and show their dates. Organic clicks are not total visits. Browser analytics may omit blocked events; missing click or visit data does not justify a fabricated conversion rate. Do not expose raw subscriber records or credentials in reports.
+
+## Editorial decisions
+
+Rank three concrete briefs using qualifying referrals and confirmed active subscribers, with organic demand and reader fit as supporting evidence. Small samples are directional; use 28/90-day context and allow referral maturation. Check published inventory and backlog before recommending a new page. Refresh or improve conversion paths when that is more useful than a new near-duplicate. Preserve the daily minimum, measurement windows, original dates, practical Shopify/AI focus and ungated prompt library.
+
+Each private brief should include topic, distinct intent, supporting article/query evidence, audience, conversion path, expected useful artifact, overlap check and confidence. Keep private numeric evidence out of public backlog updates. Deliver the weekly report in this chat; no email campaign or external distribution is authorized by this schedule.
+
+## Verified setup
+
+Impact Actions GET was verified with the existing analytics token. Its owner-only local credential file is loaded automatically by `impact-lib.mjs`; production backup settings are stored as Vercel secrets. No scopes were expanded. `node scripts/impact-pull.mjs --days 90 --require-credentials` fails explicitly if credentials are absent. The token cannot read Reports/clicks or payment records; these remain unavailable unless separately evidenced.
+
+Run `node scripts/weekly-impact-report.mjs START END PREVIOUS_START` using explicit ISO timestamps. It filters the verified Shopify campaign, groups event/state/currency outcomes and compares EventDate windows. It writes only private output. The newsletter aggregate query currently uses the authorized Neon SQL editor when no secure local database connection is configured. A fresh login may occasionally be needed; the automation must disclose partial data rather than fabricate a complete report.
+
+Weekly automation: `adsx-weekly-revenue-and-subscriber-report`. Daily consumer: `adsx-daily-blog-maintenance`. First scheduled weekly report: November 30, 2026. Validation: live Impact API pull and Actions probe; private weekly output checked; PostgreSQL fixture verifies confirmations by confirmation date rather than signup date and excludes QA; reporting privacy and affiliate outcome tests pass. No site deployment is required for these local reporting scripts.
