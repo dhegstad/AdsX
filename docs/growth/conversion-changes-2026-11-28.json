@@ -1,18 +1,54 @@
 {
-  "status": "prepared",
-  "started_at": null,
+  "status": "live-verified",
+  "started_at": "2026-11-29T04:22:07.233000+00:00",
   "design": "Non-randomized page-level change packages; observational attribution, not an A/B test.",
   "changes": [
-    {"article":"trending-products-sell-shopify-2026","id":"cro-trends-20261128-v1","package":"Product-validation and budget next step; contextual merchant-trial footer; earlier product-decision newsletter invitation."},
-    {"article":"shopify-for-survival-prepping","id":"cro-prepping-20261128-v1","package":"Assortment and fulfillment readiness next step; conditional merchant-trial footer; earlier operations newsletter invitation."},
-    {"article":"shopify-partner-program-guide","id":"cro-partners-20261128-v1","package":"Direct Partner Program enrollment path; separate own-store setup link; earlier app/building newsletter invitation; clarify developer versus merchant signup routes."}
+    {
+      "article": "trending-products-sell-shopify-2026",
+      "id": "cro-trends-20261128-v1",
+      "package": "Product-validation and budget next step; contextual merchant-trial footer; earlier product-decision newsletter invitation."
+    },
+    {
+      "article": "shopify-for-survival-prepping",
+      "id": "cro-prepping-20261128-v1",
+      "package": "Assortment and fulfillment readiness next step; conditional merchant-trial footer; earlier operations newsletter invitation."
+    },
+    {
+      "article": "shopify-partner-program-guide",
+      "id": "cro-partners-20261128-v1",
+      "package": "Direct Partner Program enrollment path; separate own-store setup link; earlier app/building newsletter invitation; clarify developer versus merchant signup routes."
+    }
   ],
   "measurement": {
-    "affiliate":"Match exact Impact SharedId version and SubId1 or SubId3 article. Preserve event, state, currency and final-page dimensions. Older unversioned actions are baseline/unknown, even if they mature after release.",
-    "newsletter":"Use newsletter-conversion-cohorts.sql with accepted-signup consent_at cohorts and confirmations as of report time, excluding owner QA. Also retain weekly confirmed_at event totals separately.",
-    "baselineComparable":false,
-    "limitations":"Newsletter acquisition and sitewide article attribution began the same day. No comparable established newsletter baseline. Sparse organic traffic and concurrent changes prevent causal claims. Resubscription history is not immutable. SharedId can be edited by a visitor and is link attribution, not proof of exposure.",
-    "review":"Report weekly counts and data freshness immediately; allow a full 28-day observation window and adequate outcome volume before changing these packages again. Do not declare a winner from zero-baseline growth or a single action.",
-    "denominators":"Use measured eligible visits only for visit conversion rates. Never divide all-channel signups/referrals by Search Console clicks. Do not add assisted and final-page revenue views together."
+    "affiliate": "Match exact Impact SharedId version and SubId1 or SubId3 article. Preserve event, state, currency and final-page dimensions. Older unversioned actions are baseline/unknown, even if they mature after release.",
+    "newsletter": "Use newsletter-conversion-cohorts.sql with accepted-signup consent_at cohorts and confirmations as of report time, excluding owner QA. Also retain weekly confirmed_at event totals separately.",
+    "baselineComparable": false,
+    "limitations": "Newsletter acquisition and sitewide article attribution began the same day. No comparable established newsletter baseline. Sparse organic traffic and concurrent changes prevent causal claims. Resubscription history is not immutable. SharedId can be edited by a visitor and is link attribution, not proof of exposure.",
+    "review": "Report weekly counts and data freshness immediately; allow a full 28-day observation window and adequate outcome volume before changing these packages again. Do not declare a winner from zero-baseline growth or a single action.",
+    "denominators": "Use measured eligible visits only for visit conversion rates. Never divide all-channel signups/referrals by Search Console clicks. Do not add assisted and final-page revenue views together."
+  },
+  "release": {
+    "pull_request": 211,
+    "commit": "738089eb5b9bfa5b84e2cd05674237bd376312d2",
+    "deployment": "dpl_AXBbmkCEXwnJMW2bZE5C3QZeFL4o",
+    "state": "READY"
+  },
+  "verification": {
+    "live_verified_at": "2026-11-29T04:22:27.901045+00:00",
+    "checks": [
+      "Production build passed",
+      "23 attribution/reporting tests and isolated PostgreSQL signup-cohort test passed",
+      "Rendered audit: 635 articles, 1036 affiliate links, zero issues",
+      "Three target mobile layouts checked for overflow and routing",
+      "All three live pages return HTTP 200 with expected canonical, newsletter source and versioned CTA routes",
+      "Partner Program enrollment stays direct"
+    ],
+    "new_articles": 0,
+    "indexnow": "Not submitted: focused CTA changes, no new articles or substantial editorial refresh."
+  },
+  "reporting": {
+    "weekly": "Existing Monday 08:30 America/Chicago automation updated",
+    "daily": "Existing publishing automation updated to preserve measurement window",
+    "results": "Collecting; no post-change conversion improvement established."
   }
 }
