@@ -205,6 +205,9 @@ export default function StartAShopifyStorePage() {
       ]}
       relatedTitle="Keep reading"
       related={[
+        { title: "Move craft-fair sales online", href: "/blog/shopify-craft-fair-to-online-store" },
+        { title: "Choose payment capture", href: "/blog/shopify-manual-vs-automatic-payment-capture" },
+        { title: "Choose your first launch market", href: "/blog/shopify-domestic-vs-international-launch" },
         { title: "Step-by-step signup guide", href: "/blog/how-to-sign-up-shopify-step-by-step" },
         { title: "Shopify free trial (2026)", href: "/blog/shopify-free-trial-2026-complete-guide" },
         { title: "How to start an online store", href: "/blog/how-to-start-online-store-2026" },
