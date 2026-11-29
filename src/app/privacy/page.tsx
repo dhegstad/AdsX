@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         >
           Privacy Policy
         </h1>
-        <p className="mt-6 text-[#888]">Last updated: January 27, 2026</p>
+        <p className="mt-6 text-[#888]">Last updated: November 28, 2026</p>
       </div>
 
       {/* Content */}
@@ -285,6 +285,7 @@ export default function PrivacyPage() {
         </div>
       </div>
 
+      <section className="p-8 md:p-16 max-w-4xl"><h2 className="text-xl mb-4">Newsletter subscriptions</h2><p className="text-[#ccc]">If you sign up, we store your email, signup source page, consent version and time, confirmation status, and unsubscribe status. Neon stores subscription records and Resend delivers confirmation emails. Confirmation links expire after 24 hours. We store hashes of subscription tokens and temporarily hash network identifiers to limit abuse. You are added to the active list only after confirmation. Unsubscribe links let you stop future newsletters; we retain suppression records to honor that choice. Contact dennis@adsx.com for deletion or access requests. The prompt library remains available without subscribing.</p></section>
       {/* CTA */}
       <div className="p-8 md:p-16 text-center bg-[#0c0c0c]">
         <h2

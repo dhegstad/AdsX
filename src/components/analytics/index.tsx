@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import {usePathname} from "next/navigation";
 
 // =============================================================================
 // ANALYTICS CONFIGURATION
@@ -126,6 +127,8 @@ function GoogleAnalytics() {
 // =============================================================================
 
 export function Analytics() {
+  const pathname=usePathname();
+  if(pathname?.startsWith("/newsletter/")) return null;
   return (
     <>
       <GoogleAnalytics />
