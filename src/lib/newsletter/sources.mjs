@@ -1,6 +1,10 @@
 // Selected from the latest complete 28-day Search Console report, ending Nov 26.
 // Keep private traffic and referral counts outside the public repository.
 export const articleNewsletterSources = {
+  // Launch and trial batch explicitly requested November 28.
+  'shopify-supplier-quotes-moq-cash-budget': 'launch',
+  'shopify-app-trial-billing-decision-log': 'apps',
+  'shopify-soft-launch-first-paid-orders': 'launch',
   'trending-products-sell-shopify-2026': 'launch',
   'shopify-partner-program-guide': 'apps',
   'shopify-for-survival-prepping': 'launch',
