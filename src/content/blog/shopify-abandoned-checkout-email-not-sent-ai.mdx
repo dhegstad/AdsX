@@ -1,0 +1,73 @@
+---
+title: "Shopify Abandoned Checkout Email Not Sent: Review the Run Before Rewriting Copy"
+excerpt: "Separate the checkout record, automation eligibility, delivery outcome and completed order with a read-only AI review."
+date: "2026-12-01"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "affiliate"
+topics: ["start-a-store", "running-a-store", "ai-commerce"]
+tags: ["Shopify", "Merchant AI", "Workflow review"]
+image: "/images/editorial/shopify-abandoned-checkout-email-not-sent-ai.png"
+imageAlt: "Check the record, automation run and outcome separately before changing recovery messages."
+---
+
+An abandoned checkout does not prove that a recovery email should have been sent. Before changing the subject line or adding a discount, establish which automation owns the message and what happened in its run. A delivery problem, an eligibility decision and an incomplete purchase require different next steps.
+
+**Disclosure:** AdsX may earn a commission from qualifying Shopify signup links. Official sources reviewed December 1, 2026. Examples are fictional; no hands-on store testing is claimed.
+
+![Check the record, automation run and outcome separately before changing recovery messages.](/images/editorial/shopify-abandoned-checkout-email-not-sent-ai.png)
+
+*Original AdsX explanatory illustration.*
+
+This guide reviews an existing setup. It does not activate marketing, send messages or recommend contacting every person who leaves a checkout. Use your store's approved audience and consent rules.
+
+## Identify the automation before diagnosing it
+
+Shopify maintains separate documentation for the [legacy abandoned checkout experience](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/abandoned-checkouts) and the [newer automation in Shopify Messaging](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/migrate-abandoned-checkout). Record which one your store uses. Shopify describes opting into the newer experience as permanent, so switching versions is not a harmless diagnostic step.
+
+For the newer experience, inspect the automation's recent activity and the relevant run. Shopify documents reasons a message may not be sent, including an intervening purchase, unavailable items, a high-risk block or a newer abandonment whose wait time has not elapsed. The default audience is subscribers to email marketing. Inspect the actual configuration instead of assuming the default survived earlier edits.
+
+Do not copy a timing rule from another merchant's screenshot. Your question is whether this checkout qualified under your configured workflow at the relevant time.
+
+## Build a record-to-run worksheet
+
+Use a fictional case like this to organize the evidence:
+
+| Layer | Recorded observation | Unresolved question |
+|---|---|---|
+| Checkout | Incomplete checkout recorded at 14:00 | Is there a later checkout or completed order? |
+| Workflow | Review has not found a run yet | Was this workflow active and eligible? |
+| Email | No delivery result inspected | Did a run attempt to send anything? |
+| Purchase | Order lookup incomplete | Is recovery still relevant? |
+
+Do not turn “no run found yet” into “email failed.” First confirm that you are looking at the right automation and period. Likewise, an order created later does not prove a reminder caused the purchase.
+
+Keep any checkout reference in your internal system. An external AI assistant only needs a redacted sequence of events, not a customer's name, email address or recovery link.
+
+## Separate a payment question from an email question
+
+If the customer reported a payment failure, inspect the relevant payment event before discussing recovery copy. A reminder does not resolve a payment-provider problem by itself. Record the displayed message and route the issue to the person responsible for payment support.
+
+Avoid asking customers to disclose payment credentials in email, and do not use a recovery workflow to bypass a risk review. A store can have both an automation that works as configured and a customer who needs a different kind of help.
+
+The [checkout contact-field guide](/blog/shopify-checkout-email-or-phone-launch) explains an earlier setup decision. The [test-order checklist](/blog/shopify-test-order-before-launch-checklist) helps plan a controlled test. Neither is evidence that a particular customer message was delivered.
+
+## Use Flow evidence only when Flow is part of the path
+
+Shopify's [Customer abandons checkout trigger reference](https://help.shopify.com/en/manual/shopify-flow/reference/triggers/customer-abandons-checkout) notes that attempts identified as suspected card testing or bots do not create abandoned checkouts and do not start that trigger. An empty workflow log is therefore not a complete count of every checkout attempt.
+
+For a controlled test, record the expected entry condition, audience, wait period and expected result before starting. Use an authorized test identity and your intended configuration. Do not repeatedly generate real customer messages to see whether something eventually happens. This article reports no executed store test.
+
+## Ask AI to organize, not decide, the diagnosis
+
+This **untested prompt** is for a general assistant reading a redacted worksheet. It is not a Flow workflow or an email-sending integration:
+
+> Review these timestamped checkout, automation-run, delivery and purchase observations. Separate observed facts from missing evidence. Identify which layer needs inspection next and any conflicting timestamps. Do not infer consent, change eligibility, bypass risk checks, send a recovery message or claim that an email caused a sale. Return a short evidence checklist for a human reviewer.
+
+Review every proposed explanation against the actual run. If a model invents a default delay or attributes the problem to an app that is not installed, remove that explanation. The value is a clearer investigation queue, not a more confident guess.
+
+## Close one issue at a time
+
+A useful outcome might be “the workflow excluded this checkout under its configured audience,” “the wait period has not elapsed,” or “a send was attempted and delivery needs investigation.” Record the supporting event and owner. Only after the mechanics are understood should you evaluate copy or incentives.
+
+For a new store, include this review in the [Start a Shopify Store](/start-a-shopify-store) launch sequence. The ungated [merchant prompt library](/resources/shopify-merchant-prompt-library) keeps the diagnostic brief available without a subscription. A trial is useful for evaluating your workflow; it does not establish that recovery emails will generate sales.
