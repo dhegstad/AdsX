@@ -1,0 +1,86 @@
+---
+title: "Shopify Return to Sender: Inspect Before Refunding or Reshipping"
+excerpt: "Track the carrier event, physical receipt, item condition and customer resolution separately, with a worked reshipment-cost example and an AI review prompt."
+date: "2026-12-13"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "affiliate"
+topics: ["start-a-store", "running-a-store", "ai-commerce"]
+tags: ["Shopify", "Merchant AI", "Workflow review"]
+image: "/images/editorial/shopify-return-to-sender-intake-review.png"
+imageAlt: "A return-to-sender scan leads to receipt and condition checks before separate refund, stock and reshipment decisions."
+---
+
+A carrier marks a parcel “return to sender.” That tells you something about the shipment, but it does not establish that the goods are back on your shelf, fit to sell, or ready for a second delivery attempt. It also does not tell you which customer resolution has been agreed.
+
+**Disclosure:** AdsX may earn a commission from qualifying Shopify signup links. Official sources reviewed December 13, 2026. Examples are fictional; no hands-on store testing is claimed.
+
+![A return-to-sender scan leads to receipt and condition checks before separate refund, stock and reshipment decisions.](/images/editorial/shopify-return-to-sender-intake-review.png)
+
+*Original AdsX explanatory illustration.*
+
+Open a short exception record before taking action. Keep four things separate: the carrier's latest event, your physical receipt, the stock decision, and the financial or reshipment decision. This guide provides an operational review, not a universal refund policy or a promise of carrier reimbursement.
+
+## Start with the shipment, not the refund button
+
+Record the order reference, affected parcel, carrier, service and latest tracking observation in your internal system. An order with two parcels needs parcel-level review: one returning box does not prove every item in the order failed delivery.
+
+Ask which evidence is available now:
+
+| Stage | Evidence to record | Decision it does not settle |
+|---|---|---|
+| Carrier return event | Status, timestamp and carrier reference | Whether the merchant received the parcel |
+| Physical arrival | Receipt date and counted contents | Whether each item is resellable |
+| Condition review | Item-level condition and disposition | Whether the customer receives a refund or reshipment |
+| Customer resolution | Approved action and responsible person | Whether a carrier claim will be paid |
+
+This worksheet is an AdsX review method, not an automatic Shopify workflow. If the parcel has not arrived, keep receipt and condition fields unknown. Do not mark an item available just because a tracking label changed.
+
+## Check the specific carrier route
+
+Carrier rules differ, including the route used to buy the label. Shopify's [Evri guidance](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/shipping-carriers/evri) says a shipment scanned Return to Sender by Evri is no longer eligible for a claim under that documented process. Its [BRT guidance](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/shipping-carriers/brt) describes requesting a label-cost credit when a shipment was returned to sender or no delivery was attempted, subject to review and without a guarantee.
+
+Those are examples of different documented arrangements, not interchangeable remedies. Check your actual carrier, service, label account and current support instructions. A procedure for a Shopify-purchased label should not be assumed to govern a label bought directly elsewhere.
+
+Save the relevant evidence before submitting a claim. Keep a possible credit out of your available-cash calculation until it is actually established. A claim submission, an approval and money received are different states.
+
+## Inspect the contents before deciding stock treatment
+
+Use the receiving team's normal inspection process. Match the contents to the affected shipment, record missing or damaged items, and separate saleable stock from items needing review. If a package contains two units and only one passes inspection, a whole-parcel “restock” note is too coarse.
+
+For items with hygiene, safety, expiry or tamper concerns, follow the store's approved category-specific process. AI cannot determine whether a product is safe or compliant from a carrier status. Do not ask it to invent a resellability rule.
+
+Shopify's [refund documentation](https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders) distinguishes refunding from restocking and includes a restock choice in the refund process. Review the intended items and quantities before submitting an action. A refund is a money movement; it is not evidence that goods have been physically received.
+
+## Compare the incremental cost of another shipment
+
+Consider this **hypothetical** order: a merchant has received and inspected the returned item, the customer wants it resent, and the merchant is evaluating the cash cost of that option. The figures below are invented planning inputs, not carrier quotes.
+
+| New cost if the parcel is resent | Amount |
+|---|---:|
+| Replacement packaging | $1.20 |
+| New outbound label | $7.50 |
+| Additional handling | $2.30 |
+| Total incremental cost | **$11.00** |
+
+The original outbound label is already incurred. Do not add it again when comparing only the incremental cost of reshipping, but do include it when assessing the total profitability of the order. Any return charge is another separate line; this example assumes none has been charged yet, not that returns are free.
+
+If the customer pays an agreed $6 toward the new shipment, the merchant's incremental amount in this example is $5 before any additional payment charges or taxes. Whether charging that amount is appropriate depends on the applicable obligations, approved policy and facts. The arithmetic is not permission to charge the customer or withhold a refund.
+
+Use the [startup cost calculator](/tools/shopify-startup-cost-calculator) for the wider launch budget and the [first-store returns budget](/blog/shopify-first-store-returns-budget) for scenario planning. Keep unresolved carrier credits out of both as guaranteed savings.
+
+## Confirm the resolution before execution
+
+A corrected address, a reshipment agreement and a refund decision require their own checks. Establish whether a new shipment is actually authorized, whether the goods are available, and who will carry out the action. Avoid creating a second shipment while another team is processing a refund for the same items.
+
+Record the expected customer outcome in one sentence: “Resend the inspected item after the delivery details are confirmed,” or “Process the approved refund for these specified items.” Then record the action actually completed and its reference. An intention to resolve an issue is not a completed resolution.
+
+## Ask AI for an exception brief, not an order action
+
+Use fictional or redacted observations with an approved assistant. This prompt is **illustrative and not execution-tested**. It does not connect to Shopify or a carrier.
+
+> Organize this return-to-sender case into carrier evidence, physical receipt, item condition, stock decision, customer agreement and financial action. Mark missing facts unknown. Recalculate the supplied incremental reshipment costs without inventing fees or claim credits. Identify questions for support, receiving and the merchant. Do not decide legal entitlement, issue a refund, restock items, contact the customer or create another shipment. Finish with an owner and verification step for each proposed next action.
+
+Review the brief against original records. Remove any inferred cause of failed delivery that the carrier evidence does not establish. Use the [first-return workflow](/blog/shopify-first-return-request-workflow) for customer-initiated returns; an undeliverable parcel is a different starting point.
+
+If this is part of a new-store rehearsal, [Start a Shopify Store](/start-a-shopify-store) connects the broader setup decisions. Save the prompt from the ungated [merchant prompt library](/resources/shopify-merchant-prompt-library) and assign a real owner to this exception before your first orders arrive.
