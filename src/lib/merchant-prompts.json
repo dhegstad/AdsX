@@ -1403,5 +1403,41 @@
     "review": "Verify against original records; no store execution claimed.",
     "guide": "/blog/shopify-replace-shared-product-image-ai-review",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-gift-message-order-vs-item",
+    "title": "Shopify Gift Messages: One per Order or One per Item?",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Your written message scope, quantity rules, fulfillment handoff and fictional cart cases",
+    "prompt": "Review this gift-message specification and the fictional cart cases below. Identify ambiguities between whole-order instructions, item messages and quantity. Produce an expected-result table for adding two identical products with different messages, editing quantity, removing one line and splitting fulfillment. Keep unverified behavior marked unknown. Do not invent theme or app capabilities, execute code, change an order or rewrite a customer's message. End with questions for the merchant, developer and fulfillment operator.",
+    "output": "A human review table with missing evidence, owners and verification steps",
+    "review": "Check against source records; no store access, actions or execution testing claimed.",
+    "guide": "/blog/shopify-gift-message-order-vs-item",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-product-scheduled-publishing-diagnostic",
+    "title": "Shopify Product Did Not Publish on Schedule: What to Check",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Timestamped redacted schedule, status, channel, variant and storefront observations",
+    "prompt": "Review these redacted observations about a Shopify product that did not appear when expected. Separate intended schedule, saved schedule, store time zone, product status at the scheduled time, current status, channel, variant availability and navigation. Build a table of confirmed facts, unknowns and next checks. Do not infer past settings from current screenshots. Do not change a schedule, publish a product, execute code or claim the cause is proven. Propose the smallest verification plan for each plausible mismatch.",
+    "output": "A human review table with missing evidence, owners and verification steps",
+    "review": "Check against source records; no store access, actions or execution testing claimed.",
+    "guide": "/blog/shopify-product-scheduled-publishing-diagnostic",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-return-to-sender-intake-review",
+    "title": "Shopify Return to Sender: Inspect Before Refunding or Reshipping",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Redacted carrier, receipt, condition, agreement and incremental cost records",
+    "prompt": "Organize this return-to-sender case into carrier evidence, physical receipt, item condition, stock decision, customer agreement and financial action. Mark missing facts unknown. Recalculate the supplied incremental reshipment costs without inventing fees or claim credits. Identify questions for support, receiving and the merchant. Do not decide legal entitlement, issue a refund, restock items, contact the customer or create another shipment. Finish with an owner and verification step for each proposed next action.",
+    "output": "A human review table with missing evidence, owners and verification steps",
+    "review": "Check against source records; no store access, actions or execution testing claimed.",
+    "guide": "/blog/shopify-return-to-sender-intake-review",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]
