@@ -1,5 +1,15 @@
 # Content roadmap — accelerated sprint
 
+## December 14 editorial priorities
+
+1. Help a first-time merchant [share an unpublished theme](https://help.shopify.com/en/manual/online-store/themes/adding-themes) with an outside reviewer. Include a signed-out check and explain when to use a visitor link. Leave public launch and checkout testing to the existing checklists.
+2. Explain [discount codes on draft invoices](https://help.shopify.com/en/manual/fulfillment/managing-orders/create-orders/discounts). Compare two sample quotes to show how staff can distinguish a missing discount field from an ineligible promotion. Link to the separate price-lock and stock-reservation guides.
+3. Walk through a [missing gift card notification](https://help.shopify.com/en/manual/products/gift-card-products/manage-purchased-gift-cards). Use a purchaser and recipient timeline to decide when to wait, resend or escalate. Keep gift card codes and customer details out of the example and AI prompt.
+
+Recheck Shopify documentation and recent releases before drafting. Keep worksheets and review prompts ungated, offer optional article-specific newsletter updates and reserve merchant signup links for readers considering a new store. Preserve the November 28 guides during their observation window.
+
+## Previous batches and planning notes
+
 December 13 batch: [release manifest](publication-2026-12-13-shopify-workflows.json) tracks gift-message scope, missed product scheduling and return-to-sender intake. Three original review prompts expand the ungated library to 122. Each guide adds a decision worksheet, primary citations, article-attributed CTAs and a contextual incoming link. Preserve protected conversion packages. Next research: mixed ship-and-pickup order handoffs, mixed preorder payment due dates and partial-fulfillment order-status explanations; source notes are in the release manifest; mixed ship-and-pickup currently requires a Plus/Enterprise feature test drive, so defer broad-merchant treatment. Recheck overlap and availability before selection.
 
 December12 weekly planning: prioritize gift-message order-versus-item scope, missed product scheduled publishing, and return-to-sender intake. Keep each distinct from existing cart-note, collection-scheduling and customer-return guides. Use an on-site decision worksheet and bounded AI review prompt; verify primary sources before drafting. Keep November28 conversion packages stable through their full observation window. These are provisional editorial hypotheses, not proven conversion winners.
