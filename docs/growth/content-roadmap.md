@@ -1,6 +1,6 @@
 # Content roadmap — accelerated sprint
 
-## December 14 merchant guides
+## December 14 published merchant guides
 
 The [December 14 release manifest](publication-2026-12-14-shopify-merchant-guides.json) covers visitor preview links, discount codes on draft invoices and missing gift card notifications. The free library now includes 125 prompts. Preserve the November 28 conversion guides during their observation window.
 
