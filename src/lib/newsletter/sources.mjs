@@ -2,6 +2,10 @@ import {publishedArticleSlugs} from './published-articles.mjs';
 // Selected from the latest complete 28-day Search Console report, ending Nov 26.
 // Keep private traffic and referral counts outside the public repository.
 export const articleNewsletterSources = {
+  'shopify-share-unpublished-theme-preview': 'preview',
+  'shopify-draft-order-invoice-discount-codes': 'quotes',
+  'shopify-gift-card-email-not-received': 'support',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

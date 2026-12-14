@@ -15,7 +15,7 @@ export function MerchantPromptLibrary() {
     <p role="status" className="text-[#bbb] mb-5">{results.length} of {prompts.length} prompts</p>
     <p aria-live="polite" className="text-[#10b981] mb-5">{message}</p>
     {results.length===0 && <p>No matching prompts. Try a broader search or choose All categories.</p>}
-    <div className="grid gap-6">{results.map(p=><article id={p.id} key={p.id} className="border border-[#333] p-5 md:p-8 min-w-0">
+    <div className="grid gap-6">{results.map(p=><article id={p.id} key={p.id} className="border border-[#333] p-5 md:p-8 min-w-0 [overflow-wrap:anywhere]">
       <p className="text-sm text-[#10b981]">{p.category} · {p.tool}</p><h2 className="text-2xl mt-3 mb-4">{p.title}</h2>
       <p className="text-[#bbb] mb-4"><strong>Bring:</strong> {p.inputs}</p>
       <blockquote className="border-l-2 border-[#10b981] pl-4 text-lg leading-relaxed whitespace-pre-wrap">{p.prompt}</blockquote>
