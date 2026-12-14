@@ -1,0 +1,75 @@
+---
+title: "Shopify Gift Card Email Not Received? What to Check First"
+excerpt: "Trace a missing gift card from payment to fulfillment and scheduled delivery. Check who should receive it before using Resend gift card."
+date: "2026-12-14"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store", "ai-commerce", "start-a-store"]
+tags: ["Shopify","Gift cards","Customer support","Merchant AI"]
+image: "/images/editorial/shopify-gift-card-email-not-received.png"
+imageAlt: "A buyer in Chicago schedules delivery for Friday. Shopify’s approximate 4 to 10 a.m. buyer-time window corresponds to 5 to 11 a.m. in New York that day."
+---
+
+A buyer has a Shopify gift card receipt. The person celebrating a birthday says nothing arrived. **Before resending anything, check who should get the card, whether the gift card line was fulfilled and when delivery was scheduled.** A receipt in the buyer’s inbox can be entirely consistent with a gift that’s due tomorrow.
+
+This guide covers digital gift cards sold through Shopify’s online store. If a separate gifting app issued the card, check that app’s delivery record first. Avoid creating a second card while you investigate the original.
+
+## Start with the two inboxes
+
+Shopify makes gift cards available on all subscription plans. Sending one directly to another person through the online store depends on the theme supporting recipient fields.
+
+| What the buyer did | Who should look for which email? |
+|---|---|
+| Bought a card without completing a recipient form | The buyer should look for the New gift card notification. |
+| Used the recipient form for an immediate gift | The recipient should look for New gift card. The buyer gets a Gift card receipt. |
+| Used the form and chose a future date | Check the buyer’s receipt for the scheduled send. The recipient may still be waiting for that date. |
+
+Shopify’s [gift card notification guide](https://help.shopify.com/en/manual/products/gift-card-products/overview) explains what each message contains. A buyer’s receipt can contain a copy of the gift card. Avoid asking anyone to forward it to a general support inbox or paste the full code into chat.
+
+Ask the buyer through your normal authenticated support process whether they used the recipient form, what date they selected and which notification title they received. Verify the destination within the authorized record. Keep the address out of shared notes.
+
+## Check the gift card line on the order
+
+Open the order in Shopify admin. Look at payment status, then the fulfillment status of the gift card itself. A tracking number for a physical item in the same basket tells you little about the digital gift.
+
+Shopify’s [gift card fulfillment settings](https://help.shopify.com/en/manual/products/gift-card-products/modify-gift-card-settings) explain that paid gift cards normally fulfill automatically. A store can choose manual fulfillment. Shopify also withholds automatic gift card fulfillment on medium- and high-risk orders. Follow the store’s review process before releasing any value.
+
+If the card is still unfulfilled, assign an owner to resolve payment, fulfillment or review. If the order shows an ordinary product called “Gift Card” and there’s no issued card, investigate the [product setup](/blog/shopify-gift-card-setup-checklist). Renaming an ordinary product doesn’t give it gift card behavior.
+
+## Work through a Friday birthday
+
+Suppose a buyer in Chicago buys a $75 gift card on Wednesday for someone in New York. The buyer chooses Friday delivery. By 8 a.m. Friday in New York, the recipient has checked their inbox twice.
+
+[Shopify’s recipient documentation](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/common-customizations/add-gift-card-recipient-fields) puts scheduled sends at roughly 4 a.m. to 10 a.m. in the **purchasing customer’s time zone**. At 8 a.m. in New York it’s 7 a.m. in Chicago. The scheduled window is still open.
+
+![A buyer in Chicago schedules delivery for Friday. Shopify’s approximate 4 to 10 a.m. buyer-time window corresponds to 5 to 11 a.m. in New York that day.](/images/editorial/shopify-gift-card-email-not-received.png)
+
+*Original AdsX illustration.*
+
+Set a follow-up for after 11 a.m. New York time in this example. That’s a sensible time to investigate again. It’s an estimate for sending, and mail providers can take additional time to deliver the message.
+
+If the window has passed, check the intended inbox, spam and filtered folders. Compare the recipient details and scheduled time in the authorized records. Shopify documents a **Send At** field in its gift card export. If your team already has an approved export, check the time zone too. Avoid downloading the entire customer list to resolve one ticket.
+
+## Decide whether to resend or escalate
+
+For an issued gift card, open **Products → Gift cards** and locate the correct record. Check its status, balance and timeline. Shopify’s [permissions reference](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) lists viewing and sending under **Gift cards → View**. Ask an authorized team member if you lack access.
+
+- **Original customer verified, destination clear, card active.** Open the card and choose **Resend gift card** after confirming the destination is appropriate. Shopify describes this as sending the existing card to the original customer. A partially used card carries its remaining balance.
+- **A separate recipient needs the message.** Verify who will receive the resend before proceeding. If the screen does not establish that it will reach the intended person, stop and check with Shopify Support. Avoid promising a redirect to a new address.
+- **Unexpected redemption, wrong address or uncertain identity.** Pause the resend and escalate through the store’s account and payment review process.
+- **Deactivated card or refund dispute.** Deactivation is permanent. Check the [gift card refund guide](/blog/shopify-gift-card-refunds) before deciding how to handle the balance.
+
+[Shopify’s gift card management instructions](https://help.shopify.com/en/manual/products/gift-card-products/manage-purchased-gift-cards) explain the resend action and why staff see only the last four characters of an existing code. Keep the resend time and the follow-up owner in the ticket. Record actual receipt only if the customer confirms it.
+
+## Prepare a support note without exposing the card
+
+A useful internal note might read, “Gift card line fulfilled. Separate recipient selected. Scheduled window still open in buyer’s time zone. No resend attempted. Support will check again after the window closes.”
+
+This optional **untested AI prompt** works from fictional status labels. Exclude names, addresses, order numbers, links, codes and screenshots.
+
+> Turn these gift card delivery flags into an internal handoff. Inputs are recipient selected, payment status, gift line fulfillment, scheduled window open or closed, destination verified, card status and unexpected activity. Mark missing flags unknown. Separate observed facts from the next question. If identity, destination or redemption is uncertain, flag human review. Never claim delivery, authorize a resend, issue value or ask for a code. Return a two-sentence note and a follow-up owner.
+
+Find the [copyable support prompt](/resources/shopify-merchant-prompt-library#shopify-gift-card-email-not-received) in our free library. If you’re setting up a new shop, include both inboxes in your [store launch plan](/start-a-shopify-store) when [evaluating Shopify’s trial](https://www.shopify.com/free-trial). AdsX may earn a commission from qualifying signups.
+
+*AdsX reviewed the cited documentation on December 14, 2026. The birthday timeline is fictional. No card was issued or resent for this guide.*

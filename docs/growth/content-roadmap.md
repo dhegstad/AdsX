@@ -1,12 +1,10 @@
 # Content roadmap — accelerated sprint
 
-## December 14 editorial priorities
+## December 14 merchant guides
 
-1. Help a first-time merchant [share an unpublished theme](https://help.shopify.com/en/manual/online-store/themes/adding-themes) with an outside reviewer. Include a signed-out check and explain when to use a visitor link. Leave public launch and checkout testing to the existing checklists.
-2. Explain [discount codes on draft invoices](https://help.shopify.com/en/manual/fulfillment/managing-orders/create-orders/discounts). Compare two sample quotes to show how staff can distinguish a missing discount field from an ineligible promotion. Link to the separate price-lock and stock-reservation guides.
-3. Walk through a [missing gift card notification](https://help.shopify.com/en/manual/products/gift-card-products/manage-purchased-gift-cards). Use a purchaser and recipient timeline to decide when to wait, resend or escalate. Keep gift card codes and customer details out of the example and AI prompt.
+The [December 14 release manifest](publication-2026-12-14-shopify-merchant-guides.json) covers visitor preview links, discount codes on draft invoices and missing gift card notifications. The free library now includes 125 prompts. Preserve the November 28 conversion guides during their observation window.
 
-Recheck Shopify documentation and recent releases before drafting. Keep worksheets and review prompts ungated, offer optional article-specific newsletter updates and reserve merchant signup links for readers considering a new store. Preserve the November 28 guides during their observation window.
+Next research candidates are repeat orders copied into drafts, multiple preorder due dates in one cart and missing recipient fields in translated gift card emails. Check the next weekly recommendations and current Shopify guidance before drafting. The backup coverage guide already explains the limits of theme downloads.
 
 ## Previous batches and planning notes
 

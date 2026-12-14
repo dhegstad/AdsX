@@ -1,0 +1,78 @@
+---
+title: "Why a Shopify Draft Invoice Has No Discount Code Box"
+excerpt: "Check the per-draft setting, the mobile sharing limit and invalid discounts. Compare two $200 quotes before opening another discount at checkout."
+date: "2026-12-14"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store", "ai-commerce", "start-a-store"]
+tags: ["Shopify","Draft orders","Discount codes","Merchant AI"]
+image: "/images/editorial/shopify-draft-order-invoice-discount-codes.png"
+imageAlt: "On a $200 quote with $140 in variable costs, a $20 code lowers the amount left from $60 to $40, a drop of one third."
+---
+
+Shopify turns off customer-entered discount codes by default for draft order invoices and checkout links. To let a customer enter a code, select **Discount codes** when you send the invoice or share the checkout link for that draft. You’ll need to make that choice for each draft.
+
+There’s a common snag if you sell through direct messages. Shopify says you need **desktop** to enable customer-entered codes when sharing a **direct checkout link**. Sending an invoice from the mobile app has its own options.
+
+## Find the right control for the way you sell
+
+Start in **Orders → Drafts**. Open the draft the customer is actually trying to pay. Check its status, products, quoted prices and existing discounts. If the customer already completed payment, stop here and review the resulting order.
+
+| How you’re taking payment | Where to look |
+|---|---|
+| Email invoice on desktop | In Payment, click Send invoice. Select Discount codes, then Review invoice. Check the details before sending. |
+| Direct link on desktop | Click Share, select Discount codes and use Copy link after reviewing the terms. |
+| Direct link from a phone | Move to desktop to turn on code entry for the shared link. |
+| Invoice in the Shopify app | Open the invoice options and look for Discount codes. Check the invoice before sending. |
+
+These steps follow [Shopify’s invoice and direct-link instructions](https://help.shopify.com/en/manual/fulfillment/managing-orders/create-orders/send-draft). Leave the product price lock and checkout validation choices alone while investigating the code field. Each controls a different part of the transaction.
+
+If staff can view a draft but can’t send it, check **Draft orders → Create and edit** with the store owner. Shopify’s [store permissions reference](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) lists separate permissions for applying discounts and using codes. Only request the permissions needed for the task.
+
+## Which problem is the customer seeing?
+
+**There’s nowhere to type a code.** Confirm that the customer opened the checkout from the intended draft. Check the sharing method and whether staff enabled code entry for that particular invoice. If you issue an updated link, identify the current quote revision in the message. Verify the new path without assuming the old link has stopped working.
+
+**There’s a field, but the code fails.** Check eligibility, active dates, minimum purchase, products and any competing discounts. Shopify’s [draft discount rules](https://help.shopify.com/en/manual/fulfillment/managing-orders/create-orders/discounts) exclude shipping discount codes and Buy X Get Y codes. Shopify limits an order to five codes. A qualifying combination can still have restrictions. For an agreed shipping concession, review the custom shipping rate option.
+
+**The checkout can’t finish after a promotion ends.** Inspect discounts already attached to the open draft. A code or automatic discount that became ineligible can block completion. Remove the ineligible discount from the draft, review the new amount with the person who approved the quote and explain any change to the buyer before they pay.
+
+**An expected automatic promotion is missing.** Shopify doesn’t apply eligible automatic discounts to admin-created drafts by default. Review the separate **Apply all eligible automatic discounts** option. Enabling customer code entry alone won’t reproduce that choice.
+
+## Work out what one more discount costs
+
+A studio quotes a café $200 for a case of cups. The studio has already negotiated that price. Its variable costs for the case are $120 for the cups, $12 for packing and $8 for handling. The café also has a $20 promotion.
+
+Assume the code is eligible and can combine with the negotiated terms, there are no other discounts, and the $140 of costs stays fixed. This example excludes tax, shipping, processing fees and overhead.
+
+![On a $200 quote with $140 in variable costs, a $20 code lowers the amount left from $60 to $40, a drop of one third.](/images/editorial/shopify-draft-order-invoice-discount-codes.png)
+
+*Original AdsX illustration.*
+
+| Quote check | A · Negotiated price only | B · Buyer applies $20 code |
+|---|---:|---:|
+| Quoted subtotal | $200 | $200 |
+| Customer discount | $0 | $20 |
+| Merchandise revenue | $200 | $180 |
+| Variable costs | $140 | $140 |
+| Contribution before other expenses | $60 | $40 |
+| Contribution as a share of revenue | 30% | 22.2% |
+
+The customer saves 10% of the quoted subtotal. The studio gives up one third of its original $60 contribution. If the studio needs at least $50 left on this job, the largest additional discount it can absorb is **$200 − $140 − $50 = $10**.
+
+That $10 is an internal decision limit. The checkbox doesn’t enforce it. Before promising a code, verify whether the promotion terms allow it and who can approve a lower contribution. If the offer was already promised, escalate the discrepancy before changing the quote.
+
+## Hand the quote to the next person
+
+Record the quote revision, approved subtotal, discounts already on the draft, customer code setting, lowest acceptable contribution and who checked the checkout total. Keep the [price-lock decision](/blog/shopify-draft-order-price-locks) and [stock reservation deadline](/blog/shopify-draft-order-inventory-reservations) in separate fields.
+
+For a second arithmetic check, use this **untested AI prompt** with fictional or redacted amounts. Keep customer names, usable promo codes and checkout links out of the input.
+
+> Review two draft invoice scenarios using only the supplied currency, quoted subtotal, existing adjustments, proposed extra discount, variable costs and contribution floor. Show the calculation for each, flag any double-counted discount and compute the maximum extra discount consistent with the floor. If the base quote already misses the floor, flag it. Keep code eligibility and combination rules unknown unless explicitly supplied. List one question for the quote owner. Do not change or send an invoice.
+
+Use the [merchant prompt library](/resources/shopify-merchant-prompt-library#shopify-draft-order-invoice-discount-codes) to copy the brief. Check that the example returns $60 and $40 and that it leaves unverified eligibility open.
+
+If custom quotes will be your first sales channel, map a sample order with [Start a Shopify Store](/start-a-shopify-store) before you [review Shopify’s trial offer](https://www.shopify.com/free-trial). AdsX may earn a commission on qualifying signups through that link.
+
+*Shopify documentation reviewed December 14, 2026 by AdsX. The café quote is fictional. We did not process a real invoice.*

@@ -1439,5 +1439,41 @@
     "review": "Check against source records; no store access, actions or execution testing claimed.",
     "guide": "/blog/shopify-return-to-sender-intake-review",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-share-unpublished-theme-preview",
+    "title": "Review feedback on an unpublished Shopify theme",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Redacted reviewer tasks, devices, observed behavior and a visible detail unique to the draft",
+    "prompt": "Sort the following theme review notes into access issues, wrong version, navigation, product details and cart behavior. For each note, list the device, intended task, observed result, missing evidence and one repeatable check. Mark the theme version unknown unless a distinguishing detail is reported. Preserve contradictory observations. Do not visit a URL, infer a root cause or propose code changes. End with the first question to ask each reviewer.",
+    "output": "A list of observations, missing evidence and repeatable checks by reviewer",
+    "review": "Discard guesses about which version a reviewer saw. Never supply a preview link or access token.",
+    "guide": "/blog/shopify-share-unpublished-theme-preview",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-draft-order-invoice-discount-codes",
+    "title": "Check the discount limit on a draft invoice",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Two fictional quotes with the same currency, item revenue, costs, adjustments and minimum contribution",
+    "prompt": "Review two draft invoice scenarios using only the supplied currency, quoted subtotal, existing adjustments, proposed extra discount, variable costs and contribution floor. Show the calculation for each, flag any double-counted discount and compute the maximum extra discount consistent with the floor. If the base quote already misses the floor, flag it. Keep code eligibility and combination rules unknown unless explicitly supplied. List one question for the quote owner. Do not change or send an invoice.",
+    "output": "A contribution comparison, maximum allowable extra discount and open eligibility questions",
+    "review": "Recompute the math independently. Verify eligibility in Shopify before sharing a quote.",
+    "guide": "/blog/shopify-draft-order-invoice-discount-codes",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-gift-card-email-not-received",
+    "title": "Triage a missing gift card email",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional payment, fulfillment, recipient, timing, card status and identity verification flags",
+    "prompt": "Turn these gift card delivery flags into an internal handoff. Inputs are recipient selected, payment status, gift line fulfillment, scheduled window open or closed, destination verified, card status and unexpected activity. Mark missing flags unknown. Separate observed facts from the next question. If identity, destination or redemption is uncertain, flag human review. Never claim delivery, authorize a resend, issue value or ask for a code. Return a two-sentence note and a follow-up owner.",
+    "output": "A short support handoff with an owner and the next verification step",
+    "review": "Exclude identifiers and all gift card codes. A person must confirm the destination and decide whether to resend.",
+    "guide": "/blog/shopify-gift-card-email-not-received",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]
