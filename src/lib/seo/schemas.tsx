@@ -291,6 +291,7 @@ export function createVideoSchema(config: {
   uploadDate: string;
   embedUrl: string;
   contentUrl?: string;
+  publisher?: { name: string; url: string };
 }) {
   return {
     "@context": "https://schema.org",
@@ -301,7 +302,7 @@ export function createVideoSchema(config: {
     uploadDate: config.uploadDate,
     embedUrl: config.embedUrl,
     ...(config.contentUrl && { contentUrl: config.contentUrl }),
-    publisher: {
+    publisher: config.publisher ? { "@type": "Organization", ...config.publisher } : {
       "@type": "Organization",
       name: SITE_NAME,
       url: SITE_URL,
@@ -313,9 +314,19 @@ export function createVideoSchema(config: {
   };
 }
 
-/**
- * Extracts YouTube video IDs from markdown content and returns VideoObject schemas
- */
+// A third-party walkthrough can predate its article. Keep verified details by video ID.
+const verifiedVideos: Partial<Record<string, Parameters<typeof createVideoSchema>[0]>> = {
+  qyCPbXqr_ow: {
+    name: "How to create a draft order || Shopify Help Center",
+    description: "Shopify Academy explains creating and duplicating draft orders, adding products and setting payment terms.",
+    embedUrl: "https://www.youtube-nocookie.com/embed/qyCPbXqr_ow",
+    thumbnailUrl: "https://i.ytimg.com/vi/qyCPbXqr_ow/hqdefault.jpg",
+    uploadDate: "2022-10-05",
+    publisher: { name: "Shopify Academy", url: "https://www.youtube.com/@TheShopifyAcademy" },
+  },
+};
+
+/** Extract YouTube video IDs from markdown and return VideoObject schemas. */
 export function extractVideoSchemas(content: string, postTitle: string, postDate: string) {
   const youtubeRegex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/g;
   const videos: ReturnType<typeof createVideoSchema>[] = [];
@@ -327,13 +338,16 @@ export function extractVideoSchemas(content: string, postTitle: string, postDate
     if (seen.has(videoId)) continue;
     seen.add(videoId);
 
+    const metadata = verifiedVideos[videoId] ?? {
+      name: `${postTitle} - Video`,
+      description: `Video embedded in "${postTitle}" on AdsX`,
+      thumbnailUrl: `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
+      uploadDate: postDate,
+      embedUrl: `https://www.youtube.com/embed/${videoId}`,
+    };
     videos.push(
       createVideoSchema({
-        name: `${postTitle} - Video`,
-        description: `Video embedded in "${postTitle}" on AdsX`,
-        thumbnailUrl: `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
-        uploadDate: postDate,
-        embedUrl: `https://www.youtube.com/embed/${videoId}`,
+        ...metadata,
         contentUrl: `https://www.youtube.com/watch?v=${videoId}`,
       })
     );

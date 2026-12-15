@@ -6,6 +6,11 @@ export const articleNewsletterSources = {
   'shopify-draft-order-invoice-discount-codes': 'quotes',
   'shopify-gift-card-email-not-received': 'support',
 
+  'shopify-duplicate-order-repeat-customer': 'quotes',
+  'shopify-preorder-deposits-multiple-due-dates': 'launch',
+  'shopify-gift-card-email-translation-check': 'ai',
+  'best-shopify-preorder-apps': 'apps',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

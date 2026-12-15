@@ -1,0 +1,68 @@
+---
+title: "Missing Gift Card Messages in Shopify’s Translated Emails"
+excerpt: "Find where a gift note disappears. Compare the recipient form, two Shopify email templates and each saved language with a simple AI review prompt."
+date: "2026-12-15"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store", "start-a-store", "ai-commerce"]
+tags: ["Shopify","Gift cards","Localization","Merchant AI"]
+image: "/images/editorial/shopify-gift-card-email-translation-check.png"
+imageAlt: "In a fictional English and French template audit, only the French New gift card email lacks the expected message. Both buyer receipts show the intended recipient."
+---
+
+The French version of your Shopify gift card email says “Bonjour,” followed by a blank space. The personal note is missing too. The English version looks fine. **Start with the saved French version of New gift card.** Changing the greeting in the product page theme won't fix an email that already has the right input.
+
+First confirm that someone actually supplied a name and a message. Both can be empty. If no email arrived at all, use the [gift card delivery checks](/blog/shopify-gift-card-email-not-received). This walkthrough is for an email that arrived with missing or misplaced details.
+
+## Check which message you're reading
+
+When the buyer fills in the recipient form, Shopify sends two different notifications. **New gift card** goes to the recipient and carries the gift card and any personal message. **Gift card receipt** goes to the purchaser to confirm the gift. A buyer purchasing a card for themselves without completing the recipient form can get New gift card instead.
+
+That distinction matters when support gets a screenshot. Ask for the notification title, the language shown and which detail is missing. Ask the sender to leave out the code and redemption link. You can usually work with a description of the blank space.
+
+## Separate the form from the email
+
+Open the relevant theme in **Online Store → Themes → Edit theme**. Preview the gift card product on its product template. In **Product information → Buy buttons**, look for **Show recipient information form for gift card products**.
+
+Shopify’s [recipient field guide](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/common-customizations/add-gift-card-recipient-fields) describes support in Dawn and the Horizon family, with the feature introduced in version 9.0.0 of Shopify’s free Online Store 2.0 themes. Vintage themes don't support this customization. If the setting is absent, check the theme version and template with the person who maintains it.
+
+Use the storefront to check whether a buyer can enter the details. Then go to **Settings → Notifications → Customer notifications → Gift cards** to check how an email uses them. Have someone with the appropriate [theme and app access](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) handle changes. A translator can review the wording from a sample without publishing a theme.
+
+## Use the same example in four emails
+
+For a fictional review, use the recipient name “Noa” and the note “For your first garden.” Use the same text in both languages so a reviewer can spot a dropped value. Translate the surrounding labels. The buyer’s personal note should keep its original wording.
+
+![In a fictional English and French template audit, only the French New gift card email lacks the expected message. Both buyer receipts show the intended recipient.](/images/editorial/shopify-gift-card-email-translation-check.png)
+
+*Original AdsX illustration of a hypothetical review. The receipt check looks for recipient context. It doesn't require a copy of the personal note.*
+
+| Version to inspect | What the reviewer sees | Next step |
+|---|---|---|
+| English New gift card | Name and garden note | Keep as a reference |
+| French New gift card | Greeting without a name, no note | Inspect the personalized section |
+| English Gift card receipt | Identifies Noa as recipient | Compare the French receipt |
+| French Gift card receipt | Identifies Noa as recipient | Leave this version alone |
+
+A preview with unrelated sample data can’t establish what happened to Noa’s note. Record “sample unavailable” if the example doesn't include the relevant fields. Use a controlled test with internal recipients if your store supports the scenario. Never paste a real gift card into an AI tool.
+
+## Compare the saved translation and the Liquid fields
+
+1. Save a private copy of the current subject, template and translation before editing. Shopify warns that reverting a notification discards custom changes.
+2. Open the affected notification and select **Localize**. In Shopify Translate & Adapt, compare the translated text with the default. Follow [Shopify’s language instructions](https://help.shopify.com/en/manual/international/languages/checkout-and-notifications) for each published language. When a translation is available, Shopify uses the order language for customer notifications. Check the actual email language before diagnosing a recipient’s experience.
+3. If the translated text looks right, have the template maintainer inspect **Edit code**. Look for `gift_card.recipient` and `gift_card.message`. The [gift card object](https://shopify.dev/docs/api/liquid/objects/gift_card) can return an empty value for either. The [recipient object](https://shopify.dev/docs/api/liquid/objects/recipient) has a name field. A condition that hides the entire note whenever the name is empty would also hide valid notes from buyers who skipped that optional field.
+4. Save the translation before using **Preview** and its language selector. Shopify’s [template testing instructions](https://help.shopify.com/en/manual/fulfillment/setup/notifications/customizing-notification-template) also explain how to send a test email to the account signed in to admin. Inspect it on a phone.
+
+Repeat with **no name and a note**, then **a name and no note**. The first should preserve the note. The second should leave no empty quotation marks. Finally, check the self-purchase version for a stray greeting to a nonexistent recipient.
+
+## Give AI the review sheet
+
+This illustrative prompt hasn't been execution-tested. Use synthetic values and field labels only.
+
+> Compare rows by notification, language and test case. Each row lists expected fields, supplied fields and observed text using fictional placeholders. Flag lost values, empty greetings and incorrect audience labels. Keep the buyer receipt separate from the recipient email. Distinguish an omitted optional input from a supplied value that disappeared. Mark missing evidence unknown. Return one retest per flagged row. Do not generate Liquid, access a store or change a translation.
+
+Copy the [gift card translation prompt](/resources/shopify-merchant-prompt-library#shopify-gift-card-email-translation-check). Ask a fluent reviewer to check the greeting and tone before signing off. Add the same cases to the [order email launch checklist](/blog/shopify-order-notification-launch-test).
+
+**Opening a multilingual store?** Plan your first checkout with [Start a Shopify Store](/start-a-shopify-store) and [review Shopify’s trial terms](https://www.shopify.com/free-trial). AdsX may earn a commission on qualifying signups through that link.
+
+*AdsX reviewed the documentation on December 15, 2026. The table illustrates a diagnosis. No live emails were sent for this guide.*

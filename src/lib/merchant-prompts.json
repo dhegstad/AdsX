@@ -1475,5 +1475,41 @@
     "review": "Exclude identifiers and all gift card codes. A person must confirm the destination and decide whether to resend.",
     "guide": "/blog/shopify-gift-card-email-not-received",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-duplicate-order-repeat-customer",
+    "title": "Reconcile a duplicate order with a repeat quote",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Two fictional order records and a proposed quote, with item keys, quantities, currency, prices, adjustments and shipping",
+    "prompt": "Compare the old order, copied draft and proposed quote by item key, variant and quantity. Flag missing items, changed unit prices, repeated one-time fees, discounts and shipping. Treat an unset cost as unknown. Reconcile each known subtotal and explain the change from the original in dollars. Leave substitutions unapproved and list questions for the buyer. Do not edit orders, contact anyone or assume that stock is held.",
+    "output": "An itemized reconciliation, unresolved costs and questions for the buyer",
+    "review": "Check the source order and draft yourself. Exclude personal data, delivery instructions, links and customer notes.",
+    "guide": "/blog/shopify-duplicate-order-repeat-customer",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-preorder-deposits-multiple-due-dates",
+    "title": "Check deposits and due dates on two preorders",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Two sample preorder prices, deposits, due terms and the customer-facing checkout wording",
+    "prompt": "Read the supplied two preorder offers and checkout wording. List each deposit and balance, then add the deposits. For fixed dates use the earliest date for both balances. If either is due on fulfillment, use that term for both and flag partial fulfillment for app review. Compare the result with each promise to the buyer. Leave taxes, shipping, collection success and missing inputs unresolved. Suggest one sentence for the pair without inventing a dispatch date.",
+    "output": "A combined deposit, remaining balance, payment trigger and corrected wording",
+    "review": "Verify the actual checkout, app terms and shipment rules. Collection requires separate evidence.",
+    "guide": "/blog/shopify-preorder-deposits-multiple-due-dates",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-gift-card-email-translation-check",
+    "title": "Compare gift card emails across languages",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Synthetic observations by language, notification, expected fields and supplied values",
+    "prompt": "Compare rows by notification, language and test case. Each row lists expected fields, supplied fields and observed text using fictional placeholders. Flag lost values, empty greetings and incorrect audience labels. Keep the buyer receipt separate from the recipient email. Distinguish an omitted optional input from a supplied value that disappeared. Mark missing evidence unknown. Return one retest per flagged row. Do not generate Liquid, access a store or change a translation.",
+    "output": "A list of missing values by audience and language with one retest per issue",
+    "review": "Use invented placeholders. Keep gift card codes, links and addresses private. Ask a fluent reviewer to check each language.",
+    "guide": "/blog/shopify-gift-card-email-translation-check",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]

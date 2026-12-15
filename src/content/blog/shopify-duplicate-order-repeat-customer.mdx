@@ -1,0 +1,77 @@
+---
+title: "How to Duplicate a Shopify Order for a Repeat Customer"
+excerpt: "Copy an order to a Shopify draft, find missing products and stale custom items, and explain a changed quote before you send the invoice."
+date: "2026-12-15"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store", "start-a-store", "ai-commerce"]
+tags: ["Shopify","Draft orders","Repeat customers","Merchant AI"]
+image: "/images/editorial/shopify-duplicate-order-repeat-customer.png"
+imageAlt: "A $109 order becomes a $103 draft, then a $123 quote. Removing the old setup fee, adding a replacement and restoring shipping adds $20 to the draft."
+---
+
+A café emails your ceramics studio asking for “the same as last time.” You open the paid order and click **Duplicate**. The new total is six dollars lower. Did the café get a better price?
+
+Look at the lines before you quote. Shopify creates a **new draft** using the latest product information. An old product can disappear while a one-time setup fee survives. The dollar difference alone tells you very little about what the café is buying.
+
+## Pick the right starting point
+
+For a straightforward repeat purchase, a buyer with access to [Shopify customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts/) can reorder there. A draft earns its keep when you need to agree on a substitution, confirm a custom charge or quote delivery.
+
+If a customer wants to change a purchase that is still open, check [whether to edit the existing order](/blog/shopify-order-edit-balance-check) first. Creating a second draft can leave two people working on the same request.
+
+On desktop, go to **Orders**, open the original order and choose **Duplicate**. For an earlier quote, go to **Orders → Drafts**, open that draft and choose **Duplicate**. Make a note of which record you used. The last quote might include a product the customer dropped before paying.
+
+Shopify Academy’s 2022 walkthrough shows where duplication fits in the draft workflow. Labels can change. Use the current instructions linked below for what carries over.
+
+https://www.youtube.com/watch?v=qyCPbXqr_ow
+
+Two practical limits apply.
+
+- Shopify [distinguishes orders from drafts](https://help.shopify.com/en/manual/fulfillment/managing-orders/create-orders/create-draft) for subscriptions. You can't duplicate an existing order containing a subscription. Subscription purchases can carry over when you duplicate a draft. Check the buying terms before offering a repeat purchase.
+- The [Draft orders permissions](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) include duplication and sending an invoice under **Create and edit**. Check discount and payment permissions separately if a teammate will change prices or complete the sale.
+
+## Rebuild the café’s $109 order
+
+Here’s a fictional USD quote before tax. The café ordered four cups and one matching pitcher. The studio charged a one-time fee for preparing artwork. A promotion took $10 off the order.
+
+| Line | Paid order | Copied draft | Proposed repeat |
+|---|---:|---:|---:|
+| Four cups | $80 | $88 | $88 |
+| Pitcher | $18 | Missing | $26 substitute |
+| Artwork setup | $15 | $15 | $0 |
+| Promotion | −$10 | $0 | $0 |
+| Delivery | $6 | Unset | $9 |
+| **Total so far** | **$109** | **$103** | **$123** |
+
+![A $109 order becomes a $103 draft, then a $123 quote. Removing the old setup fee, adding a replacement and restoring shipping adds $20 to the draft.](/images/editorial/shopify-duplicate-order-repeat-customer.png)
+
+*Original AdsX illustration. The middle amount is the merchandise and custom fee before delivery.*
+
+The original pitcher has been removed from the catalog. Shopify leaves it out of the duplicate. The cups now cost $22 each. The custom setup line carries over, even though the studio still has the artwork. Shopify leaves the old shipping rate and discount behind.
+
+That makes **$103 an incomplete offer**. Remove the $15 fee, offer the $26 replacement and quote $9 delivery. The revised total is $123. Relative to the last purchase, cups add $8, the pitcher adds $8, delivery adds $3 and the expired promotion adds $10. Removing setup saves $15. The net change is $14.
+
+## Check what the customer meant by “same”
+
+1. **Open both records.** Match variant, quantity and unit price line by line. Use a separate row for every missing product. A similar name says little about the capacity of a replacement pitcher.
+2. **Read the copied details.** Shopify carries over customer and address information, market, tags, notes and note attributes. A note that says “leave with the opening crew on Friday” may belong to a delivery months ago. Confirm the destination and remove obsolete instructions on the new draft.
+3. **Set the terms again.** Review current discounts, shipping and tax in the draft. If the café needs time to approve, decide [how long to reserve stock](/blog/shopify-draft-order-inventory-reservations) and [whether to lock prices](/blog/shopify-draft-order-price-locks) separately.
+4. **Confirm the change before sharing checkout.** Try this wording for the example.
+
+“Your four cups are now $88. The original pitcher is discontinued. Would you like the 1.5-liter replacement for $26? We can reuse your artwork at no charge. The previous promotion has ended. With $9 delivery the quote is $123 before tax.”
+
+When the buyer agrees, follow [Shopify’s invoice steps](https://help.shopify.com/en/manual/fulfillment/managing-orders/create-orders/send-draft). Check the recipient and available inventory first. Marking the draft paid prematurely prevents the invoice checkout link from working.
+
+## A second check for long orders
+
+For a two-item sale, the table above is enough. For a longer list, try this illustrative, untested prompt with fictional line labels and amounts. Leave out customer data, addresses, notes and invoice links.
+
+> Compare the old order, copied draft and proposed quote by item key, variant and quantity. Flag missing items, changed unit prices, repeated one-time fees, discounts and shipping. Treat an unset cost as unknown. Reconcile each known subtotal and explain the change from the original in dollars. Leave substitutions unapproved and list questions for the buyer. Do not edit orders, contact anyone or assume that stock is held.
+
+Copy the [repeat-order prompt](/resources/shopify-merchant-prompt-library#shopify-duplicate-order-repeat-customer) and check its arithmetic against the draft. A result that treats unset shipping as free needs correction.
+
+**Setting up your first order desk?** Use [Start a Shopify Store](/start-a-shopify-store) to plan a sample quote before you [review Shopify’s trial terms](https://www.shopify.com/free-trial). AdsX may earn a commission on qualifying signups through that link.
+
+*AdsX reviewed Shopify’s documentation on December 15, 2026. The example uses invented prices and does not represent a live checkout test.*
