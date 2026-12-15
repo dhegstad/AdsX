@@ -551,3 +551,11 @@ Published and verified [three new Shopify guides](publication-2026-12-14-shopify
 The production build and all 36 tests passed, including an isolated PostgreSQL newsletter lifecycle test with simulated delivery. The rendered audit found no issues across 653 articles and 1,078 affiliate links. Checked ten routes at 320, 390 and 1280 pixels locally and 390 pixels on production. Verified article attribution, the consent form, prompt search and copy, canonical URLs, schema, media and sitemap membership. No live newsletter submission or campaign. IndexNow acknowledged the three new guides and expanded library. The receipt gives no ranking or indexing evidence.
 
 Use the next weekly review to compare confirmed signup cohorts and qualifying actions. Recheck draft duplication, mixed preorder payments and translated gift card notifications against current releases before choosing the next batch.
+
+## December 15 — Repeat orders, preorder payments and gift card translations
+
+Published and verified [three new Shopify guides](publication-2026-12-15-shopify-orders.json) in [release #228](https://github.com/dhegstad/AdsX/pull/228). Zero shortfall. Added three ungated prompts for 128 total, three incoming article links and four original graphics. Updated the existing preorder app comparison using official listings and a worked cost example. Retained its February publication date. Added verified metadata for the Shopify Academy draft order video and recorded Timesact program research without enabling referral links. Protected guides stayed unchanged.
+
+The production build, editorial checks and 36 regression tests passed. Eight more validation and lifecycle checks covered the four article sources on an isolated database with simulated email. The rendered audit found no issues across 656 articles and 1,079 affiliate links. Local checks covered eight routes at 320, 390 and 1280 pixels. Verified live mobile layouts, attribution, canonical URLs, schema, sitemap, images and prompt copying. No live form submissions, referral clicks or campaigns. IndexNow acknowledged the three guides, revised comparison and expanded library. Search indexing is unconfirmed.
+
+Next review the confirmed signup cohorts and qualifying actions in the weekly report. Recheck the order export, customer merge and sender address briefs against current coverage.
