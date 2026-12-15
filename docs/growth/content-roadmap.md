@@ -1,6 +1,6 @@
 # Content roadmap — accelerated sprint
 
-## December 15 Shopify order guides
+## December 15 published Shopify order guides
 
 The [December 15 release manifest](publication-2026-12-15-shopify-orders.json) tracks three new guides on repeating a customer order, combining preorder deposits and checking personalized gift card emails across languages. The updated preorder app comparison uses a common launch example. The free library expands to 128 prompts. Preserve the November 28 observation group.
 
