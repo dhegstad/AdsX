@@ -1,0 +1,73 @@
+---
+title: "How Shopify Combines Preorder Deposits and Due Dates"
+excerpt: "Work out what a buyer owes today and when the balance falls due. Check how Shopify handles two fixed dates or a payment due on fulfillment."
+date: "2026-12-15"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store", "start-a-store", "ai-commerce"]
+tags: ["Shopify","Preorders","Checkout","Merchant AI"]
+image: "/images/editorial/shopify-preorder-deposits-multiple-due-dates.png"
+imageAlt: "A $30 lamp deposit and a $10 shade deposit total $40 at checkout. Both remaining balances, $90 and $50, are due on March 5 for a total of $140."
+---
+
+Your lamp is due for payment on March 5. The matching shade is due on March 19. A shopper adds both preorders to the same Shopify cart. Can you promise them two separate payment dates?
+
+**For two fixed dates, Shopify uses the earlier date for both preorders.** The deposits add together at checkout. If one of the payment terms instead calls for payment on fulfillment, that term takes priority over a fixed date. A product page that describes one item perfectly can still give the wrong impression about a pair.
+
+## Price the basket before you write the offer
+
+Suppose a lighting shop plans a small release. Here are the terms for each product on its own. All amounts are illustrative USD, excluding shipping, tax and discounts.
+
+| Product | Price | Deposit | Balance | Due alone |
+|---|---:|---:|---:|---|
+| Lamp base | $120 | $30 | $90 | March 5 |
+| Shade | $60 | $10 | $50 | March 19 |
+| Together | $180 | $40 | $140 | March 5 |
+
+![A $30 lamp deposit and a $10 shade deposit total $40 at checkout. Both remaining balances, $90 and $50, are due on March 5 for a total of $140.](/images/editorial/shopify-preorder-deposits-multiple-due-dates.png)
+
+*Original AdsX illustration of Shopify’s fixed-date rule for two preorders.*
+
+The buyer pays $40 today. Subtract that from $180 to get $140 outstanding. Now check the timing. A buyer who budgeted for $90 on March 5 needs **another $50 two weeks earlier** than the shade page suggests. There’s no second $50 balance on March 19 in this example.
+
+A useful line for the collection page would be “Ordering the base and shade together? Both deposits are due at checkout. Both remaining balances are due March 5.” Keep estimated dispatch windows alongside that wording. Moving a payment date says nothing about when the supplier will deliver the shades.
+
+## What changes if one item is due on fulfillment?
+
+Keep the same prices and deposits. Change the shade to **due on fulfillment** and leave the lamp due March 5. Under [Shopify’s multiple-preorder rules](https://help.shopify.com/en/manual/products/purchase-options/pre-orders/setup), the $40 deposit stays the same. The $140 balance now follows the fulfillment term. Remove the fixed March 5 promise for the combined order.
+
+Before you advertise that configuration, ask the app provider what happens if you fulfill the base first. For example, [Timesact’s billing documentation](https://timesact.com/pages/docs-plans-and-billing) lists charge on fulfillment as a paid feature and describes collection once every item in the order is fulfilled. For a store using that setting, shipping the lamp alone could leave the balance outstanding while the shade is delayed. Confirm the behavior of your own app and plan.
+
+Even a correct due date doesn't prove collection. Shopify’s [preorder management guidance](https://help.shopify.com/en/manual/products/purchase-options/pre-orders/manage-pre-orders) explains that a later payment attempt can require the buyer to confirm it with their bank. Assign someone to review unpaid balances before committing cash to another supplier order.
+
+## Check the store can offer these terms
+
+Shopify’s [preorder requirements](https://help.shopify.com/en/manual/products/purchase-options/pre-orders) call for a preorder app and Shopify Payments or PayPal Express. Complete setup in the app. A product badge, an inventory setting or a paragraph of AI-generated copy can't schedule a future charge.
+
+Check the sales channel and checkout before choosing an app. Shopify lists Online Store and custom storefronts, excludes customized checkouts and rules out Shop Pay, Apple Pay and Google Pay for these purchases. The customer must accept the purchase option at checkout. Verify app access and [permission to approve charges](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) before starting a paid app trial.
+
+Use the [preorder app cost comparison](/blog/best-shopify-preorder-apps) to price your expected volume. If you build each unit after purchase and need full payment today, compare the [made-to-order workflow](/blog/shopify-preorders-vs-made-to-order) first.
+
+## Run four cart checks
+
+Use an app-supported test environment before accepting orders. Record the terms displayed on the product page, in the order summary and at the payment step. Stop before placing a live order.
+
+1. **Base alone.** Look for $30 today and $90 due March 5.
+2. **Shade alone.** Check $10 today and $50 due March 19 under the original terms.
+3. **Both fixed dates.** Verify the $40 deposit and March 5 due date for $140. Remove the base and check whether the shade goes back to its standalone terms.
+4. **One fulfillment term.** In a separate test configuration, verify the revised trigger. Ask for evidence of what happens on a partial shipment. If your test ends at checkout, leave later collection unverified.
+
+Adding an in-stock item introduces another case. Shopify says Payment Customization Functions in a mixed cart only affect the regular products. Keep that item separate in your worksheet.
+
+## Check the wording with AI
+
+This illustrative prompt is untested. Use fictional values and public copy only.
+
+> Read the supplied two preorder offers and checkout wording. List each deposit and balance, then add the deposits. For fixed dates use the earliest date for both balances. If either is due on fulfillment, use that term for both and flag partial fulfillment for app review. Compare the result with each promise to the buyer. Leave taxes, shipping, collection success and missing inputs unresolved. Suggest one sentence for the pair without inventing a dispatch date.
+
+The [copyable preorder prompt](/resources/shopify-merchant-prompt-library#shopify-preorder-deposits-multiple-due-dates) helps spot wording conflicts. Check the answer against the checkout and app settings before publishing.
+
+**Planning a first release?** Use [Start a Shopify Store](/start-a-shopify-store) to list the payments you need to test, then [check Shopify’s trial terms](https://www.shopify.com/free-trial). AdsX may earn a commission on qualifying signups through this link.
+
+*AdsX reviewed the linked documentation on December 15, 2026. The lighting shop is fictional. No live charges or app tests were run.*
