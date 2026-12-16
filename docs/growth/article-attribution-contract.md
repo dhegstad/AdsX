@@ -4,7 +4,7 @@ Updated November 28, 2026.
 
 - Shopify Impact SubId1 identifies the page containing the final commercial link; SubId2 identifies its placement. Article links are tagged in server-rendered HTML and do not rely on GA4.
 - SubId3 identifies a known article directly or explicitly carried to a launch decision page through `from_article`. It is an assisted-source view of the same action, not extra revenue. Browser JavaScript adds this assist on the destination page; the final CTA page remains tagged without JavaScript.
-- Supported bridge pages: Start a Shopify Store, Shopify Free Trial Deal, startup cost calculator, launch checklist, Shopify-fit guide and Start a Store topic hub. Article body, navigation and related-resource links carry the article in the URL. This is not cross-device or full multi-touch attribution; returning direct visits and links without explicit context cannot reconstruct prior articles.
+- Supported bridge pages: Start a Shopify Store, Shopify Free Trial Deal, startup cost calculator, Shopify vs Whop vs Square calculator, launch checklist, Shopify-fit guide and Start a Store topic hub. Article body, navigation and related-resource links carry the article in the URL. This is not cross-device or full multi-touch attribution; returning direct visits and links without explicit context cannot reconstruct prior articles.
 - No attribution cookie, browser storage, personal identifier or email address is placed in these URLs. Query parameters are descriptive, not tamper-proof evidence of causality.
 - Every published article receives an optional newsletter CTA. The known-article registry is regenerated before development and production builds. Customized topic copy is optional and no longer controls tracking eligibility.
 - The newsletter page and subscribe endpoint validate article sources against that registry. Generic/direct or unknown sources are `/newsletter`, not invented article IDs. Prompt-library sources remain separate.
@@ -14,3 +14,7 @@ Updated November 28, 2026.
 - Do not backfill historical blank article tags from timing, geography or guesses. Preserve provider evidence privately.
 
 Checks: `node --test scripts/affiliate-links.test.mjs scripts/article-attribution.test.mjs scripts/newsletter-sources.test.mjs scripts/newsletter.test.mjs scripts/article-outcomes.test.mjs`; `npm run build`. The database lifecycle test requires its dedicated test database and must be reported as skipped when absent.
+
+## Platform calculator
+
+The calculator tags its own subscription path with `source=platform-calculator`. The stored source is `/tools/shopify-whop-square-calculator`. An explicit, recognized `from_article` can identify an assist on calculator events and Shopify SubId3. The signup stays with the calculator. Never infer a confirmed subscription on an earlier article from an assist, or attribute Whop revenue to a page based on outbound traffic alone.
