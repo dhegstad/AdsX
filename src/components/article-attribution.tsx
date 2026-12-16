@@ -1,5 +1,6 @@
 'use client';
 import {useEffect} from 'react';
+import {currentPlacement} from '@/lib/calculator-distribution.mjs';
 import {usePathname} from 'next/navigation';
 import {sourceArticle,assistedAffiliateHref} from '@/lib/article-attribution.mjs';
 
@@ -10,7 +11,7 @@ export function ArticleAttribution(){
   useEffect(()=>{
     const update=(anchor:HTMLAnchorElement)=>{
       const article=sourceArticle(window.location.pathname,window.location.search);
-      const href=assistedAffiliateHref(anchor.href,article);
+      const href=assistedAffiliateHref(anchor.href,article,currentPlacement());
       if(href!==anchor.href)anchor.href=href;
     };
     document.querySelectorAll<HTMLAnchorElement>('a[href*="shopify.pxf.io"]').forEach(update);

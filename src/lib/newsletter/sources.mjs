@@ -1,3 +1,4 @@
+import {placements,signupKey,signupPath} from '../calculator-distribution.mjs';
 import {publishedArticleSlugs} from './published-articles.mjs';
 // Selected from the latest complete 28-day Search Console report, ending Nov 26.
 // Keep private traffic and referral counts outside the public repository.
@@ -50,6 +51,7 @@ export const articleNewsletterSources = {
   'claude-code-shopify-theme-liquid-build-guide': 'ai',
 };
 export function newsletterSourcePath(source) {
+  for (const id of placements) if (source === signupKey(id)) return signupPath(id);
   if (source === 'platform-calculator') return '/tools/shopify-whop-square-calculator';
   if (source === 'prompt-library') return '/resources/shopify-merchant-prompt-library';
   if (typeof source === 'string' && publishedArticleSlugs.has(source)) return `/blog/${source}`;
@@ -61,6 +63,7 @@ export function newsletterArticleHref(slug) {
 
 // Validate submitted paths too: clients cannot invent article records.
 export function validatedNewsletterPath(path) {
+  for (const id of placements) if (path === signupPath(id)) return path;
   if (path === '/tools/shopify-whop-square-calculator') return path;
   if (path === '/resources/shopify-merchant-prompt-library') return path;
   return typeof path === 'string' && path.startsWith('/blog/')
