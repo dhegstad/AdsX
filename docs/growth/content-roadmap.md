@@ -1,6 +1,6 @@
 # Content roadmap — accelerated sprint
 
-## December 16 Shopify store data guides
+## December 16 published Shopify store data guides
 
 The [December 16 manifest](publication-2026-12-16-shopify-store-data.json) covers three guides on blank cells in order exports, profile selection during a customer merge and sender address rewrites. A free browser tool checks masked order rows. The prompt library grows to 131. The affiliate app comparison now accounts for sales fees, review limits and availability.
 

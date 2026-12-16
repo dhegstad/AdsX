@@ -559,3 +559,11 @@ Published and verified [three new Shopify guides](publication-2026-12-15-shopify
 The production build, editorial checks and 36 regression tests passed. Eight more validation and lifecycle checks covered the four article sources on an isolated database with simulated email. The rendered audit found no issues across 656 articles and 1,079 affiliate links. Local checks covered eight routes at 320, 390 and 1280 pixels. Verified live mobile layouts, attribution, canonical URLs, schema, sitemap, images and prompt copying. No live form submissions, referral clicks or campaigns. IndexNow acknowledged the three guides, revised comparison and expanded library. Search indexing is unconfirmed.
 
 Next review the confirmed signup cohorts and qualifying actions in the weekly report. Recheck the order export, customer merge and sender address briefs against current coverage.
+
+## December 16 — Order exports, customer merges and sender addresses
+
+Published [three new guides and a free order row checker](publication-2026-12-16-shopify-store-data.json) in [release #230](https://github.com/dhegstad/AdsX/pull/230). Zero article shortfall. Added three prompts for 131 total, four original diagrams and incoming links from related guides. Updated the affiliate app comparison with current sales fees and GoAffPro’s listing status while preserving its publication date. Recorded two partner programs without activating referrals. Preserved the November 28 packages and October 31 guides.
+
+Production build, editorial checks and 49 tests passed, including isolated database checks with simulated delivery and five calculation tests. The rendered audit covered 659 articles and 1,082 affiliate links with no issues. Checked nine routes at 320, 390 and 1280 pixels locally and 390 pixels live. Verified the row checker, consent forms, article attribution, prompt copying, canonical URLs, structured data, media and sitemap. No live subscriptions or referral clicks generated. IndexNow acknowledged six URLs. Receipt gives no ranking or indexing evidence.
+
+Next review qualifying referrals and confirmed signup cohorts. Recheck the customer import, sales report timing and two-shipment order status briefs against recent publications.
