@@ -1,3 +1,4 @@
+import {placementFields} from './calculator-distribution.mjs';
 import {assistedAffiliateHref} from './article-attribution.mjs';
 // AdsX's Impact link for the Shopify affiliate program. Keep the publisher,
 // asset and campaign IDs together; changing these can change who gets credit.
@@ -119,6 +120,7 @@ export function trackAffiliateClick(opts: AffiliateTagOptions): void {
   ).gtag;
   gtag?.("event", "affiliate_click", {
     provider: "shopify",
+    ...placementFields(),
     post_slug: opts.slug,
     placement: opts.placement,
   });

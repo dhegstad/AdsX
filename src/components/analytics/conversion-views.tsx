@@ -1,6 +1,7 @@
 "use client";
 import {useEffect} from "react";
 import {usePathname} from "next/navigation";
+import {placementFields} from "@/lib/calculator-distribution.mjs";
 import {sourceArticle} from "@/lib/article-attribution.mjs";
 import {isWhopReferralUrl} from "@/lib/whop-referral";
 
@@ -39,7 +40,7 @@ export function ConversionViews(){
         const key=provider+"-"+placement;
         if(!sent.has(key)){
           sent.add(key);
-          ga("event","conversion_link_view",{provider,placement,post_slug:post,origin_article:origin||"direct"});
+          ga("event","conversion_link_view",{provider,placement,...placementFields(),post_slug:post,origin_article:origin||"direct"});
         }
       }
       if(timer!==undefined)window.clearInterval(timer);

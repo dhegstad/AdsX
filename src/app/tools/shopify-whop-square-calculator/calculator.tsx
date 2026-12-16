@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "@/components/article-aware-link";
 import { ShopifyAffiliateLink } from "@/components/shopify-affiliate-link";
 import { WHOP_REFERRAL_URL, trackWhopReferralClick } from "@/lib/whop-referral";
+import {currentPlacement,placementFields,signupKey} from "@/lib/calculator-distribution.mjs";
 import { sourceArticle } from "@/lib/article-attribution.mjs";
 import { calculate, initialRates, path, presetFromHash, presets, providers, readSales, slug,
   type Preset, type Provider, type Rate, type Sales } from "./costs";
@@ -27,7 +28,7 @@ const fields: [keyof Rate,string][] = [
 ];
 function send(event:string, tags:Record<string,string>={}) {
   const win=window as Window & {gtag?:(...args:unknown[])=>void};
-  win.gtag?.("event",event,{tool_id:slug,origin_article:sourceArticle(location.pathname,location.search)||"direct",...tags});
+  win.gtag?.("event",event,{tool_id:slug,...placementFields(),origin_article:sourceArticle(location.pathname,location.search)||"direct",...tags});
 }
 function Field({label,value,onValue,max,whole=false,min=0,disabled=false}:{
   label:string;value:string;onValue:(v:string)=>void;max:number;whole?:boolean;min?:number;disabled?:boolean;
@@ -42,6 +43,23 @@ export default function Calculator({embed=false}:{embed?:boolean}) {
   const [sales,setSales]=useState<Sales>(presets.mixed);
   const [rates,setRates]=useState(initialRates);
 
+  const [signup,setSignup]=useState('platform-calculator');
+  const arrived=useRef(false);
+  useEffect(()=>{
+    if(embed) return;
+    const id=currentPlacement();
+    setSignup(signupKey(id));
+    if(!id) return;
+    let tries=0;
+    const timer=window.setInterval(()=>{
+      if(!arrived.current && !document.hidden && (window as Window & {gtag?:unknown}).gtag){
+        arrived.current=true;
+        send("platform_arrival");
+      }
+      if(arrived.current || ++tries>=40) window.clearInterval(timer);
+    },250);
+    return ()=>window.clearInterval(timer);
+  },[embed]);
   const [copy,setCopy]=useState("");
   const [manual,setManual]=useState("");
   const settings=useRef<HTMLDetailsElement>(null);
@@ -151,7 +169,7 @@ export default function Calculator({embed=false}:{embed?:boolean}) {
       <section className={css.signup}>
         <h2>Catch the next price change</h2>
         <p>Get Shopify app pricing updates and practical AI workflows by email. Confirm your address to subscribe. Unsubscribe anytime.</p>
-        <a href="/newsletter?source=platform-calculator" onClick={()=>send("newsletter_cta_click",{post_slug:slug,placement:"calculator-result"})}>Join the free AdsX newsletter →</a>
+        <a href={"/newsletter?source="+signup} onClick={()=>send("newsletter_cta_click",{post_slug:slug,placement:"calculator-result"})}>Join the free AdsX newsletter →</a>
       </section>
       <p className={css.note}>AdsX may earn a commission from qualifying Shopify or Whop referrals. AdsX owner Dennis Hegstad works at Whop. Each provider sets its own terms.</p>
       <div className={css.actions}>
