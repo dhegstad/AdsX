@@ -1,0 +1,75 @@
+---
+title: "Which Shopify Customer Profile Survives a Merge?"
+excerpt: "See which record Shopify keeps, what can block a customer merge and why a shared address or a canceled subscription deserves a second look."
+date: "2026-12-16"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store", "start-a-store", "ai-commerce"]
+tags: ["Shopify","Customer accounts","Store operations","Merchant AI"]
+image: "/images/editorial/shopify-merge-customer-profiles.png"
+imageAlt: "When both profiles have email, the retained address decides which profile remains. With one email, its profile stays. With neither, the profile selected in the search stays."
+---
+
+A customer wants last year's purchases to appear under a new email address. You find two profiles. The older record has the order history. The newer one has the login the customer uses now. Which profile should you open first?
+
+**When both Shopify profiles have an email address, the address you keep determines which profile remains.** Opening the oldest record first doesn't guarantee that its customer ID will survive. Before you click Merge, check how your support and loyalty apps identify the customer.
+
+## Decide whether this is a merge request
+
+Ask what the shopper is trying to do. Correcting a delivery contact, changing where a receipt goes and combining a purchase history are three separate requests.
+
+Shopify’s [customer management guide](https://help.shopify.com/en/manual/customers/manage-customers) explains that editing an order’s contact email doesn't transfer the order to another account. You also can't move just one order between accounts. If a customer wants to see purchases belonging to another person in the household, combining profiles would bring together far more information than that one order.
+
+Verify ownership of both records using your store’s approved process. Matching surnames, shared delivery addresses and similar spelling can help you find candidates. They can't establish identity. **A completed merge is irreversible.** Shopify says it doesn't notify the customer when you perform one.
+
+## Work out which record will remain
+
+Call the profile you open A and the one you select under **Find a customer to merge with** B. The following rules apply to that workflow.
+
+![When both profiles have email, the retained address decides which profile remains. With one email, its profile stays. With neither, the profile selected in the search stays.](/images/editorial/shopify-merge-customer-profiles.png)
+
+*Original AdsX illustration based on Shopify’s customer profile rules.*
+
+| What the two profiles contain | What to expect |
+|---|---|
+| Both have email, and you retain A’s email | A remains |
+| Both have email, and you retain B’s email | B remains |
+| Only A has an email address | A remains |
+| Only B has an email address | B remains |
+| Neither has an email address | The profile you selected in the search, B, remains |
+
+Imagine a fictional shop that keys its loyalty records to A. The buyer verifies both accounts and wants to use B’s email. The table points to B. Shopify combines order history, but the table tells you nothing about the points in a separate app. Look up the app’s merge behavior and record the current balances privately. If the app owner can't explain what happens to the points, leave the records separate while you investigate.
+
+## Check the restrictions before doing any cleanup
+
+A disabled merge can be the correct behavior even for two records that belong to the same person. Check **both** profiles.
+
+- **Subscription history.** Even a past subscription contract can block the merge. Canceling a subscription doesn't erase that history.
+- **Business accounts.** Check current company links and previous B2B orders.
+- **Payment and login features.** Shopify lists a vaulted card, a store credit account and a Multipass login as restrictions. A zero balance doesn't tell you whether a credit account exists.
+- **Record status.** Check for deleted or redacted profiles, pending redaction or customer data requests and a merge already underway.
+- **Combined limits.** Notes must fit within 5,000 characters including spaces. The combined profile can have at most 250 tags. For example, 3,200 characters plus 1,950 already exceeds the notes limit by 150.
+
+Don't remove credit, delete customer history or cancel services to force a merge. If the records came from a file, check [Shopify’s customer import rules](https://help.shopify.com/en/manual/customers/import-export-customers) before uploading it again. Overwriting matching records can replace data that you need to review.
+
+## Review the proposed profile in admin
+
+A teammate needs the [Customers → Merge permission](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions). In **Customers**, open the first profile and select **More actions → Merge customer**. Search for the second profile and choose it. Stop at the preview.
+
+1. Under **Merged customer**, compare what Shopify proposes to keep and discard. Review the name, contact fields, default address, tax settings, tags and notes.
+2. Use **Change contact information** on desktop if the wrong contact is selected. Recheck the table above after any change. Open **View merge details** to inspect the proposed result.
+3. Review email and SMS preferences individually. Shopify describes a case where one record subscribed to both channels and the other didn't, and the combined record is subscribed. If your records show conflicting choices, pause and resolve the discrepancy with the person responsible for customer consent.
+4. Confirm only after the identity, restrictions and app checks are complete. Then compare the order history, draft orders and connected app records with the expected result. Include a sign-in check in your [customer account review](/blog/shopify-customer-accounts-upgrade-checklist).
+
+## A private review checklist for your team
+
+For training, use this illustrative, untested prompt with made-up flags. Keep actual customer identifiers, payment details, contact information and notes out of it.
+
+> Review fictional profiles A and B. A is open and B was selected in the search. With two email addresses, the chosen email determines which profile remains. With one, its profile remains. With neither, B remains. Check combined limits of 250 tags and 5,000 note characters including spaces. Flag subscription history, company links, past B2B orders, vaulted cards, store credit accounts, Multipass, data requests, redaction, deletion and concurrent merges. List missing facts and unresolved identity, consent and app questions separately. Use only supplied counts and yes, no or unknown flags. Never infer identity or approve a merge.
+
+Copy the [profile review prompt](/resources/shopify-merchant-prompt-library#shopify-merge-customer-profiles) and try a fictional former subscriber. An answer that ignores the previous contract misses an important restriction.
+
+**Opening a store with an existing customer list?** Use [Start a Shopify Store](/start-a-shopify-store) to plan a small import before you [review Shopify’s current trial terms](https://www.shopify.com/free-trial). AdsX may earn a commission on qualifying signups.
+
+*AdsX reviewed Shopify’s documentation on December 16, 2026. The loyalty example is fictional. No customer records were merged.*

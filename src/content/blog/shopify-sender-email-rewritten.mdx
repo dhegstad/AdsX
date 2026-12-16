@@ -1,0 +1,77 @@
+---
+title: "Why Shopify Sends Email From shopifyemail.com"
+excerpt: "Find the setting behind a rewritten Shopify sender, check domain authentication and DMARC, then test the From address and reply path separately."
+date: "2026-12-16"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store", "start-a-store", "ai-commerce"]
+tags: ["Shopify","Sender email","Store launch","Notifications","Merchant AI"]
+image: "/images/editorial/shopify-sender-email-rewritten.png"
+imageAlt: "For a public mailbox, choose a sender on a domain you control. For a third-party custom domain, check Shopify authentication and a single valid DMARC record."
+---
+
+Your first order confirmation shows the right store name, but tapping it reveals an address like `store+123@shopifyemail.com`. Your shop opens on its own domain and mail reaches your support inbox. Why did the sender change?
+
+**Start in Settings → Notifications → Sender email.** Shopify can rewrite the visible From address when it can't send under your chosen domain. The digits identify the store. You can have a working website and a working inbox while the sender still needs attention.
+
+## Find the address Shopify actually uses
+
+Imagine a pottery shop with a website at `clay.example`. Its owner signs up for Shopify with a personal Gmail account. A forwarding rule sends mail addressed to `hello@clay.example` to that inbox. The owner updates the store email in General, yet customers still see Shopify’s address.
+
+The missing check is the sender field. [Shopify’s email settings guide](https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-your-email) distinguishes two settings.
+
+- **Store email** appears in Settings → General. Changing this field won't change the sender on a customer receipt.
+- **Sender email** appears in Settings → Notifications. Shopify uses it for customer-facing messages, including order confirmations. Contact form submissions from the online store also go here.
+
+Have the owner or a teammate with [permission to manage Notifications](https://help.shopify.com/en/manual/your-account/users/roles/permissions/settings-permissions) check the current value. First establish which service sent the email. An app that sends its own receipts may have separate settings.
+
+![For a public mailbox, choose a sender on a domain you control. For a third-party custom domain, check Shopify authentication and a single valid DMARC record.](/images/editorial/shopify-sender-email-rewritten.png)
+
+*Original AdsX illustration of two common starting points for a sender check.*
+
+## If the authentication option is missing
+
+Look at the part of the sender address after the @ sign. Shopify doesn't display **Email domain authentication** for public domains such as Gmail or Yahoo. You can't change their domain records. You can keep reading mail in Gmail while using an address on a domain you control as the sender.
+
+For a third-party custom domain, Shopify also requires an eligible paid plan to display the authentication setting. If you're still evaluating a store, check plan eligibility before spending time on DNS. A trial screen alone can't establish that your domain records are wrong.
+
+If you bought the domain through Shopify, Shopify normally configures authentication and DMARC automatically. Check whether anyone later removed or reverted a record. For a domain registered elsewhere, identify who manages its DNS. That might be a different company from your email host.
+
+## Read the status before changing records
+
+| What you see | What to do next |
+|---|---|
+| A public provider address | Set up a working custom address first. Save it as the sender. |
+| A third-party address with setup available | Open Email domain authentication and follow the records shown for this store. |
+| Propagating | Give the change time. Shopify says DNS updates can take up to 48 hours. |
+| Update recommended | The domain is still authenticated. Review the recommended records before scheduling a change. |
+| Authenticated, but a new receipt still shows Shopify’s address | Check the sender domain’s DMARC record and confirm which service issued the receipt. |
+
+For third-party domains, Shopify offers automatic setup with Cloudflare, GoDaddy and IONOS. Finish the provider approval and return to Shopify so the check starts. Automatic setup covers the CNAME records for DKIM and SPF. **DMARC still needs a separate check.**
+
+If you use manual setup, copy every CNAME exactly as displayed in your admin. Shopify says these records handle SPF for its sender setup. You don't need an extra SPF text record for this purpose. Use **I updated DNS records** to begin verification.
+
+Shopify’s [sender rewrite guidance](https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/email-rewrites) calls for **one valid DMARC record**. Publishing a second one can cause validation to fail. If another service already uses the domain, ask the DNS administrator to review the existing policy. Preserve working mail routing and avoid changing unrelated records. Keep a private change log using the [domain connection checklist](/blog/connect-existing-domain-shopify-email-checklist).
+
+## Test all three directions
+
+Return to the pottery shop. The owner saves the custom sender and waits for verification. Before opening the store, the team runs three separate checks using inboxes they control.
+
+1. **Outbound.** Send a fresh [notification test](https://help.shopify.com/en/manual/fulfillment/setup/notifications/customizing-notification-template). Expand the sender details on a phone. Record the address, the message type and the time. Old email won't change.
+2. **Inbound.** Reply from another inbox and confirm who receives the message. Then try the [store contact form](/blog/shopify-contact-form-launch-test). A missing submission deserves its own investigation.
+3. **Staff response.** Reply as support and inspect the address the customer would see. [Shopify forwarding](https://help.shopify.com/en/manual/domains/email-forwarding-and-hosting/email-forwarding) can deliver messages to another inbox. Sending replies from a custom address requires appropriate email hosting.
+
+A branded From address doesn't guarantee inbox placement. If a fresh Shopify message still shows a rewrite after the records settle, send support the time, notification type and status through its private support channel.
+
+## Prepare a handoff without sharing your DNS
+
+This illustrative AI prompt is untested. Use labels only, leaving out addresses, domains, record values, message headers and customer information.
+
+> Review these fictional observations about an order email. Separate the sending service, public or custom sender, domain manager, plan eligibility, Shopify authentication status, DMARC record count, new receipt result, inbound reply and staff response. Return the first unresolved check, its owner and evidence needed. Keep missing facts unknown. Do not generate DNS values, change a policy, send messages or declare delivery successful.
+
+The [copyable prompt](/resources/shopify-merchant-prompt-library#shopify-sender-email-rewritten) should distinguish a missing authentication option from an unsuccessful check.
+
+**Setting up your first store?** Use [Start a Shopify Store](/start-a-shopify-store) to plan your launch and [check Shopify’s current trial terms](https://www.shopify.com/free-trial) before choosing a plan. AdsX may earn a commission on qualifying signups through that link.
+
+*AdsX reviewed the documentation on December 16, 2026. The pottery shop is fictional. We did not change a domain or send a live test.*

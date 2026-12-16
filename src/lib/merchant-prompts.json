@@ -1511,5 +1511,41 @@
     "review": "Use invented placeholders. Keep gift card codes, links and addresses private. Ask a fluent reviewer to check each language.",
     "guide": "/blog/shopify-gift-card-email-translation-check",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-order-csv-blank-rows",
+    "title": "Check for double-counted order totals",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "A fabricated sample with masked order labels, quantities and totals in one currency",
+    "prompt": "Read a small fictional table of order aliases, line quantities and order totals in one currency. Count rows, distinct aliases and units separately. For each alias, require exactly one populated total, treating zero as populated. Flag missing keys, repeated totals and groups with no total. If any check fails, withhold the combined amount. Never fill down prices, infer missing values or treat an order total as a payout. Show the arithmetic and list what a person should check in the source.",
+    "output": "Counts, arithmetic and unresolved groups to compare with Shopify",
+    "review": "Compare every group with the source and withhold the sum on ambiguous totals. Keep customer data private.",
+    "guide": "/blog/shopify-order-csv-blank-rows",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-merge-customer-profiles",
+    "title": "Review a customer profile merge",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Two fictional records with email presence, retained email, restrictions, consent and count flags",
+    "prompt": "Review fictional profiles A and B. A is open and B was selected in the search. With two email addresses, the chosen email determines which profile remains. With one, its profile remains. With neither, B remains. Check combined limits of 250 tags and 5,000 note characters including spaces. Flag subscription history, company links, past B2B orders, vaulted cards, store credit accounts, Multipass, data requests, redaction, deletion and concurrent merges. List missing facts and unresolved identity, consent and app questions separately. Use only supplied counts and yes, no or unknown flags. Never infer identity or approve a merge.",
+    "output": "Expected surviving profile, blocked cases and open review questions",
+    "review": "A person must verify identity, permission and preview details. A merge is permanent.",
+    "guide": "/blog/shopify-merge-customer-profiles",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-sender-email-rewritten",
+    "title": "Trace a rewritten Shopify email sender",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional email service, sender type, plan, authentication status and message test results",
+    "prompt": "Review these fictional observations about an order email. Separate the sending service, public or custom sender, domain manager, plan eligibility, Shopify authentication status, DMARC record count, new receipt result, inbound reply and staff response. Return the first unresolved check, its owner and evidence needed. Keep missing facts unknown. Do not generate DNS values, change a policy, send messages or declare delivery successful.",
+    "output": "First unresolved sender or reply check, owner and missing evidence",
+    "review": "Do not share actual domains, headers or DNS values. Confirm settings with the domain administrator.",
+    "guide": "/blog/shopify-sender-email-rewritten",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]
