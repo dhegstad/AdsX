@@ -1,11 +1,11 @@
-import Link from "next/link";
+import Link from "@/components/article-aware-link";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { HubPage } from "@/components/marketing/hub-page";
 
 export const metadata = createPageMetadata({
   title: "How to Start a Shopify Store (2026) — Step-by-Step",
   description:
-    "Start a Shopify store the practical way: what the signup actually asks, which plan to pick, and the $1/month deal that covers your first three months. No credit card to begin.",
+    "Prepare your first product, check Shopify plan costs and test checkout before opening your store. See which costs start after the trial.",
   path: "/start-a-shopify-store",
   keywords: [
     "start a shopify store",
@@ -22,22 +22,16 @@ export default function StartAShopifyStorePage() {
       slug="start-a-shopify-store"
       eyebrow="SHOPIFY // GET STARTED"
       title="Start a Shopify Store"
-      subtitle="Everything you need to launch is an afternoon of work — not a business plan. Here's exactly what the signup asks, which plan to pick, and how the $1/month deal covers your first three months."
+      subtitle="Prepare a product, check your recurring costs and make sure you can fulfill the first order before you open."
       intro={
         <>
           <p>
-            The hardest part of starting a store isn&rsquo;t the software — it&rsquo;s
-            the decisions people think they have to make first. You don&rsquo;t need
-            a registered business, a finished brand, product photography, or a
-            credit card to open a Shopify account. You need an email address and
-            a rough idea of what you&rsquo;ll sell. Everything else is changeable
-            later.
+            Start with your product price, a shipping quote and one photo. The trial starts at signup.
+            If you need time to gather those details, work through the{" "}
+            <Link className="text-[#64e6bb] underline" href="/blog/shopify-free-trial-what-to-setup-2026">trial checklist</Link> first.
           </p>
           <p>
-            This page is the short version of the whole path: sign up free, pick
-            a plan when you&rsquo;re ready, and spend your first hour on the four
-            things that actually make a store real. For the screen-by-screen
-            walkthrough, see the{" "}
+            Ready to build? Follow the{" "}
             <Link
               href="/blog/how-to-sign-up-shopify-step-by-step"
               className="text-[#10b981] underline underline-offset-4 hover:text-[#EAEAEA] transition-colors"
@@ -104,8 +98,7 @@ export default function StartAShopifyStorePage() {
                 <li>
                   <strong className="text-[#EAEAEA]">Pick a plan when
                   ready.</strong>{" "}
-                  You choose <em>after</em> the trial starts — that&rsquo;s when
-                  the $1/month promo applies.
+                  Check the offer actually shown in your account and the regular renewal price.
                 </li>
               </ol>
             </>
@@ -116,22 +109,16 @@ export default function StartAShopifyStorePage() {
           body: (
             <>
               <p>
-                Start on <strong className="text-[#EAEAEA]">Basic</strong>. It has
-                everything a new store needs, and Shopify&rsquo;s 2026 promotion
-                makes it <strong className="text-[#EAEAEA]">$1/month for your
-                first 3 months</strong>. After the promo, Basic is $39/month,
-                Grow is $105/month, and Advanced is $399/month — upgrading later
-                takes two clicks and zero migration, so there&rsquo;s no reason to
-                overpay on day one.
+                For a small online shop, check whether Basic covers your staff, sales channels and delivery needs.
+                US monthly list prices are $39 for Basic, $105 for Grow and $399 for Advanced.
+                If you qualify for three $1 months on Basic, twelve paid months would cost $354 before extras.
+                Verify your <Link href="/shopify-free-trial-deal" className="underline">offer and billing dates</Link>.
               </p>
               <p>
-                On card processing, Basic is 2.9% + 30&cent; online (Grow 2.7%,
-                Advanced 2.5%). Turn on{" "}
-                <strong className="text-[#EAEAEA]">Shopify Payments</strong> unless
-                you have a specific reason not to — a third-party gateway adds a
-                2% surcharge per order on Basic (1% on Grow, 0.6% on Advanced),
-                and Shopify Payments is what unlocks Shop Pay&rsquo;s accelerated
-                checkout. Full breakdown in{" "}
+                At 50 online orders of $60 each, the US standard Shopify Payments rate of 2.9% plus 30¢ per order
+                on Basic adds $102 a month. Compare your own volume and payment mix in the{" "}
+                <Link href="/tools/shopify-whop-square-calculator#online" className="text-[#64e6bb] underline">Shopify, Whop and Square fee calculator</Link>.
+                A third-party payment provider can add fees. See{" "}
                 <Link
                   href="/blog/hidden-shopify-costs-how-to-avoid"
                   className="text-[#10b981] underline underline-offset-4 hover:text-[#EAEAEA] transition-colors"
@@ -151,7 +138,7 @@ export default function StartAShopifyStorePage() {
           ),
         },
         {
-          heading: "Your first hour: the four setups that matter",
+          heading: "Four checks before you publish",
           body: (
             <>
               <ul className="ml-4 space-y-2">
@@ -160,8 +147,7 @@ export default function StartAShopifyStorePage() {
                   through Shopify (DNS handled for you) or connect one you own.
                 </li>
                 <li className="before:mr-2 before:text-[#10b981] before:content-['+']">
-                  <strong className="text-[#EAEAEA]">Payments.</strong> Activate
-                  Shopify Payments so you can actually get paid — and get Shop Pay.
+                  <strong className="text-[#EAEAEA]">Payments.</strong> Set up a supported provider and test checkout. Disable test mode before taking real orders.
                 </li>
                 <li className="before:mr-2 before:text-[#10b981] before:content-['+']">
                   <strong className="text-[#EAEAEA]">One product.</strong> Real
@@ -190,17 +176,17 @@ export default function StartAShopifyStorePage() {
         {
           question: "How much does it cost to start?",
           answer:
-            "Signing up and building your store is free during the trial. When you pick a plan, new stores typically get $1/month for the first 3 months on Basic, Grow, or Advanced. After that, Basic is $39/month.",
+            "Check your own trial terms. The US Basic monthly plan is $39 before any eligible promotion. Apps, domains and payment fees are separate.",
         },
         {
           question: "How long does it take to set up?",
           answer:
-            "The signup itself takes about two minutes. Budget roughly an hour for the four setups that make a store real: domain, Shopify Payments, one product, and a free theme.",
+            "Prepare one product first. Payment approval, domain setup and delivery rules can affect how soon you can open. Verify a test order before inviting customers.",
         },
         {
           question: "Can I change my store name or plan later?",
           answer:
-            "Yes. Your store name isn't permanent, and you can upgrade or downgrade plans in two clicks with no migration. Start small and change things as the store grows.",
+            "Yes. Check how a plan change affects billing, staff access and the features your store uses. A store name change is separate from a domain change.",
         },
       ]}
       relatedTitle="Keep reading"

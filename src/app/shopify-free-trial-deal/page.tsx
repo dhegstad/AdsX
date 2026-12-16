@@ -1,6 +1,6 @@
-import Link from "next/link";
+import Link from "@/components/article-aware-link";
 import { createPageMetadata } from "@/lib/seo/metadata";
-import { withShopifyAffiliate } from "@/lib/affiliate";
+import { ShopifyAffiliateLink } from "@/components/shopify-affiliate-link";
 import { HubPage } from "@/components/marketing/hub-page";
 
 const linkStyle = "text-[#10b981] underline underline-offset-4 hover:text-[#EAEAEA] transition-colors";
@@ -21,13 +21,11 @@ export default function ShopifyFreeTrialDealPage() {
       title="Shopify Free Trial + $1/Month Deal"
       subtitle="Check the offer available to your store, then plan for the full subscription cost. Pricing, currency, and eligibility can vary."
       intro={
-        <p>
-          <strong className="text-[#EAEAEA]">Reviewed October 1, 2026:</strong>{" "}
-          <a href={withShopifyAffiliate("https://www.shopify.com/pricing", { slug: "shopify-free-trial-deal", placement: "inline" })} rel="sponsored" className={linkStyle}>Shopify&rsquo;s U.S. pricing page</a>{" "}
-          advertises three days free followed by $1/month for three months.
-          That is $3 in promotional plan charges, with other store expenses
-          separate. Confirm your own offer before selecting a paid plan.
-        </p>
+        <>
+          <p>Shopify&rsquo;s <ShopifyAffiliateLink slug="shopify-free-trial-deal" placement="inline" destination="https://www.shopify.com/pricing" className={linkStyle}>US pricing page</ShopifyAffiliateLink> showed three free days followed by three $1 months when we checked on December 16, 2026. Your location, account and chosen plan can change the offer.</p>
+          <p>For an eligible $39 monthly plan, the first three paid months cost $3 and the next nine cost $351. That is $354 in plan charges for twelve paid months, before extras. At $39 for all twelve months the total is $468. Compare both in the <Link className={linkStyle} href="/tools/shopify-whop-square-calculator#online">first-year fee calculator</Link> by changing promo months from 0 to 3.</p>
+          <p>Have your product ready before you sign up. Use the <Link className={linkStyle} href="/blog/shopify-free-trial-what-to-setup-2026">trial setup checklist</Link> for the first checkout test. AdsX may earn a commission on qualifying Shopify referrals.</p>
+        </>
       }
       sections={[
         {

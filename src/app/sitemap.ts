@@ -61,13 +61,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // Shopify conversion hubs (affiliate money pages)
       {
         url: `${baseUrl}/start-a-shopify-store`,
-        lastModified: CORE_PAGES_UPDATED,
+        lastModified: new Date("2026-12-16"),
         changeFrequency: 'monthly' as const,
         priority: 0.9,
       },
       {
         url: `${baseUrl}/shopify-free-trial-deal`,
-        lastModified: new Date('2026-10-01'),
+        lastModified: new Date("2026-12-16"),
         changeFrequency: 'monthly' as const,
         priority: 0.9,
       },
@@ -86,6 +86,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: `${baseUrl}/resources/shopify-merchant-prompt-library`, lastModified: new Date("2026-12-16"), changeFrequency: "weekly" as const, priority: 0.8 },
       { url: `${baseUrl}/tools/shopify-order-row-checker`, lastModified: new Date("2026-12-16"), changeFrequency: "monthly" as const, priority: 0.8 },
       { url: `${baseUrl}/resources/whop-launch-checklist`, lastModified: new Date("2026-10-04"), changeFrequency: "monthly" as const, priority: 0.8 },
+      { url: `${baseUrl}/tools/shopify-whop-square-calculator`, lastModified: new Date("2026-12-16"), changeFrequency: "monthly" as const, priority: 0.9 },
       // Free planning resource
       { url: `${baseUrl}/resources/shopify-launch-checklist`, lastModified: new Date("2026-09-16"), changeFrequency: "monthly" as const, priority: 0.8 },
       // Tools

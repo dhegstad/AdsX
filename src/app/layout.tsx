@@ -1,3 +1,4 @@
+import {ConversionViews} from "@/components/analytics/conversion-views";
 import {ArticleAttribution} from '@/components/article-attribution';
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
@@ -120,6 +121,7 @@ export default function RootLayout({
           {children}
         </ThemeProvider>
         <ArticleAttribution />
+        <ConversionViews />
         <PrivateAwareSpeedInsights />
       </body>
     </html>

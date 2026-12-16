@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import {useEffect, useState} from "react";
 import {usePathname} from "next/navigation";
 
 // =============================================================================
@@ -128,7 +129,14 @@ function GoogleAnalytics() {
 
 export function Analytics() {
   const pathname=usePathname();
-  if(pathname?.startsWith("/newsletter/")) return null;
+  const [production,setProduction]=useState(false);
+  useEffect(()=>{
+    // QA contexts set this flag before navigation. Keep local and preview
+    // checks out of the live property, including event-only navigation.
+    const qa=(window as Window & {adsxQA?:boolean}).adsxQA;
+    setProduction(!qa && ["www.adsx.com","adsx.com"].includes(location.hostname));
+  },[]);
+  if(!production || pathname?.startsWith("/newsletter/") || pathname?.endsWith("/embed")) return null;
   return (
     <>
       <GoogleAnalytics />

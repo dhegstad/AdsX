@@ -381,6 +381,7 @@ interface BrutalistBlogPostContentProps {
 }
 
 export function BrutalistBlogPostContent({ post, slug, relatedPosts, relatedPages = [], author = null }: BrutalistBlogPostContentProps) {
+  const trialChecklist = slug === "shopify-free-trial-what-to-setup-2026";
   const tocHeadings = extractHeadings(post.content);
   const markdownComponents = createMarkdownComponents(slug);
   const contentParts = splitForMidCta(post.content);
@@ -447,6 +448,12 @@ export function BrutalistBlogPostContent({ post, slug, relatedPosts, relatedPage
               {post.title}
             </h1>
             <p className="text-lg text-[#888] max-w-2xl">{post.excerpt}</p>
+            {trialChecklist && (
+              <nav aria-label="Trial stage" className="mt-5 grid gap-3 text-base text-[#d7dfdc]">
+                <div>Still deciding? <Link className="underline text-[#64e6bb]" href="/shopify-free-trial-deal">Check the offer and renewal</Link></div>
+                <div>Already signed up? <a className="underline text-[#64e6bb]" href="#build-one-product-before-choosing-a-plan">Start with one product</a></div>
+              </nav>
+            )}
           </div>
 
           {/* Meta Sidebar */}
@@ -593,7 +600,7 @@ export function BrutalistBlogPostContent({ post, slug, relatedPosts, relatedPage
             )}
 
             {/* Auto-generated summary when no tldr provided */}
-            {!post.tldr && post.excerpt && (
+            {!trialChecklist && !post.tldr && post.excerpt && (
               <div className="mb-10 border border-[#333] bg-[#111] p-6">
                 <div
                   className="text-xs tracking-widest text-[#888] mb-3 flex items-center gap-2"

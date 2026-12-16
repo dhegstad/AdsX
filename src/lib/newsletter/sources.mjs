@@ -2,6 +2,7 @@ import {publishedArticleSlugs} from './published-articles.mjs';
 // Selected from the latest complete 28-day Search Console report, ending Nov 26.
 // Keep private traffic and referral counts outside the public repository.
 export const articleNewsletterSources = {
+  'shopify-free-trial-what-to-setup-2026': 'launch',
   'shopify-share-unpublished-theme-preview': 'preview',
   'shopify-draft-order-invoice-discount-codes': 'quotes',
   'shopify-gift-card-email-not-received': 'support',
@@ -49,6 +50,7 @@ export const articleNewsletterSources = {
   'claude-code-shopify-theme-liquid-build-guide': 'ai',
 };
 export function newsletterSourcePath(source) {
+  if (source === 'platform-calculator') return '/tools/shopify-whop-square-calculator';
   if (source === 'prompt-library') return '/resources/shopify-merchant-prompt-library';
   if (typeof source === 'string' && publishedArticleSlugs.has(source)) return `/blog/${source}`;
   return '/newsletter';
@@ -59,6 +61,7 @@ export function newsletterArticleHref(slug) {
 
 // Validate submitted paths too: clients cannot invent article records.
 export function validatedNewsletterPath(path) {
+  if (path === '/tools/shopify-whop-square-calculator') return path;
   if (path === '/resources/shopify-merchant-prompt-library') return path;
   return typeof path === 'string' && path.startsWith('/blog/')
     ? newsletterSourcePath(path.slice(6)) : '/newsletter';
