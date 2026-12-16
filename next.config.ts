@@ -70,8 +70,11 @@ const nextConfig: NextConfig = {
     const publicPaths = [
       "/", "/about", "/contact", "/app", "/editorial-policy", "/privacy", "/terms",
       "/is-shopify-right-for-you", "/start-a-shopify-store", "/shopify-free-trial-deal",
-      "/blog/:path*", "/best/:path*", "/integrations/:path*", "/topics/:path*",
-      "/case-studies/:path*", "/tools/:path*", "/resources/:path*", "/guides/:path*",
+      // Vercel expands an empty :path* with a trailing slash. Match section
+      // indexes exactly so www does not send a second 308 to strip the slash.
+      "/blog", "/best", "/integrations", "/topics", "/case-studies",
+      "/blog/:path+", "/best/:path+", "/integrations/:path+", "/topics/:path+",
+      "/case-studies/:path+", "/tools/:path+", "/resources/:path+", "/guides/:path+",
     ];
     const canonical = (source: string, destination = source) => ({
       source,

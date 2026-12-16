@@ -38,7 +38,8 @@ for(const p of pages){
   }
   if(p==="/blog/"+article)assert(html.includes("2026-03-12")&&html.includes("Trial stage")&&html.includes("source="+article));
 }
-for(const p of ["/","/blog","/topics/start-a-store",...pages,"/resources/shopify-merchant-prompt-library","/blog/shopify-1mbb-120-day-free-trial-guide"]){
+const publicRoutes=["/","/blog","/best","/integrations","/topics","/case-studies","/topics/start-a-store",...pages,"/resources/shopify-merchant-prompt-library","/blog/shopify-1mbb-120-day-free-trial-guide"];
+for(const p of publicRoutes){
   const r=await head(p+query);
   assert.equal(r.status,308,p);
   const u=new URL(r.location);
@@ -48,9 +49,9 @@ for(const p of ["/","/blog","/topics/start-a-store",...pages,"/resources/shopify
   assert.equal((await head(u.pathname,"www.adsx.com")).status,200,u.pathname);
 }
 if(!live){
-  for(const p of ["/api/auth/session","/api/newsletter/confirm","/newsletter/confirm","/newsletter/unsubscribe","/login","/sitemap.xml","/robots.txt"]){
+  for(const p of ["/api/auth/session","/api/newsletter/confirm","/newsletter/confirm","/newsletter/unsubscribe","/login","/sitemap.xml","/robots.txt","/tools","/resources","/guides"]){
     const r=await head(p);
     assert(!r.location?.startsWith(origin),p);
   }
 }
-console.log("Verified",live?"production":"local","canonicals, sitemap, source tags and nine single-hop www routes.");
+console.log("Verified",live?"production":"local","canonicals, sitemap, source tags and",publicRoutes.length,"single-hop www routes.");
