@@ -11,6 +11,11 @@ export const articleNewsletterSources = {
   'shopify-gift-card-email-translation-check': 'ai',
   'best-shopify-preorder-apps': 'apps',
 
+  'shopify-order-csv-blank-rows': 'ai',
+  'shopify-merge-customer-profiles': 'support',
+  'shopify-sender-email-rewritten': 'launch',
+  'shopify-affiliate-app-comparison-refersion-goaffpro': 'apps',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

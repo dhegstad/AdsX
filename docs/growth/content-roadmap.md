@@ -1,5 +1,11 @@
 # Content roadmap — accelerated sprint
 
+## December 16 Shopify store data guides
+
+The [December 16 manifest](publication-2026-12-16-shopify-store-data.json) covers three guides on blank cells in order exports, profile selection during a customer merge and sender address rewrites. A free browser tool checks masked order rows. The prompt library grows to 131. The affiliate app comparison now accounts for sales fees, review limits and availability.
+
+Next review confirmed signup cohorts and verified qualifying referrals. Recheck the backlog on customer imports, sales report timing and the order status shown for two shipments. Keep the November 28 conversion packages stable and avoid duplicating recent work.
+
 ## December 15 published Shopify order guides
 
 The [December 15 release manifest](publication-2026-12-15-shopify-orders.json) tracks three new guides on repeating a customer order, combining preorder deposits and checking personalized gift card emails across languages. The updated preorder app comparison uses a common launch example. The free library expands to 128 prompts. Preserve the November 28 observation group.

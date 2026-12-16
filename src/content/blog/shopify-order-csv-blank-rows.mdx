@@ -1,0 +1,70 @@
+---
+title: "Why Shopify Order CSVs Have Blank Cells and Extra Rows"
+excerpt: "Reconcile a Shopify order export without counting an order twice. Follow a two-order example and check a masked sample in a free browser tool."
+date: "2026-12-16"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store", "start-a-store", "ai-commerce"]
+tags: ["Shopify","Order exports","CSV","Reporting","Merchant AI"]
+image: "/images/editorial/shopify-order-csv-blank-rows.png"
+imageAlt: "Two orders use three item rows and contain four units. Count the $68 order total once, then add the second order’s $24 to get $92."
+---
+
+A Shopify export has three lines of merchandise. Only two lines have an order total. If you delete the row with a blank total, you lose an item. If you fill that cell with the amount above it, you can count an entire order twice.
+
+**Keep the item rows. Count each order once.** Shopify’s [order CSV reference](https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders) explains why the file looks uneven. Additional items in the same order get their own lines, and Shopify leaves many order fields blank on those lines.
+
+## Three rows, two orders, four units
+
+Suppose a studio sells towels and soap. One buyer orders two towels and a bar of soap. Another buys a single towel. The simplified export below uses invented order labels, one currency and no shipping, tax, discounts or returns.
+
+| Order | Item | Quantity | Unit price | Order total |
+|---|---|---:|---:|---:|
+| A | Bath towel | 2 | $30 | $68 |
+| A | Soap | 1 | $8 | |
+| B | Hand towel | 1 | $24 | $24 |
+
+Order A contains $60 of towels and $8 of soap. The first row already includes the soap in the $68 total. Order B contributes another $24.
+
+![Two orders use three item rows and contain four units. Count the $68 order total once, then add the second order’s $24 to get $92.](/images/editorial/shopify-order-csv-blank-rows.png)
+
+*Original AdsX illustration of the sample export. The order labels replace customer and order identifiers.*
+
+This tiny file can produce three different mistakes.
+
+- Counting every row as an order gives three orders. A and B are the only two order labels.
+- Dropping the soap row leaves the $92 total intact but makes the warehouse one unit short. The correct unit count is four.
+- Filling $68 into the blank cell and summing the column gives $160. That extra $68 is a copy of the first basket.
+
+[Try the free order row checker](/tools/shopify-order-row-checker). Start with the built-in example. Add 68 to the end of the second row to see why the checker stops. Remove it and change the towel quantity to three. The unit count changes. The exported total stays the same because the tool checks the supplied values without repricing the products.
+
+## Make two views of the export
+
+In Shopify admin, open **Orders → Export**. Choose the orders and format. Select the order export for line items. The transaction history option answers a different question about captured payments. It excludes authorizations. A staff member needs the [Orders export permission](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions).
+
+Keep an untouched copy of the file in an approved location. On a working copy, record the store, currency, filters and date range. Preserve row order until you have checked how items relate to orders.
+
+**For the order view**, inspect the `Name` column, which holds the order number shown in admin. Check questionable groups against the `Id` column and the order in Shopify. Use one row per verified order and retain its total once. If the key is missing, stop and look up the item. Sorting by product before resolving a missing key can put it beside a completely different order.
+
+**For the item view**, keep every line with its variant and `Lineitem quantity`. A quantity of two occupies one row in the example. Sum quantities by variant for the merchandise question. Don't assign an order-wide charge to every item. If a discount spans several products, use the [discount allocation worksheet](/blog/shopify-order-discount-allocation-ai) to check the split.
+
+Now reconcile the two views. Every item should belong to one order. Every order should have a traceable total, including a genuine zero-dollar order. If two exports overlap, a repeated order could contribute the same item twice. Check the original files before dropping duplicates. Two lines can legitimately have the same product and price.
+
+## Know what the $92 tells you
+
+The $92 is the sum of two exported order totals. It doesn't tell you how much arrived in a bank account. The full file has separate columns for shipping, taxes, financial status and refunds. A blank discount code can also coexist with an automatic discount. When a sales report differs, compare its date rules and treatment of adjustments using [Shopify’s sales discrepancy guide](https://help.shopify.com/en/manual/reports-and-analytics/discrepancies/sales-discrepancies).
+
+For an occasional check of a first sale, a spreadsheet may cover the job. If you need scheduled exports across several stores, budget for setup, access reviews, failed imports and a person to reconcile exceptions before paying for a reporting app.
+
+## Ask AI to find the broken assumption
+
+This illustrative prompt is untested. Use only fictional rows. An order export can contain names, email addresses, phone numbers and full delivery addresses.
+
+> Read a small fictional table of order aliases, line quantities and order totals in one currency. Count rows, distinct aliases and units separately. For each alias, require exactly one populated total, treating zero as populated. Flag missing keys, repeated totals and groups with no total. If any check fails, withhold the combined amount. Never fill down prices, infer missing values or treat an order total as a payout. Show the arithmetic and list what a person should check in the source.
+
+The [copyable prompt](/resources/shopify-merchant-prompt-library#shopify-order-csv-blank-rows) should flag a repeated total even when the two numbers agree. Compare the answer with the worksheet before using it.
+
+**Planning a first store?** Use [Start a Shopify Store](/start-a-shopify-store) to plan a two-product test basket before you [check Shopify’s trial terms](https://www.shopify.com/free-trial). AdsX may earn a commission on qualifying signups through that link.
+
+*AdsX reviewed the documentation on December 16, 2026. The example uses synthetic data.*
