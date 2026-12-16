@@ -567,3 +567,11 @@ Published [three new guides and a free order row checker](publication-2026-12-16
 Production build, editorial checks and 49 tests passed, including isolated database checks with simulated delivery and five calculation tests. The rendered audit covered 659 articles and 1,082 affiliate links with no issues. Checked nine routes at 320, 390 and 1280 pixels locally and 390 pixels live. Verified the row checker, consent forms, article attribution, prompt copying, canonical URLs, structured data, media and sitemap. No live subscriptions or referral clicks generated. IndexNow acknowledged six URLs. Receipt gives no ranking or indexing evidence.
 
 Next review qualifying referrals and confirmed signup cohorts. Recheck the customer import, sales report timing and two-shipment order status briefs against recent publications.
+
+## December 16 — Trial checklist and platform cost calculator
+
+Released the [platform calculator and trial updates](launch-2026-12-16-platform-calculator.json) in [#232](https://github.com/dhegstad/AdsX/pull/232). The launch added one tool with an optional embed and refreshed three pages, including the March 12 trial checklist. Ten pages link to the calculator. No new articles in this release. The earlier daily batch remains at three. Production QA found an extra trailing slash redirect on five section indexes. [#233](https://github.com/dhegstad/AdsX/pull/233) fixed all five.
+
+Verified the production build, editorial and attribution checks, 67 tests and two additional isolated newsletter checks. Reviewed 13 routes locally and live, including mobile. Checked a cross-site embed, a 404 event with a local analytics stub and 13 permanent redirects with source parameters. IndexNow acknowledged four URLs. Google canonical selection and traffic effects require a later check.
+
+Next inspect the offer URL after a fresh crawl. Review the trial cluster by query, device and market after 28 complete days. Keep the existing conversion packages stable and reconcile delayed outcomes separately.
