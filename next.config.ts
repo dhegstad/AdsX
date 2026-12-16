@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
     // route, so they 404 — the unambiguous removal signal. The only survivors
     // are URLs that still earn human clicks, each pointed at a live post on the
     // same intent (see KILLED SECTION SURVIVORS).
-    return [
+    const legacy = [
       {
         source: "/blog/shopify-basic-vs-shopify-vs-advanced-comparison",
         destination: "/blog/shopify-basic-vs-shopify-vs-advanced-analytics",
@@ -64,6 +64,26 @@ const nextConfig: NextConfig = {
       { source: "/examples/casper", destination: "/blog/dtc-brand-ai-visibility-playbook", permanent: true },
       { source: "/examples/peloton", destination: "/blog/dtc-brand-ai-visibility-playbook", permanent: true },
       { source: "/ai-ads-for/womens-shoes", destination: "/blog/product-catalog-ad-performance-lever", permanent: true },
+    ];
+    // Only public content. Leave API callbacks, auth, email tokens, assets,
+    // robots and ownership checks on their original hosts.
+    const publicPaths = [
+      "/", "/about", "/contact", "/app", "/editorial-policy", "/privacy", "/terms",
+      "/is-shopify-right-for-you", "/start-a-shopify-store", "/shopify-free-trial-deal",
+      "/blog/:path*", "/best/:path*", "/integrations/:path*", "/topics/:path*",
+      "/case-studies/:path*", "/tools/:path*", "/resources/:path*", "/guides/:path*",
+    ];
+    const canonical = (source: string, destination = source) => ({
+      source,
+      has: [{ type: "host" as const, value: "adsx.com" }],
+      destination: "https://www.adsx.com" + destination,
+      permanent: true,
+    });
+    return [
+      // Resolve old slugs directly to their final URL to avoid a second redirect.
+      ...legacy.map(({source, destination}) => canonical(source, destination)),
+      ...legacy,
+      ...publicPaths.map(path => canonical(path)),
     ];
   },
   experimental: {

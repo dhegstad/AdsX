@@ -38,6 +38,7 @@ export function AffiliateCTA({
     deepLink: FREE_TRIAL_DEEP_LINK,
   });
   const onClick = () => trackAffiliateClick({ slug, placement });
+  const launchGuide = ["shopify-free-trial-what-to-setup-2026","shopify-free-trial-deal","start-a-shopify-store"].includes(slug);
 
   if (variant === "compact") {
     return (
@@ -88,19 +89,24 @@ export function AffiliateCTA({
           className="mb-3 text-xl uppercase md:text-2xl"
           style={{ fontFamily: "var(--font-display)", lineHeight: 1.1 }}
         >
-          Launch your Shopify store for $1/month
+          {launchGuide ? "Check your Shopify offer" : "Launch your Shopify store for $1/month"}
         </h3>
         <p className="mb-6 max-w-xl text-base text-[#aaa]">
+          {launchGuide ? "Shopify starts the trial at signup. Confirm the price, length and billing cycle shown for your store." : <>
           Start a free trial — no credit card needed. When you&rsquo;re ready to
           sell, it&rsquo;s just{" "}
           <strong className="text-[#EAEAEA]">
             $1/month for your first 3 months
           </strong>{" "}
-          on eligible plans. Offers vary by location and eligibility.
+          on eligible plans. Offers vary by location and eligibility.</>}
         </p>
 
         <ul className="mb-7 list-none space-y-2 p-0">
-          {BENEFITS.map((benefit) => (
+          {(launchGuide ? [
+            "Have one product and a shipping quote ready",
+            "Check the regular price after any promotion",
+            "Review app charges separately",
+          ] : BENEFITS).map((benefit) => (
             <li
               key={benefit}
               className="flex items-start gap-2 text-sm text-[#ccc]"

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { Header } from "@/components/marketing/header";
 import { Footer } from "@/components/marketing/footer";
@@ -7,6 +8,16 @@ import { useTheme } from "@/context/theme-context";
 import { cn } from "@/lib/utils";
 
 export default function NotFound() {
+  useEffect(() => {
+    // Wait briefly for GA initialization. Send no URL, query or form fields.
+    let attempts = 0;
+    const timer = window.setInterval(() => {
+      const ga = (window as Window & {gtag?:(...args:unknown[])=>void}).gtag;
+      if (ga) ga("event","content_not_found");
+      if (ga || ++attempts >= 12) window.clearInterval(timer);
+    },250);
+    return () => window.clearInterval(timer);
+  }, []);
   const { theme } = useTheme();
   const isDark = theme === "dark";
 

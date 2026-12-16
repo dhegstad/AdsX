@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/article-aware-link";
 import { BrutalistLayout } from "@/components/brutalist-layout";
 import { ShopifyStartupCostCalculator } from "@/components/shopify-startup-cost-calculator";
 import { ShopifyAffiliateLink } from "@/components/shopify-affiliate-link";
@@ -36,6 +36,7 @@ export default function StartupCostCalculatorPage() {
         <p className="text-xs tracking-widest text-[#10b981] mb-6"><Link href="/" className="hover:underline">ADSX</Link><span className="mx-3 text-[#777]">/</span>FREE STORE PLANNING TOOL</p>
         <h1 className="max-w-4xl text-4xl md:text-6xl tracking-tight leading-[1.03]" style={{ fontFamily: "var(--font-display)" }}>Shopify startup cost calculator</h1>
         <p className="max-w-3xl text-lg text-[#aaa] mt-6 leading-relaxed">Work out what it takes to open your store—and how many orders cover the monthly costs. Adjust an example budget, explore the tradeoffs, and download your worksheet.</p>
+        <p className="mt-4">Choosing a platform? <Link className="underline text-[#64e6bb]" href="/tools/shopify-whop-square-calculator">Compare first-year fees on Shopify, Whop and Square</Link> before filling in your plan costs.</p>
         <div className="flex flex-wrap gap-x-7 gap-y-3 mt-7 text-xs text-[#aaa]"><span>01 &nbsp; Startup spending</span><span>02 &nbsp; Monthly commitments</span><span>03 &nbsp; Order economics</span></div>
       </header>
 

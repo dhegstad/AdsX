@@ -1,6 +1,6 @@
 import {guideConversion} from './guide-conversions.mjs';
 import {publishedArticleSlugs} from './newsletter/published-articles.mjs';
-const bridges = new Set(['/is-shopify-right-for-you','/topics/start-a-store','/start-a-shopify-store','/shopify-free-trial-deal','/tools/shopify-startup-cost-calculator','/resources/shopify-launch-checklist']);
+const bridges = new Set(['/is-shopify-right-for-you','/topics/start-a-store','/start-a-shopify-store','/shopify-free-trial-deal','/tools/shopify-startup-cost-calculator','/tools/shopify-whop-square-calculator','/resources/shopify-launch-checklist']);
 export function sourceArticle(pathname, query = '') {
   const direct = pathname.startsWith('/blog/') ? pathname.slice(6).replace(/\/$/,'') : '';
   if (publishedArticleSlugs.has(direct)) return direct;
