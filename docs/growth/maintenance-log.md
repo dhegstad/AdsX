@@ -587,3 +587,11 @@ Verified the production release, mobile and desktop layouts, disclosures, images
 Published [three membership guides](publication-2026-12-17-whop-memberships.json) in [#238](https://github.com/dhegstad/AdsX/pull/238). The [hub](https://www.adsx.com/topics/whop#comparisons) now has 13 comparisons. Three earlier articles link to the new guides, with their original dates intact. Restored uncropped display for the 11 illustrated comparisons from December 17.
 
 Verified live layouts, sources, sponsored referrals and newsletter paths. Tested confirmations and unsubscribes with a local database. The weekly report now separates article-level clicks and signups from partner-credited outcomes. IndexNow returned HTTP 200 for the three new URLs. Check discovery after a week, then compare complete reporting windows.
+
+## December 17, 2026 · Shopify quote, import and tracking decisions
+
+Published [three new guides and a free app break-even calculator](publication-2026-12-17-shopify-merchant-decisions.json) in [#241](https://github.com/dhegstad/AdsX/pull/241). Added three prompts for a total of 134 and four contextual links on earlier articles. No article refresh counted toward the three. Kept existing dates and the 13 Whop comparison assignments.
+
+The build, editorial checks, 77 tests and six source-specific checks passed. Reviewed the new illustrations, calculator inputs and article-specific signup paths locally and on production. No live subscription or referral submitted. IndexNow returned HTTP 200 for five URLs. Google Search Console added the app break-even calculator to its priority crawl queue. Receipts do not predict indexing.
+
+Next check discovery after a week. Review mixed pickup and shipping eligibility, where Shopify Forms stores answers, and corrections to a purchased shipping label. Use the next weekly report to select briefs, keep the observation windows stable and check canonical selection after recrawl.
