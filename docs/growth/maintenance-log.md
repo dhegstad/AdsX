@@ -581,3 +581,9 @@ Next inspect the offer URL after a fresh crawl. Review the trial cluster by quer
 Published [eight original guides](publication-2026-12-17-whop-comparisons.json) in [#236](https://github.com/dhegstad/AdsX/pull/236). The [Whop comparison section](https://www.adsx.com/topics/whop#comparisons) now groups ten decisions. Eight older guides gained contextual links with publication dates intact. The general Shopify comparison stays stable.
 
 Verified the production release, mobile and desktop layouts, disclosures, images, direct sources, article-level referral and newsletter paths, incoming links and the hub sitemap date. IndexNow returned HTTP 200 for nine URLs. Check Google discovery in a week, then review both Shopify pages together after the first complete 28 days. Compare confirmed signups and provider-confirmed outcomes separately from clicks.
+
+## December 17, 2026 — Patreon, Kajabi and Circle
+
+Published [three membership guides](publication-2026-12-17-whop-memberships.json) in [#238](https://github.com/dhegstad/AdsX/pull/238). The [hub](https://www.adsx.com/topics/whop#comparisons) now has 13 comparisons. Three earlier articles link to the new guides, with their original dates intact. Restored uncropped display for the 11 illustrated comparisons from December 17.
+
+Verified live layouts, sources, sponsored referrals and newsletter paths. Tested confirmations and unsubscribes with a local database. The weekly report now separates article-level clicks and signups from partner-credited outcomes. IndexNow returned HTTP 200 for the three new URLs. Check discovery after a week, then compare complete reporting windows.
