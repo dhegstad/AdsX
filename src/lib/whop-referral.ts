@@ -1,20 +1,17 @@
-import {comparisonFields} from './whop-comparisons.mjs';
+import {comparisonFields, whopComparisonCodes} from './whop-comparisons.mjs';
 import {placementFields} from './calculator-distribution.mjs';
-// Copied from Dennis's enrolled Whop Partners dashboard on October 4, 2026.
-// Keep documentation and other editorial source URLs direct. Only this owned
-// signup URL is a Whop referral; do not guess referral parameters for other URLs.
+// The original partner link stays on the calculator and non-comparison guides.
 export const WHOP_REFERRAL_URL = "https://whop.com/start/?code=YDMPYR";
 
+// Only exact, dashboard-issued destinations are eligible for click tracking.
+// Documentation and other editorial citations stay direct.
+const ownedSignupUrls = new Set([
+  WHOP_REFERRAL_URL,
+  ...Object.values(whopComparisonCodes).map(code => "https://whop.com/start/?code=" + code),
+]);
+
 export function isWhopReferralUrl(href: string): boolean {
-  try {
-    const url = new URL(href);
-    return url.protocol === "https:" && url.hostname === "whop.com" &&
-      !url.username && !url.password && /^\/start\/?$/.test(url.pathname) &&
-      url.searchParams.getAll("code").length === 1 &&
-      url.searchParams.get("code") === "YDMPYR";
-  } catch {
-    return false;
-  }
+  return ownedSignupUrls.has(href);
 }
 
 export function trackWhopReferralClick(slug: string): void {
