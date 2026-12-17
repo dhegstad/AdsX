@@ -575,3 +575,9 @@ Released the [platform calculator and trial updates](launch-2026-12-16-platform-
 Verified the production build, editorial and attribution checks, 67 tests and two additional isolated newsletter checks. Reviewed 13 routes locally and live, including mobile. Checked a cross-site embed, a 404 event with a local analytics stub and 13 permanent redirects with source parameters. IndexNow acknowledged four URLs. Google canonical selection and traffic effects require a later check.
 
 Next inspect the offer URL after a fresh crawl. Review the trial cluster by query, device and market after 28 complete days. Keep the existing conversion packages stable and reconcile delayed outcomes separately.
+
+## December 17, 2026 — Whop platform comparisons
+
+Published [eight original guides](publication-2026-12-17-whop-comparisons.json) in [#236](https://github.com/dhegstad/AdsX/pull/236). The [Whop comparison section](https://www.adsx.com/topics/whop#comparisons) now groups ten decisions. Eight older guides gained contextual links with publication dates intact. The general Shopify comparison stays stable.
+
+Verified the production release, mobile and desktop layouts, disclosures, images, direct sources, article-level referral and newsletter paths, incoming links and the hub sitemap date. IndexNow returned HTTP 200 for nine URLs. Check Google discovery in a week, then review both Shopify pages together after the first complete 28 days. Compare confirmed signups and provider-confirmed outcomes separately from clicks.

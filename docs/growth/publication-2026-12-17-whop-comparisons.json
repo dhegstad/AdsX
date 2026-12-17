@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "status": "release-candidate",
+  "status": "published-live-verified",
   "new_article_count": 8,
   "articles": [
     {
@@ -140,5 +140,23 @@
       "verify": "Check data export, existing members and private space permissions separately before recommending a move.",
       "source": "https://circle.so/pricing"
     }
-  ]
+  ],
+  "release": {
+    "pull_request": "https://github.com/dhegstad/AdsX/pull/236",
+    "commit": "e9612440cb6cf69dc4012ce52d9ac57a5008e3a0",
+    "production_deployment": "dpl_DHx2gAdQadFijmo3bKiQ6C5jcTGr",
+    "checks": [
+      "Production build and 358 editorial checks passed for the release list.",
+      "71 tests plus two newsletter lifecycle checks in an isolated database passed.",
+      "The rendered attribution audit covered 667 articles. Local stubs verified article click events without sending referral traffic.",
+      "Mobile and desktop review covered all eight pages and the hub locally and live. Verified their server HTML, incoming links, newsletter source slugs, direct citations, exact sponsored Whop referrals, disclosure, canonicals and sitemap entries. Checked the article and placement tags for Shopify."
+    ],
+    "indexnow": {
+      "submittedAt": "2026-12-17T11:32:18.661Z",
+      "status": 200,
+      "count": 9,
+      "outcome": "received",
+      "scope": "Eight new guides and expanded hub only. Receipt gives no indexing or ranking guarantee."
+    }
+  }
 }
