@@ -31,6 +31,10 @@ export const articleNewsletterSources = {
   'shopify-sender-email-rewritten': 'launch',
   'shopify-affiliate-app-comparison-refersion-goaffpro': 'apps',
 
+  'shopify-request-a-quote-draft-orders': 'quotes',
+  'shopify-customer-csv-overwrite-duplicates': 'ai',
+  'shopify-two-tracking-numbers-one-order': 'support',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

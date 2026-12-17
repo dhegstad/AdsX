@@ -1,0 +1,63 @@
+---
+title: "How to Add Two Tracking Numbers to One Shopify Order"
+excerpt: "Work out when to add a second tracking number and when to use separate fulfillments. See how to answer a customer who received only one box."
+date: "2026-12-17"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store","start-a-store","ai-commerce"]
+tags: ["Shopify","Tracking","Fulfillment","Customer support"]
+image: "/images/editorial/shopify-two-tracking-numbers-one-order.png"
+imageAlt: "Box A contains the lamp base and shows delivered. Box B contains the shade and is still in transit. Both belong to one order."
+---
+
+“My order says delivered, but I only got the base. Where’s the lampshade?”
+
+Start with the packing record. Find out which box held the shade and which carrier accepted that box. The answer determines whether you need to add another number, check a separate fulfillment or investigate a missing item.
+
+Shopify lets you add more than one tracking number to a fulfillment when the numbers use the **same carrier**. When items leave separately, you can fulfill the relevant quantities separately and attach tracking to each shipment. On the [customer’s order status page](https://help.shopify.com/en/manual/fulfillment/setup/order-status-page/understanding-order-status-pages), Shopify adds sections for multiple fulfillments, including shipments that use different carriers.
+
+## Which setup fits the boxes on your bench?
+
+| What actually shipped | How to record it |
+|---|---|
+| One dispatch, two cartons, one carrier, one fulfillment | Add the second number to that fulfillment. Keep your own carton contents record. |
+| The base leaves today and the shade leaves Friday | Fulfill just the base now. Fulfill the shade when it leaves and give it its own tracking. |
+| Two warehouses use different carriers | Check the fulfillment groups and record each carrier’s number against its own shipment. |
+| A label was reissued for the same carton | Verify the active label and correct the tracking. A replacement label alone is no reason to report another shipment. |
+
+The number of cartons and the number of fulfillments can differ. A pair of tracking numbers on one fulfillment doesn't tell the support team which item was in which carton. Ask the packer to save that detail before sealing the boxes.
+
+## Add another number to the same fulfillment
+
+For a shipment you've already fulfilled, open **Orders** in Shopify admin and select the order. On desktop, use **Add tracking** in the relevant **Fulfilled** section if tracking hasn't been entered. Enter the first number, check the carrier Shopify selects and click **+ Tracking number** for the second. Check **Notify customer** before saving. Shopify documents the same-carrier requirement in its [individual fulfillment instructions](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/single-fulfillment).
+
+If tracking is already present, review the existing tracking details before editing. Avoid creating a second fulfillment just to fix a typo. Buying a label through Shopify can populate tracking automatically. A warehouse service may also send updates, so agree on who will correct an error. Use the [order tracking guide](https://help.shopify.com/en/manual/fulfillment/setup/order-status-page/order-tracking) to check how the numbers reached the order.
+
+If two carriers handled the cartons, don't select the first carrier for both numbers to get past the form. Find the separate fulfillment records. If all units were already marked fulfilled under one carrier by mistake, pause and contact the fulfillment owner before canceling anything. A second dispatch could send the product twice.
+
+## When only one part has shipped
+
+For manual fulfillment, first check your store's [fulfillment settings](/blog/shopify-manual-vs-automatic-fulfillment-launch) and the staff member's [Fulfill and ship permission](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions). Shopify initially selects all items in the section. Deselect the items staying behind, or reduce the quantity when only some units of a line are leaving. Check the remaining balance of units before confirming.
+
+Consider the lamp order again. The warehouse sent the base on Monday and the shade on Tuesday in a second fulfillment. By Wednesday afternoon the customer has received the base.
+
+![Box A contains the lamp base and shows delivered. Box B contains the shade and is still in transit. Both belong to one order.](/images/editorial/shopify-two-tracking-numbers-one-order.png)
+
+*Original AdsX illustration. The parcel labels and delivery events are fictional.*
+
+The packing sheet lists one base in A and one shade in B. The carrier shows A delivered and B in transit. That accounts for both items, but only one has arrived. In a verified support conversation, a useful reply might read like this.
+
+*Your lamp shipped in two boxes. The base arrived on Wednesday. The shade is in the second box, which the carrier still shows in transit. Open your order confirmation and look for the second shipment on the order status page. I'll check its scan again tomorrow morning and follow up here.*
+
+Only promise the follow-up if someone owns it. If B has a label but no acceptance scan, ask the warehouse for handoff evidence instead. If the packing sheet places both items in A, switch to a missing-item investigation. Don't ask the customer to wait for a box you can't identify.
+
+## Check the reply before sending it
+
+Use this illustrative, untested prompt with fictional records. Keep customer names, addresses, order status links and tracking numbers out of the assistant.
+
+> Reconcile one lamp base and one shade against two fulfillments. Carton A contains the base and has a delivery scan. Carton B contains the shade and has a transit scan with no delivery estimate. List the quantity accounted for, what the carrier confirms and what remains unknown. Draft a two-sentence reply and a staff follow-up. Repeat with only a label created for B. Flag the sentence that would now overstate the evidence. Do not promise an arrival date or send anything.
+
+If the second draft still says the shade is moving, reject it. Check the latest scan yourself using the [first shipment review](/blog/shopify-first-shipment-tracking-status-review). A copyable version is in the [merchant prompt library](/resources/shopify-merchant-prompt-library#shopify-two-tracking-numbers-one-order).
+
+Planning a store that ships products in pieces? Add this scenario to your [store launch plan](/start-a-shopify-store) before you [review Shopify’s trial options](https://www.shopify.com/free-trial). AdsX may earn a commission on qualifying signups.
