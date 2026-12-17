@@ -15,6 +15,9 @@ test('documentation, unowned codes, lookalike hosts and ambiguous codes are not 
     'https://whop.com.evil.example/start/?code=YDMPYR',
     'https://whop.com@evil.example/start/?code=YDMPYR',
     'https://whop.com/start/?code=YDMPYR&code=someone-else',
+    'https://whop.com/start/?code=ADSX-UNISSUED',
+    'https://whop.com/start/?code=ADSX-CIRCLE&code=YDMPYR',
+    'https://whop.com/start/?code=ADSX-CIRCLE&sub_id=unknown',
     'http://whop.com/start/?code=YDMPYR', '/start/?code=YDMPYR',
   ]) assert.equal(isWhopReferralUrl(url), false, url);
 });

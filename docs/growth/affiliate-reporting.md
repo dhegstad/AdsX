@@ -33,11 +33,15 @@ Meta, Google Ads, and X audience tags are not active: their account identifiers 
 
 ## October 4 Whop referral expansion
 
-The enrolled Whop Partners dashboard issued `https://whop.com/start/?code=YDMPYR`. Use that route only for commercial Whop signup recommendations. Documentation and pricing citations remain direct. Standard partner enrollment is complete; the optional Verified Partner application and payout configuration are separate, and neither is claimed complete.
+The enrolled Whop Partners dashboard issued `https://whop.com/start/?code=YDMPYR`. Use that route for commercial Whop signup recommendations by default. The December 17 comparison guides have dedicated links as described below. Documentation and pricing citations remain direct. Standard partner enrollment is complete; the optional Verified Partner application and payout configuration are separate, and neither is claimed complete.
 
 Whop article links emit `whop_referral_click` with `post_slug`, `placement`, and `provider: whop` when gtag is available. This deliberately uses a separate event from Shopify's existing `affiliate_click`, so the Shopify reporting series is not silently mixed with another provider. Source code tests confirm the event payload and sponsored links; actual GA4 event receipt and attributed Whop commissions still require their own evidence. Do not label the click event as a paid conversion or assign it a monetary value.
 
-The dashboard-issued Whop link does not include a verified per-article attribution parameter. Do not invent one. Page-level outbound interest can be measured by the click event; partner-level credited businesses and earnings must be read from Whop. Do not claim a person-level or article-level commission join without provider evidence. No referral email invitations or paid partner services were used.
+### December 17 comparison links
+
+Whop Partners → Refer → Links issues multiple signup links on the enrolled account. Each of the 13 guide slugs in `whopComparisonCodes` in `src/lib/whop-comparisons.mjs` has its own issued code. Its private link name is `AdsX /blog/<slug>`. Use the exact corresponding `https://whop.com/start/?code=<issued code>` only on that guide. Keep YDMPYR on other articles and the calculator. Do not derive a code from an article title or add speculative sub-IDs. Run `node --test scripts/whop-*.test.mjs` after changes.
+
+Whop shows visits, referrals and conversion per link. Follow the [weekly collection instructions](weekly-outcome-reporting-2026-11-28.md#whop-comparison-articles-from-december-17) for dates and evidence. A link identifies the guide that distributed it, including any subsequent shares. It cannot identify an individual visitor. A link referral by itself proves neither a commission nor a payout.
 
 ## Shopify app referrals and combined reporting
 
