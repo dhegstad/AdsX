@@ -1,5 +1,11 @@
 # Content roadmap — accelerated sprint
 
+## December 17 Whop platform comparisons
+
+The [comparison release](publication-2026-12-17-whop-comparisons.json) groups eight new decisions with the existing Shopify and Thinkific overviews. Keep the broad Shopify comparison stable. Check overlap with queries about order sync and fulfillment after the new page has a full observation window. Compare traffic to the two URLs together before changing either.
+
+For the next comparisons, investigate Patreon for paid upgrades, Kajabi for a course email sequence and Circle for a member directory. Check Search Console, weekly outcomes, first-party terms and existing coverage before assigning a guide. Retain the Shopify queue and the protected conversion pages.
+
 ## December 16 published Shopify store data guides
 
 The [December 16 manifest](publication-2026-12-16-shopify-store-data.json) covers three guides on blank cells in order exports, profile selection during a customer merge and sender address rewrites. A free browser tool checks masked order rows. The prompt library grows to 131. The affiliate app comparison now accounts for sales fees, review limits and availability.
