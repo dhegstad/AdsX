@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {whopArticleCodes, whopArticleFields} from '../src/lib/whop-partner-links.mjs';
+import {whopArticleFields} from '../src/lib/whop-partner-links.mjs';
+import {whopInventory} from './check-whop-links.mjs';
 import {trackWhopReferralClick} from '../src/lib/whop-referral.ts';
 import {newsletterArticleHref, newsletterSourcePath, validatedNewsletterPath} from '../src/lib/newsletter/sources.mjs';
 
@@ -9,8 +10,9 @@ test('Whop referrals and newsletter sources identify the same published guide', 
   const events = [];
   try {
     globalThis.window = {gtag: (...args) => events.push(args)};
-    for (const slug of Object.keys(whopArticleCodes)) {
-      const path = '/blog/' + slug;
+    for (const path of whopInventory().keys()) {
+      if (!path.startsWith('/blog/')) continue;
+      const slug = path.slice(6);
       const source = new URL(newsletterArticleHref(slug), 'https://www.adsx.com').searchParams.get('source');
       assert.equal(validatedNewsletterPath(newsletterSourcePath(source)), path);
       trackWhopReferralClick(slug);

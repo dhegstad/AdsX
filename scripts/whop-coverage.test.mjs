@@ -1,39 +1,37 @@
-import {readFileSync, readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {checkWhopLinks} from './check-whop-links.mjs';
-import {whopPartnerPages, whopCalculatorUrl} from '../src/lib/whop-partner-links.mjs';
+import {checkWhopLinks, whopInventory} from './check-whop-links.mjs';
+import {whopDefaultUrl, whopCalculatorUrl} from '../src/lib/whop-partner-links.mjs';
 import {calculatorPath} from '../src/lib/calculator-distribution.mjs';
 import {isWhopReferralUrl, trackWhopReferralClick} from '../src/lib/whop-referral.ts';
 import {withShopifyAffiliate} from '../src/lib/affiliate.ts';
 
-test('every Whop article and the calculator have exclusive, direct signup destinations', () => {
-  const dir = new URL('../src/content/blog/', import.meta.url);
-  const articles = readdirSync(dir).filter(f => f.endsWith('.mdx'))
-    .map(f => [f.slice(0,-4), readFileSync(new URL(f, dir), 'utf8')]);
-  assert.equal(checkWhopLinks(articles), Object.keys(whopPartnerPages).length);
-  for (const [path, code] of Object.entries(whopPartnerPages)) {
-    const href = 'https://whop.com/start/?code=' + code;
+test('exactly four active Whop links, three page exceptions and a shared default', () => {
+  const pages = whopInventory();
+  assert.equal(whopDefaultUrl, 'https://whop.com/start/?code=YDMPYR');
+  assert.equal(whopCalculatorUrl, 'https://whop.com/start/?code=ADSX-CALCULATOR');
+  assert.deepEqual(new Map([...pages].filter(([,url])=>url !== whopDefaultUrl)), new Map([
+    [calculatorPath, whopCalculatorUrl],
+    ['/blog/whop-vs-shopify', 'https://whop.com/start/?code=ADSX-SHOPIFY'],
+    ['/blog/whop-vs-shopify-checkout', 'https://whop.com/start/?code=ADSX-SHOPIFY-CHECKOUT'],
+  ]));
+  for (const [path, href] of pages) {
     assert.ok(isWhopReferralUrl(href), path);
-    assert.equal(withShopifyAffiliate(href, {slug: path.split('/').pop(), placement: 'inline'}), href);
+    assert.equal(withShopifyAffiliate(href, {slug:path.split('/').pop(),placement:'inline'}), href);
     assert.ok(!isWhopReferralUrl(href + '&sub_id=extra'));
   }
-  assert.equal(whopCalculatorUrl, 'https://whop.com/start/?code=ADSX-CALCULATOR');
+  assert.equal(isWhopReferralUrl('https://whop.com/start/?code=ADSX-CIRCLE'), false);
 });
 
-test('new guides fail validation for missing, shared, incorrect and orphaned link assignments', () => {
-  const pages = {[calculatorPath]:'TEST-CALC','/blog/example':'TEST-PAGE'};
+test('new guides share the default automatically and cannot reactivate a retired link', () => {
   const article = '---\ntitle: A Whop guide\n---\nDennis Hegstad works at Whop. AdsX may earn a commission.\n';
-  const link = '[Join](https://whop.com/start/?code=TEST-PAGE)';
-  const check = (body, registry=pages) => checkWhopLinks([['example',article+body]],registry);
-  assert.equal(check(link + '\n' + link),2);
-  assert.throws(()=>check('',{[calculatorPath]:'TEST-CALC'}), /own saved link/);
-  assert.throws(()=>check(''),/exact assigned/);
-  assert.throws(()=>check(link + link.replace('TEST-PAGE','YDMPYR')),/exact assigned/);
-  assert.throws(()=>check(link,{...pages,'/blog/example':'YDMPYR'}),/dedicated/);
-  assert.throws(()=>check(link,{...pages,[calculatorPath]:'test-page'}),/reuses/);
-  assert.throws(()=>check(link,{...pages,'/blog/old':'TEST-OLD'}),/orphaned/);
-  assert.throws(()=>check(link.replace('TEST-PAGE','TEST-CALC')),/exact assigned/);
+  const link = '[Join](' + whopDefaultUrl + ')';
+  const check = body => checkWhopLinks([['example',article+body],['another',article+link]]);
+  assert.equal(check(link + '\n' + link).get('/blog/example'), whopDefaultUrl);
+  assert.throws(()=>check(''),/must use/);
+  for (const code of ['ADSX-CIRCLE','ADSX-SHOPIFY','ADSX-CALCULATOR','UNISSUED','YDMPYR&source=extra']) {
+    assert.throws(()=>check(link + link.replace('YDMPYR',code)),/must use/);
+  }
 });
 
 test('calculator keeps its own link while GA4 preserves placement', () => {

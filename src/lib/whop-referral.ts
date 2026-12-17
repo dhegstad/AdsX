@@ -1,14 +1,8 @@
-import {whopArticleFields, whopPartnerPages} from './whop-partner-links.mjs';
+import {whopArticleFields, whopDefaultUrl, whopExceptions} from './whop-partner-links.mjs';
 import {placementFields} from './calculator-distribution.mjs';
-// Keep the legacy account URL recognizable. New guides must use a dedicated link.
-export const WHOP_REFERRAL_URL = "https://whop.com/start/?code=YDMPYR";
 
-// Only exact, dashboard-issued destinations are eligible for click tracking.
-// Documentation and other editorial citations stay direct.
-const ownedSignupUrls = new Set([
-  WHOP_REFERRAL_URL,
-  ...Object.values(whopPartnerPages).map(code => "https://whop.com/start/?code=" + code),
-]);
+export const WHOP_REFERRAL_URL = whopDefaultUrl;
+const ownedSignupUrls = new Set([whopDefaultUrl, ...Object.values(whopExceptions)]);
 
 export function isWhopReferralUrl(href: string): boolean {
   return ownedSignupUrls.has(href);
