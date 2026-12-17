@@ -33,15 +33,20 @@ Meta, Google Ads, and X audience tags are not active: their account identifiers 
 
 ## October 4 Whop referral expansion
 
-The enrolled Whop Partners dashboard issued `https://whop.com/start/?code=YDMPYR`. Use that route for commercial Whop signup recommendations by default. The December 17 comparison guides have dedicated links as described below. Documentation and pricing citations remain direct. Standard partner enrollment is complete; the optional Verified Partner application and payout configuration are separate, and neither is claimed complete.
+The enrolled Whop Partners dashboard issued `https://whop.com/start/?code=YDMPYR`. Keep that original link for historical reporting. All Whop articles and the platform calculator have exclusive links as of December 17, 2026. Documentation and pricing citations remain direct. Standard partner enrollment is complete; the optional Verified Partner application and payout configuration are separate, and neither is claimed complete.
 
 Whop article links emit `whop_referral_click` with `post_slug`, `placement`, and `provider: whop` when gtag is available. This deliberately uses a separate event from Shopify's existing `affiliate_click`, so the Shopify reporting series is not silently mixed with another provider. Source code tests confirm the event payload and sponsored links; actual GA4 event receipt and attributed Whop commissions still require their own evidence. Do not label the click event as a paid conversion or assign it a monetary value.
 
-### December 17 comparison links
+### Whop link registration
 
-Whop Partners → Refer → Links issues multiple signup links on the enrolled account. Each of the 13 guide slugs in `whopComparisonCodes` in `src/lib/whop-comparisons.mjs` has its own issued code. Its private link name is `AdsX /blog/<slug>`. Use the exact corresponding `https://whop.com/start/?code=<issued code>` only on that guide. Keep YDMPYR on other articles and the calculator. Do not derive a code from an article title or add speculative sub-IDs. Run `node --test scripts/whop-*.test.mjs` after changes.
+Each published Whop article and the [platform calculator](https://www.adsx.com/tools/shopify-whop-square-calculator) has an exclusive link. The initial rollout covers 124 articles including the original 13 comparisons, plus one calculator. Multiple calls to action on a page share its link.
 
-Whop shows visits, referrals and conversion per link. Follow the [weekly collection instructions](weekly-outcome-reporting-2026-11-28.md#whop-comparison-articles-from-december-17) for dates and evidence. A link identifies the guide that distributed it, including any subsequent shares. It cannot identify an individual visitor. A link referral by itself proves neither a commission nor a payout.
+1. Finalize the canonical path. Look for the exact private label `AdsX /blog/<slug>` in **Whop Partners → Refer → Links → Your links** and check `whopPartnerPages` in [the registry](../../src/lib/whop-partner-links.mjs). Preserve existing links on refresh. On a retry, check saved links before creating one.
+2. For a new page, select **Create new link** on the enrolled Whop Partners account. Use the full path after `AdsX ` as the private name. Check the returned signup URL and match the saved label and Copy code. Never publish an unissued code, another page's link, a guessed sub-ID or a shared fallback. If access or creation fails, hold the affected guide and continue with independent work.
+3. Add the issued code once to `whopArticleCodes`, or to `whopComparisonCodes` in [the ordered hub list](../../src/lib/whop-comparisons.mjs) for hub comparisons. Use the exact returned URL on every signup CTA in that article. Retain direct documentation links and the employment and referral disclosure.
+4. Run `npm run check:whop`, `node --test scripts/whop-*.test.mjs` and `npm run build`. Verify the rendered links with `node scripts/verify-whop-links.mjs 3000` against the local server and `node scripts/verify-whop-links.mjs --live` after deployment. Neither check visits Whop. Confirm sponsorship, CTA count, article source and calculator placement with actual affiliate navigation and analytics blocked.
+
+Whop shows visits, referrals and conversion per link. Follow the [weekly collection instructions](weekly-outcome-reporting-2026-11-28.md#whop-articles-and-calculator) for dates and evidence. A link identifies the guide that distributed it, including any subsequent shares. It cannot identify an individual visitor. A link referral by itself proves neither a commission nor a payout.
 
 ## Shopify app referrals and combined reporting
 

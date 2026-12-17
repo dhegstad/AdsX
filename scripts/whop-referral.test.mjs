@@ -28,7 +28,7 @@ test('Whop click events identify the provider and host page without customer dat
   try {
     globalThis.window = { gtag: (...args) => events.push(args) };
     trackWhopReferralClick('whop-checkout-links-guide');
-    assert.deepEqual(events, [['event', 'whop_referral_click', { provider: 'whop', post_slug: 'whop-checkout-links-guide', placement: 'inline' }]]);
+    assert.deepEqual(events, [['event', 'whop_referral_click', { provider: 'whop', content_group: 'whop-checkout-links-guide', post_slug: 'whop-checkout-links-guide', placement: 'inline' }]]);
     globalThis.window = {};
     assert.doesNotThrow(() => trackWhopReferralClick('whop-ecommerce-guide'));
   } finally {

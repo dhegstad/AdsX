@@ -1,5 +1,5 @@
 'use client';
-import {comparisonFields} from '@/lib/whop-comparisons.mjs';
+import {whopArticleFields} from '@/lib/whop-partner-links.mjs';
 import {guideConversion} from '@/lib/guide-conversions.mjs';
 import Link from 'next/link';
 import {articleNewsletterSources,newsletterArticleHref} from '@/lib/newsletter/sources.mjs';
@@ -23,7 +23,7 @@ export function NewsletterArticleCTA({slug,placement='article-end'}:{slug:string
     <h2 className="text-xl text-[#EAEAEA] mb-3">{item.title}</h2>
     <p className="text-[#bbb] mb-4">{item.body} Confirm your email to join; unsubscribe anytime.</p>
     <Link href={href} className="inline-flex px-5 py-3 bg-[#10b981] text-black font-semibold rounded" onClick={()=>{
-      (window as unknown as {gtag?:(...args:unknown[])=>void}).gtag?.('event','newsletter_cta_click',{post_slug:slug,...comparisonFields(slug),placement,change_id:change?.id||'baseline'});
+      (window as unknown as {gtag?:(...args:unknown[])=>void}).gtag?.('event','newsletter_cta_click',{post_slug:slug,...whopArticleFields(slug),placement,change_id:change?.id||'baseline'});
     }}>Join the AdsX newsletter</Link>
     <p className="mt-3 text-sm text-[#aaa]">Optional. Our guides and prompt library remain free without subscribing.</p>
   </aside>;

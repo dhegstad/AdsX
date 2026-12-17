@@ -16,8 +16,3 @@ export const whopComparisonCodes = Object.freeze({
   'whop-vs-thinkific': 'ADSX-THINKIFIC',
 });
 export const whopComparisons = Object.keys(whopComparisonCodes);
-
-// GA4's built-in Content group is available even without a custom post_slug dimension.
-export function comparisonFields(slug) {
-  return whopComparisons.includes(slug) ? { content_group: slug } : {};
-}
