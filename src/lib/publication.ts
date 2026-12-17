@@ -10,7 +10,7 @@ export interface PublicationPost {
 }
 
 export const publicationTopics = [
-  { slug: "whop", name: "Whop business guides", description: "Practical Whop guides for ecommerce stores, AI, services, coaching, courses, paid communities, payments, advertising, and platforms.", intro: "Build a business you can deliver well. Explore Whop’s ecommerce launch, plan a service or course, create a paid community, and understand payments. Start with the reading path that matches what you sell or the advertising task you need to complete.", intent: "learn" as const, picks: ["whop-series-d-sequoia-shopify-ventures-2026", "migrate-shopify-to-whop", "whop-website-migration-checklist", "whop-higher-checkout-link-approval", "whop-adaptive-pricing-checkout-review", "whop-ios-web-price-payout-differences", "whop-api-timeout-retry-recovery", "whop-api-v2-migration-checklist", "whop-payment-health-cohort-reporting", "whop-custom-affiliate-first-partner", "whop-team-roles-first-hire", "whop-payout-status-bank-receipt", "whop-ecommerce-guide", "whop-vs-shopify", "how-to-sell-physical-products-on-whop", "whop-fees-ecommerce", "whop-checkout-links-guide", "whop-checkout-questions-service-intake", "whop-free-trial-membership-design"] },
+  { slug: "whop", name: "Whop business guides", description: "Practical Whop guides for ecommerce stores, AI, services, coaching, courses, paid communities, payments, advertising, and platforms.", intro: "Build a business you can deliver well. Explore Whop’s ecommerce launch, plan a service or course, create a paid community, and understand payments. Compare platforms by what you sell, how customers pay and what happens after checkout.", intent: "learn" as const, picks: ["whop-series-d-sequoia-shopify-ventures-2026", "migrate-shopify-to-whop", "whop-website-migration-checklist", "whop-higher-checkout-link-approval", "whop-adaptive-pricing-checkout-review", "whop-ios-web-price-payout-differences", "whop-api-timeout-retry-recovery", "whop-api-v2-migration-checklist", "whop-payment-health-cohort-reporting", "whop-custom-affiliate-first-partner", "whop-team-roles-first-hire", "whop-payout-status-bank-receipt", "whop-ecommerce-guide", "whop-vs-shopify", "how-to-sell-physical-products-on-whop", "whop-fees-ecommerce", "whop-checkout-links-guide", "whop-checkout-questions-service-intake", "whop-free-trial-membership-design"] },
   { slug: "start-a-store", name: "Start a store", description: "Choose a platform, understand the costs, and get your first Shopify store ready to take orders.", intro: "Start with the decision your business actually needs to make. These guides cover platform fit, plans, product niches, and the first steps of running a store. Work through setup before adding a stack of apps.", intent: "affiliate" as const, picks: ["shopify-service-booking-first-store", "shopify-agentic-plan-online-store-upgrade", "shopify-private-mode-launch-checklist", "shopify-gift-card-setup-checklist", "shopify-payment-methods-customer-markets", "shopify-first-store-product-assortment", "shopify-without-inventory-business-models", "shopify-vs-ecwid-first-store", "shopify-free-vs-paid-theme-first-store", "how-to-validate-product-demand-before-shopify-store", "shopify-vs-woocommerce-comparison", "shopify-vs-big-cartel", "shopify-pricing-2026-every-plan-real-cost", "shopify-free-trial-2026-complete-guide", "how-to-migrate-from-woocommerce-to-shopify", "shopify-digital-products-app-stack-first-store", "shopify-app-stack-first-physical-store"] },
   { slug: "shopify-apps", name: "Shopify apps", description: "Find the right apps, understand permissions and pricing, and keep your store's software manageable.", intro: "An app should solve a specific store problem. Start with the job, check what Shopify already provides, and compare the total cost and permissions before installing. This collection combines merchant buying guides with app operations and ecosystem coverage.", intent: "learn" as const, picks: ["replace-shopify-app-functions-with-ai", "one-prompt-shopify-admin-app", "shopify-bundle-price-change-checklist", "shopify-digital-product-access-after-purchase", "shopify-backup-restore-coverage-checklist", "shopify-subscriptions-out-of-stock-orders", "shopify-subscription-app-customer-portal-checklist", "shopify-apps-ai-visibility", "shopify-app-usage-charges-spending-limits", "shopify-review-app-selection-checklist", "shopify-app-free-to-install-vs-free-plan", "shopify-app-permissions-checklist-merchants", "shopify-built-in-features-vs-apps", "how-to-evaluate-shopify-app-reviews", "how-many-shopify-apps-too-many", "shopify-app-costs-audit-guide", "uninstall-shopify-apps-cleanup-guide"] },
   { slug: "running-a-store", name: "Running a store", description: "Operations, customer experience, profitability, and the practical decisions behind an ecommerce business.", intro: "Running a store means connecting your catalog, fulfillment, customer service, and margins. Use these guides to review a workflow, understand a tradeoff, or fix an operational gap. Start with the problem you can observe before adding software or changing a process.", intent: "learn" as const, picks: ["shopify-theme-replacement-handoff-checklist", "shopify-collaborator-project-access-checklist", "shopify-bundle-price-change-checklist", "shopify-digital-product-access-after-purchase", "shopify-backup-restore-coverage-checklist", "shopify-discount-combinations-test-matrix", "shopify-pause-build-reopening-budget", "shopify-store-ownership-handoff-checklist", "shopify-customer-accounts-upgrade-checklist", "shopify-order-routing-location-checklist", "shopify-fulfillment-holds-release-checklist", "shopify-store-credit-vs-gift-cards", "shopify-unlisted-products-launch-checklist", "shopify-shipping-options-upgrade-checklist", "shopify-combined-shipping-rates-diagnosis", "shopify-package-weight-checkout-rates", "shopify-draft-order-price-locks", "shopify-purchase-order-partial-receiving", "shopify-gift-card-refunds", "shopify-draft-order-inventory-reservations", "shopify-free-shipping-threshold-margin", "shopify-manual-payments-bank-transfer-cod", "first-30-days-shopify-store-checklist", "shopify-product-csv-import-first-catalog", "shopify-test-order-before-launch-checklist", "shopify-url-redirect-map-store-migration", "connect-existing-domain-shopify-email-checklist", "shopify-app-costs-audit-guide"] },
@@ -42,6 +42,23 @@ export function getContentIntent(post: PublicationPost): ContentIntent {
 
 // Reading paths keep the growing Whop library organized by the reader’s job.
 export const whopReadingPaths = [
+{
+  "id": "comparisons",
+  "name": "Whop platform comparisons",
+  "description": "Compare Shopify and WooCommerce for store operations, Checkout Champ, Reign and Tagada for payments, or Skool, Gumroad and Thinkific for paid access. For a single payment, start with Stripe Payment Links.",
+  "slugs": [
+    "whop-vs-shopify",
+    "whop-vs-shopify-checkout",
+    "whop-vs-woocommerce",
+    "whop-vs-checkout-champ",
+    "whop-vs-reign",
+    "whop-vs-tagada",
+    "whop-vs-skool",
+    "whop-vs-gumroad",
+    "whop-vs-stripe-payment-links",
+    "whop-vs-thinkific"
+  ]
+},
 {
   "id": "home-services",
   "name": "Home services and trades",
@@ -115,7 +132,6 @@ export const whopReadingPaths = [
     "description": "Understand the new store launch, plan a catalog, and evaluate AI recommendations.",
     "slugs": [
       "whop-ecommerce-guide",
-      "whop-vs-shopify",
       "whop-ecommerce-launch-2026",
       "whop-api-cli-ecommerce-store-checkout",
       "whop-website-migration-checklist",
@@ -144,7 +160,6 @@ export const whopReadingPaths = [
     "name": "Coaching and courses",
     "description": "Price your time, design useful learning, and make access rules clear.",
     "slugs": [
-      "whop-vs-thinkific",
       "whop-coaching-business-setup",
       "whop-coaching-packages-pricing",
       "whop-create-online-course",

@@ -3,6 +3,7 @@ import {guideConversion} from '@/lib/guide-conversions.mjs';
 import Link from 'next/link';
 import {articleNewsletterSources,newsletterArticleHref} from '@/lib/newsletter/sources.mjs';
 const copy:Record<string,{title:string;body:string}>={
+  platforms:{title:'Compare the costs of selling online',body:'Get practical platform comparisons, Shopify cost examples and merchant checklists by email.'},
   preview:{title:'Get the next Shopify launch checklist',body:'Get practical theme checks, launch decisions and AI review prompts by email.'},
   quotes:{title:'Keep your Shopify quotes profitable',body:'Get worked pricing examples, app cost comparisons and merchant checklists by email.'},
   support:{title:'Get more Shopify support checklists',body:'Get practical order troubleshooting guides and AI prompts for your team by email.'},

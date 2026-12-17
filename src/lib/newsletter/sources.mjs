@@ -3,6 +3,16 @@ import {publishedArticleSlugs} from './published-articles.mjs';
 // Selected from the latest complete 28-day Search Console report, ending Nov 26.
 // Keep private traffic and referral counts outside the public repository.
 export const articleNewsletterSources = {
+  // Platform comparisons get a relevant invitation, independent of traffic.
+  'whop-vs-shopify-checkout': 'platforms',
+  'whop-vs-woocommerce': 'platforms',
+  'whop-vs-checkout-champ': 'platforms',
+  'whop-vs-reign': 'platforms',
+  'whop-vs-tagada': 'platforms',
+  'whop-vs-skool': 'platforms',
+  'whop-vs-gumroad': 'platforms',
+  'whop-vs-stripe-payment-links': 'platforms',
+
   'shopify-free-trial-what-to-setup-2026': 'launch',
   'shopify-share-unpublished-theme-preview': 'preview',
   'shopify-draft-order-invoice-discount-codes': 'quotes',
