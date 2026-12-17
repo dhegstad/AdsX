@@ -10,6 +10,7 @@ const growthSprints = fs.readdirSync('docs/growth').filter(file => /^(?:sprint|p
 const slugs = [...new Set(process.argv.slice(2).length ? process.argv.slice(2) : [...batch.map(p => p.slug), 'gumroad-vs-shopify-2026', 'shopify-starter-plan-five-dollars-review', ...platformBatch.articles.map(p => p.slug), ...growthSprints.map(p => p.slug)])];
 // This checks source presence. Relevance, claims, and current terms still require editorial review.
 const primarySourceHosts = new Set([
+  'support.patreon.com', 'kajabi.com', 'www.kajabi.com', 'help.kajabi.com', 'circle.so', 'help.circle.so',
   'checkoutchamp.com', 'help.checkoutchamp.com', 'reign.com', 'www.tagada.io', 'docs.tagada.io',
   'www.skool.com', 'help.skool.com', 'docs.stripe.com',
   'www.trade.gov', 'judge.me', 'www.photoroom.com', 'www.privy.com', 'www.w3.org', 'flaircommerce.com', 'help.webflow.com', 'help.volusion.com', 'support.3dcart.com',

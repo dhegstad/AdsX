@@ -1,3 +1,5 @@
+import { whopComparisons } from './whop-comparisons.mjs';
+
 export type ContentIntent = "affiliate" | "app" | "learn";
 
 export interface PublicationPost {
@@ -45,19 +47,8 @@ export const whopReadingPaths = [
 {
   "id": "comparisons",
   "name": "Whop platform comparisons",
-  "description": "Compare Shopify and WooCommerce for store operations, Checkout Champ, Reign and Tagada for payments, or Skool, Gumroad and Thinkific for paid access. For a single payment, start with Stripe Payment Links.",
-  "slugs": [
-    "whop-vs-shopify",
-    "whop-vs-shopify-checkout",
-    "whop-vs-woocommerce",
-    "whop-vs-checkout-champ",
-    "whop-vs-reign",
-    "whop-vs-tagada",
-    "whop-vs-skool",
-    "whop-vs-gumroad",
-    "whop-vs-stripe-payment-links",
-    "whop-vs-thinkific"
-  ]
+  "description": "Compare stores and checkout tools, or choose where to run a membership. Start with Patreon for paid posts, Kajabi for course emails and Circle for a member directory.",
+  "slugs": whopComparisons
 },
 {
   "id": "home-services",

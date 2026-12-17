@@ -314,14 +314,16 @@ function createMarkdownComponents(slug: string): Components {
           </figure>
         );
       }
+      // The comparison diagrams use their full canvas, including the bottom row.
+      const diagram = src.startsWith("/images/whop/whop-vs-");
       return (
         <figure className="my-8">
-          <div className="relative aspect-video border border-[#333] overflow-hidden">
+          <div className={`relative border border-[#333] overflow-hidden ${diagram ? "aspect-[7/5] bg-[#101e25]" : "aspect-video"}`}>
             <Image
               src={getBlogDisplayImage(src)}
               alt={alt || ""}
               fill
-              className="object-cover"
+              className={diagram ? "object-contain" : "object-cover"}
               sizes="(max-width: 768px) 100vw, 800px"
             />
           </div>

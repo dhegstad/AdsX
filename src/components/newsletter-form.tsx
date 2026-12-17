@@ -1,5 +1,6 @@
 'use client';
 import {placements,signupPath,placementFields} from '@/lib/calculator-distribution.mjs';
+import {comparisonFields} from '@/lib/whop-comparisons.mjs';
 import {useRef,useState} from 'react';
 import Link from 'next/link';
 export function NewsletterForm({source='/newsletter'}:{source?:string}) {
@@ -7,7 +8,8 @@ export function NewsletterForm({source='/newsletter'}:{source?:string}) {
   function recordStart(){
     if(started.current)return;
     started.current=true;
-    (window as Window & {gtag?:(...args:unknown[])=>void}).gtag?.('event','newsletter_form_start',{signup_source:source,...placementFields(placements.find(id=>signupPath(id)===source)??null)});
+    const article = source.startsWith('/blog/') ? source.slice(6) : null;
+    (window as Window & {gtag?:(...args:unknown[])=>void}).gtag?.('event','newsletter_form_start',{signup_source:source,...comparisonFields(article),...placementFields(placements.find(id=>signupPath(id)===source)??null)});
   }
   const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const [done,setDone]=useState(false);
   return <form className="max-w-xl space-y-5" onSubmit={async e=>{
