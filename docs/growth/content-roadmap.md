@@ -4,7 +4,7 @@
 
 The [comparison release](publication-2026-12-17-whop-comparisons.json) groups eight new decisions with the existing Shopify and Thinkific overviews. Keep the broad Shopify comparison stable. Check overlap with queries about order sync and fulfillment after the new page has a full observation window. Compare traffic to the two URLs together before changing either.
 
-For the next comparisons, investigate Patreon for paid upgrades, Kajabi for a course email sequence and Circle for a member directory. Check Search Console, weekly outcomes, first-party terms and existing coverage before assigning a guide. Retain the Shopify queue and the protected conversion pages.
+The [membership comparison release](publication-2026-12-17-whop-memberships.json) covers Patreon upgrades, Kajabi course emails and Circle directory visibility. The hub now groups 13 comparisons. Check article-level Whop clicks and confirmed newsletter signups separately. Keep credit for referred businesses at provider level until a verified article identifier exists. Revisit the leading reader question after a full observation window before adding more comparisons. Retain the Shopify queue and the protected conversion pages.
 
 ## December 16 published Shopify store data guides
 
