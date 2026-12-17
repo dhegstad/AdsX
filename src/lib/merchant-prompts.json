@@ -1547,5 +1547,41 @@
     "review": "Do not share actual domains, headers or DNS values. Confirm settings with the domain administrator.",
     "guide": "/blog/shopify-sender-email-rewritten",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-request-a-quote-draft-orders",
+    "title": "Check a custom quote before invoicing",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional quantities, unit prices, one-time fees, shipping, scope and buyer approval",
+    "prompt": "Review this fictional apron quote. The buyer approved 24 navy aprons at $18 each including one embroidery position, setup of $45 once, and $18 shipping. The draft has 24 aprons and 24 setup charges. Calculate both pretax totals and the difference. Identify what needs correction and which approvals to repeat if the quantity or logo changes. Leave taxes and stock unknown. Do not create a draft, contact a buyer or take payment.",
+    "output": "An itemized estimate with unresolved terms and a send or hold decision",
+    "review": "Check the approved version, stock, shipping and taxes yourself. Never let an assistant invoice the customer.",
+    "guide": "/blog/shopify-request-a-quote-draft-orders",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-customer-csv-overwrite-duplicates",
+    "title": "Find collisions in a customer import",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Synthetic row labels and stable codes for customer emails, phones and existing profiles",
+    "prompt": "Check this synthetic customer import. A has E1 and P7, B has E2 and P7, C has E3 and P8, D has E4 and P9, and E has E5 and no phone. The store already has E3. Group repeated nonblank identifiers within the file, then flag matches to the store. Put each row in one review queue and reconcile the count to five. Never choose the owner of a shared number, change consent or generate an upload file.",
+    "output": "Separate file duplicates, existing matches, conflicts and new candidates, with a row count",
+    "review": "Verify matches against the originals in a private workspace. Check consent and tags before any import.",
+    "guide": "/blog/shopify-customer-csv-overwrite-duplicates",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-two-tracking-numbers-one-order",
+    "title": "Explain a delivery that arrived in two boxes",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Invented parcel labels, item quantities, fulfillment grouping and carrier scans",
+    "prompt": "Reconcile one lamp base and one shade against two fulfillments. Carton A contains the base and has a delivery scan. Carton B contains the shade and has a transit scan with no delivery estimate. List the quantity accounted for, what the carrier confirms and what remains unknown. Draft a two-sentence reply and a staff follow-up. Repeat with only a label created for B. Flag the sentence that would now overstate the evidence. Do not promise an arrival date or send anything.",
+    "output": "A parcel reconciliation, an internal follow-up and a customer reply for review",
+    "review": "Verify each mapping, carrier event and next check. Keep real order links and tracking numbers private.",
+    "guide": "/blog/shopify-two-tracking-numbers-one-order",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]

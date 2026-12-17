@@ -435,3 +435,13 @@ Published Flow Get-data coverage, translation source-change maintenance and Tiny
 ## November 28 outcome-led launch decisions
 
 Published and verified monthly-versus-annual billing, pre-launch store currency and quantity-one inventory guides; see publication-2026-11-28-launch-decisions.json for actual release status. These support prospective merchants with distinct commitment, price and availability decisions. Keep recent commercial refreshes stable. Use the next completed weekly outcome report to choose follow-ups; do not infer subscriber success from a newly published CTA. The existing researched language-management candidates remain available only when they meet a distinct reader need.
+
+## December 17, 2026 · Shopify operations and app decisions
+
+The [merchant decisions batch](publication-2026-12-17-shopify-merchant-decisions.json) covers quote requests, customer import conflicts and two-box tracking. It adds a browser calculator for app costs and expands the merchant library to 134 prompts. Retire the refund timing brief because the existing [net sales reversal guide](https://www.adsx.com/blog/shopify-net-sales-reversal-ai) already covers adjustments in later periods.
+
+Research queue for the next review
+
+- [Can one Shopify order mix shipping with pickup?](https://help.shopify.com/en/manual/checkout-settings/ship-and-pickup) Mixed-cart plan gate and customer options, separate from first-location setup. Recheck feature test availability before writing.
+- [When should a Shopify Forms answer stay local instead of updating a customer metafield?](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/forms-app/settings/all-forms) Find the cutover point for older submissions and multiple answers, separate from a contact form delivery test. Use a synthetic submission history.
+- [How do I correct an address after buying a Shopify shipping label?](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/managing-labels/voiding-labels) Review void eligibility and the difference between a label in hand and a parcel already handed to the carrier.

@@ -1,0 +1,73 @@
+---
+title: "What Shopify Overwrites When You Import a Customer CSV"
+excerpt: "Separate repeat rows from matches in your store before you choose overwrite. Work through five fictional records and check which profiles need review."
+date: "2026-12-17"
+category: "Guides"
+author: {"name": "AdsX Team", "role": "Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store","ai-commerce","start-a-store"]
+tags: ["Shopify","Customer import","CSV","Merchant AI"]
+image: "/images/editorial/shopify-customer-csv-overwrite-duplicates.png"
+imageAlt: "Two incoming rows share phone P7. A third matches an existing email. Hold all three and check rows D and E as new candidates."
+---
+
+You have 500 customer rows ready to upload. One field makes the difference between adding new profiles and replacing details your support team already checked. Should you turn on **Overwrite existing customers**?
+
+Leave it off for a batch of new customers. If you intend to update existing records, pull those matches into their own file first. Compare the replacement data with the current profiles, including the fields you want to keep.
+
+There are two ways a row can surprise you. It can match another row in your upload, or it can match a person already in Shopify. The overwrite option addresses the second problem. You still need to catch the first one yourself.
+
+## Follow five rows through the decision
+
+Imagine a bike shop moving its workshop list into a store that already sells accessories. In the example, each email has a private label such as E1. Each phone has a label such as P7. The same label always represents the same value across both lists. These labels belong in a worksheet only.
+
+| File row | Email | Phone | What the shop finds |
+|---|---|---|---|
+| A | E1 | P7 | Same phone as B |
+| B | E2 | P7 | Different email from A |
+| C | E3 | P8 | E3 is already on a store profile |
+| D | E4 | P9 | No match found |
+| E | E5 | Blank | No email match found |
+
+![Two incoming rows share phone P7. A third matches an existing email. Hold all three and check rows D and E as new candidates.](/images/editorial/shopify-customer-csv-overwrite-duplicates.png)
+
+*Original AdsX illustration of a fictional customer import.*
+
+**Hold A and B.** The shop discovers that two mechanics used the workshop landline. They are different people. According to [Shopify’s customer CSV instructions](https://help.shopify.com/en/manual/customers/import-export-customers), when the file repeats an email or phone number, only the last profile with that duplicate value is imported. The skipped records won't get the import tag. Sorting by last name could change which record is last. Don't let that decide who keeps a shared phone number.
+
+**Hold C for a different reason.** Its email matches an existing profile with a workshop discount tag and a newer address. Shopify warns that overwriting a match replaces the existing customer data, including import tags. Check the intended replacement field by field before approving an update. If you only need to add a tag to a few profiles, consider editing them in admin.
+
+**Review D and E as new candidates.** A blank phone on E doesn't link it to every other customer without a phone. A missing identifier gives you less evidence. Check the other details before adding the row to the new-customer file.
+
+## Find repeats before a large import
+
+Export the customer profiles you are authorized to review. Check [Shopify’s staff permissions](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) for customer viewing, editing and export access. Keep the export in an approved location and make a separate working copy. Give each source row a stable number before sorting.
+
+In a spreadsheet with email in B and phone in C, use this formula in a review column for the 500 incoming rows. It assumes the header is on row 1.
+
+```text
+=IF(B2="","",COUNTIF($B$2:$B$501,B2))
+```
+
+Fill it down, then repeat with column C for phones. Filter for values above one. On a second pass, point the range at the existing customer list and flag any count above zero. Check phone formatting and spaces on a copy first. Preserve country prefixes and leading zeros. Spreadsheet matching is a screening step and can differ from Shopify's handling of a value.
+
+If an incoming email points to one profile and its phone points to another, stop. Verify which person owns each identifier through your usual account process. Use the [customer merge guide](/blog/shopify-merge-customer-profiles) only when you have confirmed that two existing profiles belong to one person.
+
+## Approve one batch at a time
+
+1. Use Shopify's current customer template. Keep the `Email` header even if a particular value is blank. Save as UTF-8 and keep each file at or below 15 MB. Run the duplicate review across the whole list before splitting it.
+2. Compare marketing permissions with your original records. A purchase, an import tag or an existing email address gives you no basis to change an opt-out to a yes. Hold any conflict for review.
+3. Open **Customers → Import → Add file**. Start with a small reviewed group of new profiles. If you add an import tag, record the tag and which rows you expect to receive it.
+4. Compare the imported profiles and any exceptions with your worksheet. Check addresses, tags and consent before you proceed to the update batch. Enable overwrite only for the replacements you've approved.
+
+A customer file won't carry over passwords, orders or engagement history. Shopify also ignores the exported Total Spent and Total Orders values on import. Check [order data separately](/blog/shopify-order-csv-blank-rows) if the owner expects a history of purchases.
+
+## Use AI to challenge the row count
+
+Try this untested example in an approved assistant with fictional labels. Keep the original list, identifiers and matching key private.
+
+> Check this synthetic customer import. A has E1 and P7, B has E2 and P7, C has E3 and P8, D has E4 and P9, and E has E5 and no phone. The store already has E3. Group repeated nonblank identifiers within the file, then flag matches to the store. Put each row in one review queue and reconcile the count to five. Never choose the owner of a shared number, change consent or generate an upload file.
+
+The expected result is two held for the shared phone, one held for an existing profile and two candidates for a new import. Copy the exercise from the [merchant prompt library](/resources/shopify-merchant-prompt-library#shopify-customer-csv-overwrite-duplicates).
+
+If you're evaluating Shopify for a move, [plan your first store](/start-a-shopify-store) around a small test list. [Check the current Shopify trial terms](https://www.shopify.com/free-trial) before scheduling the move. AdsX may earn a commission on qualifying signups.
