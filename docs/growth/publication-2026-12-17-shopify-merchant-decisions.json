@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "status": "prepared",
+  "status": "published-live-verified",
   "new_article_count": 3,
   "articles": [
     {
@@ -84,6 +84,73 @@
   "checks": {
     "build": "791 routes generated. Editorial, source, image, affiliate, schema and layout checks completed locally.",
     "layouts": "All nine paths at 320, 390 and 1280 px. Verified prompt copy, calculator cases, newsletter consent, source and final versus assisted URLs.",
-    "newsletter": "Disposable PostgreSQL, simulated email, three sources from consent through confirmation and unsubscribe."
-  }
+    "newsletter": "Disposable PostgreSQL, simulated email, three sources from consent through confirmation and unsubscribe.",
+    "tests": "77 regression and six additional source-specific newsletter checks passed.",
+    "rendered": "673 articles and 1,088 tagged Shopify links. No rendered attribution errors.",
+    "production": "All nine paths checked at 390px with external calls blocked during interaction tests. Each guide retained one sponsored trial link with the expected publisher, placement and article assist, plus an article-tagged newsletter form. No live signups submitted."
+  },
+  "published_new_article_count": 3,
+  "shortfall": 0,
+  "release": {
+    "pull_request": "https://github.com/dhegstad/AdsX/pull/241",
+    "commit": "5f9db95140552a9d6876d5827227c5cc35a7ef18",
+    "production_deployment": "dpl_C6wc8b37N6u717U157qv8bVwSWnF"
+  },
+  "liveVerification": {
+    "appCalculator": true,
+    "verifiedAt": "2026-12-17T15:18:50.654386+00:00",
+    "pages": [
+      {
+        "url": "https://www.adsx.com/blog/shopify-request-a-quote-draft-orders",
+        "http": 200,
+        "canonicalSchemaSitemap": true,
+        "mediaMatched": true,
+        "newsletterFormSource": true,
+        "affiliate": "inline, sponsored, publisher, article, placement and originating article",
+        "directSources": 8
+      },
+      {
+        "url": "https://www.adsx.com/blog/shopify-customer-csv-overwrite-duplicates",
+        "http": 200,
+        "canonicalSchemaSitemap": true,
+        "mediaMatched": true,
+        "newsletterFormSource": true,
+        "affiliate": "inline, sponsored, publisher, article, placement and originating article",
+        "directSources": 2
+      },
+      {
+        "url": "https://www.adsx.com/blog/shopify-two-tracking-numbers-one-order",
+        "http": 200,
+        "canonicalSchemaSitemap": true,
+        "mediaMatched": true,
+        "newsletterFormSource": true,
+        "affiliate": "inline, sponsored, publisher, article, placement and originating article",
+        "directSources": 4
+      }
+    ],
+    "updatedPages": [
+      "shopify-contact-form-launch-test",
+      "shopify-product-csv-import-first-catalog",
+      "shopify-manual-vs-automatic-fulfillment-launch",
+      "shopify-app-costs-audit-guide"
+    ],
+    "sitemapCount": 720,
+    "promptLibrary": 134
+  },
+  "indexNow": {
+    "submittedAt": "2026-12-17T15:19:02.104Z",
+    "endpoint": "https://api.indexnow.org/indexnow",
+    "httpStatus": 200,
+    "outcome": "received",
+    "urlCount": 5,
+    "urls": [
+      "https://www.adsx.com/blog/shopify-request-a-quote-draft-orders",
+      "https://www.adsx.com/blog/shopify-customer-csv-overwrite-duplicates",
+      "https://www.adsx.com/blog/shopify-two-tracking-numbers-one-order",
+      "https://www.adsx.com/resources/shopify-merchant-prompt-library",
+      "https://www.adsx.com/tools/shopify-app-break-even-calculator"
+    ],
+    "note": "Receipt is not proof of crawling, indexing, ranking, or AI citation."
+  },
+  "google": "Google Search Console added the app break-even calculator to its priority crawl queue."
 }

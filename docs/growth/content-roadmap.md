@@ -436,7 +436,7 @@ Published Flow Get-data coverage, translation source-change maintenance and Tiny
 
 Published and verified monthly-versus-annual billing, pre-launch store currency and quantity-one inventory guides; see publication-2026-11-28-launch-decisions.json for actual release status. These support prospective merchants with distinct commitment, price and availability decisions. Keep recent commercial refreshes stable. Use the next completed weekly outcome report to choose follow-ups; do not infer subscriber success from a newly published CTA. The existing researched language-management candidates remain available only when they meet a distinct reader need.
 
-## December 17, 2026 · Shopify operations and app decisions
+## December 17, 2026 · Published Shopify operations and app decisions
 
 The [merchant decisions batch](publication-2026-12-17-shopify-merchant-decisions.json) covers quote requests, customer import conflicts and two-box tracking. It adds a browser calculator for app costs and expands the merchant library to 134 prompts. Retire the refund timing brief because the existing [net sales reversal guide](https://www.adsx.com/blog/shopify-net-sales-reversal-ai) already covers adjustments in later periods.
 
