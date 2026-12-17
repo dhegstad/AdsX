@@ -27,7 +27,8 @@
     "indexnow": "node scripts/indexnow-submit.mjs",
     "test:indexnow": "node --test scripts/indexnow.test.mjs",
     "test:auth": "node --test scripts/auth-regression.test.mjs",
-    "prebuild": "node scripts/generate-article-sources.mjs",
+    "check:whop": "node scripts/check-whop-links.mjs",
+    "prebuild": "node scripts/check-whop-links.mjs && node scripts/generate-article-sources.mjs",
     "predev": "node scripts/generate-article-sources.mjs"
   },
   "dependencies": {

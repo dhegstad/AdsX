@@ -1,5 +1,6 @@
 // After next build and next start, run with the local port, or --live after production is ready.
 // GET and HEAD only. Never follow or click affiliate links.
+import {whopCalculatorUrl} from "../src/lib/whop-partner-links.mjs";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import http from "node:http";
@@ -33,7 +34,7 @@ for(const p of pages){
   checkPublishedPage(origin+p,{status:response.status,headers:response.headers,url:response.url.replace(base,origin)},html);
   assert(sitemap.split("<loc>"+origin+p+"</loc>")[1]?.split("</url>")[0].includes("2026-12-16"),p);
   if(p===tool){
-    assert(html.includes("https://whop.com/start/?code=YDMPYR")&&html.includes("WebApplication"));
+    assert(html.includes('href="'+whopCalculatorUrl+'"')&&html.includes("WebApplication"));
     assert(html.includes("subId1=shopify-whop-square-calculator")&&html.includes("source=platform-calculator"));
   }
   if(p==="/blog/"+article)assert(html.includes("2026-03-12")&&html.includes("Trial stage")&&html.includes("source="+article));

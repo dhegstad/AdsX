@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/article-aware-link";
 import { ShopifyAffiliateLink } from "@/components/shopify-affiliate-link";
-import { WHOP_REFERRAL_URL, trackWhopReferralClick } from "@/lib/whop-referral";
+import { whopCalculatorUrl } from "@/lib/whop-partner-links.mjs";
+import { trackWhopReferralClick } from "@/lib/whop-referral";
 import {currentPlacement,placementFields,signupKey} from "@/lib/calculator-distribution.mjs";
 import { sourceArticle } from "@/lib/article-attribution.mjs";
 import { calculate, initialRates, path, presetFromHash, presets, providers, readSales, slug,
@@ -174,7 +175,7 @@ export default function Calculator({embed=false}:{embed?:boolean}) {
       <p className={css.note}>AdsX may earn a commission from qualifying Shopify or Whop referrals. AdsX owner Dennis Hegstad works at Whop. Each provider sets its own terms.</p>
       <div className={css.actions}>
         <ShopifyAffiliateLink slug={slug} placement="cta-footer">Check your Shopify trial ↗</ShopifyAffiliateLink>
-        <a href={WHOP_REFERRAL_URL} rel="sponsored noopener noreferrer" target="_blank" onClick={()=>trackWhopReferralClick(slug)}>Start with Whop ↗</a>
+        <a href={whopCalculatorUrl} rel="sponsored noopener noreferrer" target="_blank" onClick={()=>trackWhopReferralClick(slug)}>Start with Whop ↗</a>
         <a href="https://squareup.com/us/en/pricing" rel="noopener noreferrer" target="_blank">Review Square plans ↗</a>
       </div>
       <Link href="/start-a-shopify-store">See the Shopify launch steps →</Link>
