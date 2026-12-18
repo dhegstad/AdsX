@@ -445,3 +445,13 @@ Research queue for the next review
 - [Can one Shopify order mix shipping with pickup?](https://help.shopify.com/en/manual/checkout-settings/ship-and-pickup) Mixed-cart plan gate and customer options, separate from first-location setup. Recheck feature test availability before writing.
 - [When should a Shopify Forms answer stay local instead of updating a customer metafield?](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/forms-app/settings/all-forms) Find the cutover point for older submissions and multiple answers, separate from a contact form delivery test. Use a synthetic submission history.
 - [How do I correct an address after buying a Shopify shipping label?](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/managing-labels/voiding-labels) Review void eligibility and the difference between a label in hand and a parcel already handed to the carrier.
+
+## December 18, 2026 · Shopify checkout, Forms and shipping labels
+
+The [merchant decisions batch](publication-2026-12-18-shopify-merchant-decisions.json) takes the three December 17 questions out of the queue. Each has an illustrated example and a matching prompt. Pickup setup, form selection and label credit reconciliation remain separate guides.
+
+Review these briefs against the next complete report before commissioning.
+
+- [Why do customers still see a password after my Shopify store opens?](https://help.shopify.com/en/manual/online-store/themes/password-page) Check private mode from a fresh visitor session and separate storefront access from theme preview sharing and billing.
+- [Which translations does Shopify Translate & Adapt update after a product change?](https://help.shopify.com/en/manual/international/languages/translate-adapt-app/automatic-translation) Use synthetic edits to compare missing strings and existing translations that require review. Separate from theme key implementation.
+- [How should a receiver record an incomplete Shopify stock transfer?](https://help.shopify.com/en/manual/inventory-and-locations/inventory-transfers/receiving-and-managing-transfers) Reconcile cartons arriving on separate days, damaged units and a short shipment. Keep separate from a location quality hold.

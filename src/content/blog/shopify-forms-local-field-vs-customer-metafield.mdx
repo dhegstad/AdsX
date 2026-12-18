@@ -1,0 +1,65 @@
+---
+title: "Shopify Forms Local Fields vs. Customer Metafields"
+excerpt: "Decide which answers belong on a customer profile, trace what happens to older entries and use a sample AI prompt to spot conflicting fields."
+date: "2026-12-18"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["shopify-apps","ai-commerce","running-a-store"]
+tags: ["Shopify Forms","Customer metafields","AI workflows"]
+image: "/images/editorial/shopify-forms-local-field-vs-customer-metafield.png"
+imageAlt: "A local answer of Oak stays on file. After the field is linked, Pine and then Ash are submitted. The current profile shows Ash."
+---
+
+A woodworker collects finish requests through Shopify Forms. A customer chooses oak for a desk, pine for a shelf and ash for a bench. The team opens the customer profile and sees only ash. Which answer should they use for the desk?
+
+Look up the desk submission and confirm it against the agreed job details. A customer metafield can show the latest answer to a question. It makes a poor record of three independent jobs.
+
+**Use a local field when the answer belongs to this submission. Use a customer metafield when you want the latest answer to follow the customer.** That distinction matters even if both questions use the same dropdown.
+
+## What happens when you change the setting?
+
+Suppose the shop started with a local field called “Finish for this project.” On Tuesday someone selected **Also store as customer metafield**. Here’s what the team should expect for a single matched customer with an initially empty field.
+
+| When | Answer in the submission | Value on the profile |
+|---|---|---|
+| Monday, before the change | Oak | Empty |
+| Tuesday, just after linking | No new submission | Still empty |
+| Wednesday, first linked answer | Pine | Pine |
+| Friday, next linked answer | Ash | Ash |
+
+![A local answer of Oak stays on file. After the field is linked, Pine and then Ash are submitted. The current profile shows Ash.](/images/editorial/shopify-forms-local-field-vs-customer-metafield.png)
+
+*Original AdsX illustration. The timeline uses fictional submissions from one customer.*
+
+Shopify’s [custom field settings](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/forms-app/settings/all-forms) explain both surprises. Linking the field applies to future submissions. Older answers don’t automatically populate the new metafield. When the same customer submits another answer to that linked field, the profile shows the most recent one.
+
+If you find a blank profile value, check the date the field was linked before asking the customer to fill out the form again.
+
+## Give each question one job
+
+“Which wood samples do you usually want to hear about?” could live on the customer profile. A new answer ought to replace an old preference. Give it a clear name like **Preferred sample wood** and use the same options on any other form that asks exactly that question.
+
+“Which finish goes on this desk?” belongs with the request. Keep it local. Give the request a reference your team can match to the [approved quote](/blog/shopify-request-a-quote-draft-orders). Record the final specification with the job when it’s approved. A later sample preference should have no effect on the workbench.
+
+A third question, “May we send you marketing email?”, has its own consent setting. Review that separately. Neither a finish preference nor a recorded submission establishes permission to send a newsletter.
+
+## Find old answers and test a revision
+
+1. Open **Apps → Forms**, select the form and choose **View submissions**. Use Shopify’s [submission instructions](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/forms-app/manage) to find the relevant entry. Check the form, time and request reference. If two jobs could match, stop and ask which one the customer meant.
+2. Open the customer record and compare the current metafield with the latest linked submission. Check that both requests actually matched the same profile. A recorded submission alone doesn’t prove every requested profile update succeeded.
+3. Before reusing an existing field, inspect its definition and find the other forms using it. Shopify makes pinned metafields available for reuse. An edit to a shared definition can affect all the forms using it.
+4. If you linked a project field by mistake, create a separate local question for future requests. Shopify doesn’t let you switch the saved metafield back to local. Preserve the old entries and check dependent segments before retiring anything.
+5. In a test form, submit two different fictional values for one controlled profile. Verify both submission records, the latest profile value and what the staff member sees when opening the first request. Leave promotional sends off.
+
+## Have AI review the questions without sharing the answers
+
+Paste the field labels and invented examples into an approved assistant. This [copyable prompt](/resources/shopify-merchant-prompt-library#shopify-forms-local-field-vs-customer-metafield) is illustrative and untested. It doesn’t connect to Shopify.
+
+> Review three fields for a furniture shop. “Finish for this project” should stay with a job. “Preferred sample wood” should follow the customer. “Finish” on a second form has no stated purpose. For each, suggest local storage, a customer metafield or a question for the owner. Model a field linked on Tuesday after Oak on Monday, with Pine on Wednesday and Ash on Friday for one fictional customer. Show submission history and expected profile values separately. Flag conflicting reuse. Never infer marketing consent or change records.
+
+Reject a draft that fills the Tuesday profile with oak or merges the ambiguous field just because its name sounds similar.
+
+[Shopify Forms](https://apps.shopify.com/shopify-forms) is [free to install and use](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/forms-app) and requires installation even if you already pay for Shopify. Give the person running this check access to the app and the relevant customer records. If the real problem is assigning dozens of requests to staff, time the handoff and compare that labor with the [full cost of an app](/tools/shopify-app-break-even-calculator). Another popup alone won’t solve it.
+
+Already running a store? Use the [Forms and Privy comparison](/blog/shopify-forms-privy-ai-signup) to check which functions you’d lose by switching. If you’re [planning a new store](/start-a-shopify-store), include the two-answer test when you [try Shopify](https://www.shopify.com/free-trial). AdsX may earn a commission on qualifying store signups.
