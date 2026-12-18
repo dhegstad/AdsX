@@ -446,7 +446,7 @@ Research queue for the next review
 - [When should a Shopify Forms answer stay local instead of updating a customer metafield?](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/forms-app/settings/all-forms) Find the cutover point for older submissions and multiple answers, separate from a contact form delivery test. Use a synthetic submission history.
 - [How do I correct an address after buying a Shopify shipping label?](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/managing-labels/voiding-labels) Review void eligibility and the difference between a label in hand and a parcel already handed to the carrier.
 
-## December 18, 2026 · Shopify checkout, Forms and shipping labels
+## December 18, 2026 · Published Shopify checkout, Forms and shipping labels
 
 The [merchant decisions batch](publication-2026-12-18-shopify-merchant-decisions.json) takes the three December 17 questions out of the queue. Each has an illustrated example and a matching prompt. Pickup setup, form selection and label credit reconciliation remain separate guides.
 

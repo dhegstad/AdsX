@@ -595,3 +595,11 @@ Published [three new guides and a free app break-even calculator](publication-20
 The build, editorial checks, 77 tests and six source-specific checks passed. Reviewed the new illustrations, calculator inputs and article-specific signup paths locally and on production. No live subscription or referral submitted. IndexNow returned HTTP 200 for five URLs. Google Search Console added the app break-even calculator to its priority crawl queue. Receipts do not predict indexing.
 
 Next check discovery after a week. Review mixed pickup and shipping eligibility, where Shopify Forms stores answers, and corrections to a purchased shipping label. Use the next weekly report to select briefs, keep the observation windows stable and check canonical selection after recrawl.
+
+## December 18, 2026 · Shopify checkout and order handling
+
+Published and verified [three new Shopify guides](publication-2026-12-18-shopify-merchant-decisions.json) in [#244](https://github.com/dhegstad/AdsX/pull/244). The guides cover mixed shipping and pickup, local Forms answers versus customer metafields, and address corrections after a label purchase. Added three prompts for 137 total and three contextual links without changing original dates. Reviewed Privy terms and kept app citations direct.
+
+The build, content and referral audits, 79 regression tests and six additional newsletter checks passed. Verified seven production paths, mobile graphics, consent, article sources and assisted referral links. Confirmation and unsubscribe used a disposable local database and simulated delivery. IndexNow returned HTTP 200 for the guides and library. Search Console acknowledged one crawl request for the existing platform calculator. Neither receipt establishes indexing.
+
+Checked the platform calculator rates and mobile results, 13 query-preserving redirects, three placements and a sanitized missing-page event. Keep the trial and calculator baselines stable. Review discovery after a week and weigh private mode, translation updates and partial stock transfers against the next weekly report.
