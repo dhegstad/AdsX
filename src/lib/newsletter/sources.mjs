@@ -35,6 +35,10 @@ export const articleNewsletterSources = {
   'shopify-customer-csv-overwrite-duplicates': 'ai',
   'shopify-two-tracking-numbers-one-order': 'support',
 
+  'shopify-ship-and-pickup-one-order': 'launch',
+  'shopify-forms-local-field-vs-customer-metafield': 'apps',
+  'shopify-change-address-after-buying-shipping-label': 'support',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

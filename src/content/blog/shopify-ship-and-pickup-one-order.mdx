@@ -1,0 +1,56 @@
+---
+title: "Can a Shopify Customer Ship and Pick Up Items in One Order?"
+excerpt: "Check who can offer mixed delivery in Shopify Checkout, test a store pickup and a shipment together, and plan a fallback for a two-order cart."
+date: "2026-12-18"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["start-a-store","running-a-store"]
+tags: ["Shopify","Checkout","Pickup in store","Shipping"]
+image: "/images/editorial/shopify-ship-and-pickup-one-order.png"
+imageAlt: "One $120 order splits into $28 of handlebar tape for shop pickup and a $92 bike rack for shipping, before fees and tax."
+---
+
+A cyclist wants to pick up handlebar tape on the way home and have a bike rack shipped from your warehouse. Can you take one payment for both?
+
+**Yes, if the store has Shopify’s ship and pickup feature active.** Shopify currently offers [ship and pickup in one order](https://help.shopify.com/en/manual/checkout-settings/ship-and-pickup) as a feature test drive for Plus and Enterprise organizations. It lists July 1, 2027 for the wider Plus rollout. If you’re opening on Basic, plan for separate orders when a customer needs both methods.
+
+Offering two delivery options at checkout is easy to mistake for letting the buyer use both. Here’s how to tell which promise your store can keep.
+
+## Start with the least expensive option that works
+
+For an occasional mixed basket, let the customer place a pickup order for the tape and a shipping order for the rack. Explain that they’ll receive two confirmations. Show the shipping charge and check any discount conditions before they pay for either order. If both products can ship together, give the buyer that choice too.
+
+Consider a fictional promotion that takes $10 off a merchandise subtotal of $100 or more per order. The $28 tape and $92 rack together clear the threshold. Separately, neither qualifies. Splitting the order can cost the buyer $10 even if the shipping fee stays exactly the same. Run the numbers with your actual discount rules before writing the pickup FAQ.
+
+![One $120 order splits into $28 of handlebar tape for shop pickup and a $92 bike rack for shipping, before fees and tax.](/images/editorial/shopify-ship-and-pickup-one-order.png)
+
+*Original AdsX illustration of the bike shop example. Prices exclude tax, shipping and discounts.*
+
+If a store upgrade is on the table, count how many customers actually ask for this arrangement. In a month with six requests, even recovering all six sales at $24 contribution per sale would bring in $144 before extra handling. Use that upper bound when you compare the quoted increase in plan cost, any app changes and staff time. Some of those customers may already be willing to order twice.
+
+## Check the store and inventory before editing the theme
+
+1. Ask the organization owner or someone with the [Feature test drives permission](https://help.shopify.com/en/manual/organization-settings/test-drive) to check **Settings → Feature test drives**. Find **Ship and pickup in one order**, choose **Activate feature on stores**, select a test store and save. Keep the scope to that store while you rehearse.
+2. Check that at least one location supports [pickup in store](https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods/pickup-in-store) and at least one supports shipping. Confirm the rack’s shipping profile covers the destination and the shop has the right tape variant available.
+3. Put both items in the online checkout. Choose **Pickup**, assign the tape to pickup and the rack to shipping, then choose the store and supply the shipping address. The per-item decision happens in checkout. A Liquid selector on a product page can’t set those choices for the buyer.
+
+The buyer can choose one pickup location. A second store across town, a collection point and a local delivery route all fall outside this particular combination. If checkout offers a location with partial stock, the buyer has to resolve the remaining items by shipping them, removing them or changing stores.
+
+## Test the two handoffs
+
+Run a [test order](/blog/shopify-test-order-before-launch-checklist) with just the tape first. Then try these carts with the same destination.
+
+| Basket | What to check |
+|---|---|
+| Tape for pickup, rack shipped | The shop gets a tape pick and the warehouse gets a rack shipment. Each team can see its own items. |
+| Both products shipped | The pickup queue stays empty. Review the rate and discount again. |
+| Tape unavailable at the selected shop | Look for another eligible location or an explicit choice for the unavailable item. Stop if anyone receives a pickup promise for stock they cannot supply. |
+
+Open the confirmation email, the order status page and both fulfillments in the admin. Have the shop employee read the pickup instructions aloud. If they say “Your order is ready” while the rack is still in the warehouse, revise the [notification copy](/blog/shopify-order-notification-launch-test) or check your email app’s support for multiple delivery methods before enabling this on the live store.
+
+You can adapt this **untested planning prompt** from the [merchant prompt library](/resources/shopify-merchant-prompt-library#shopify-ship-and-pickup-one-order). Use fictional stock and prices.
+
+> Design three checkout tests for a bike shop. A $28 roll of tape can ship or be collected. A $92 rack only ships. A $10 discount needs $100 in merchandise per order. Test mixed delivery enabled, mixed delivery unavailable and no tape left at the shop. List buyer choices, expected discount eligibility, staff handoffs and one reason to stop each test. Mark any missing store facts as unknown. Do not place orders.
+
+For a new pickup counter, work through the [single-location setup checklist](/blog/shopify-first-store-local-pickup) and [store launch plan](/start-a-shopify-store) first. If you [start a Shopify trial](https://www.shopify.com/free-trial), use it to check the ordinary pickup journey. The trial alone doesn’t grant mixed delivery access. AdsX may earn a commission on qualifying signups.

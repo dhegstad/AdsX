@@ -1583,5 +1583,41 @@
     "review": "Verify each mapping, carrier event and next check. Keep real order links and tracking numbers private.",
     "guide": "/blog/shopify-two-tracking-numbers-one-order",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-ship-and-pickup-one-order",
+    "title": "Rehearse a mixed pickup and shipping order",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Plan access, invented line items, pickup availability, shipping eligibility and fictional charges",
+    "prompt": "Design three checkout tests for a bike shop. A $28 roll of tape can ship or be collected. A $92 rack only ships. A $10 discount needs $100 in merchandise per order. Test mixed delivery enabled, mixed delivery unavailable and no tape left at the shop. List buyer choices, expected discount eligibility, staff handoffs and one reason to stop each test. Mark any missing store facts as unknown. Do not place orders.",
+    "output": "Test carts with expected checkout choices, fulfillment groups and stop conditions",
+    "review": "Compare every prediction with your actual checkout, warehouse queue and store notifications.",
+    "guide": "/blog/shopify-ship-and-pickup-one-order",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-forms-local-field-vs-customer-metafield",
+    "title": "Map Shopify Forms answers to the right record",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional field labels, intended use, linking dates and sample submission order",
+    "prompt": "Review three fields for a furniture shop. “Finish for this project” should stay with a job. “Preferred sample wood” should follow the customer. “Finish” on a second form has no stated purpose. For each, suggest local storage, a customer metafield or a question for the owner. Model a field linked on Tuesday after Oak on Monday, with Pine on Wednesday and Ash on Friday for one fictional customer. Show submission history and expected profile values separately. Flag conflicting reuse. Never infer marketing consent or change records.",
+    "output": "A field map, expected profile values and a list of reuse conflicts",
+    "review": "Check pinned definitions, old entries and actual profile changes. Review marketing consent separately.",
+    "guide": "/blog/shopify-forms-local-field-vs-customer-metafield",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-change-address-after-buying-shipping-label",
+    "title": "Triage a shipping address change after label purchase",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Anonymous case codes, custody checks, label age, service, manifest status and carrier events",
+    "prompt": "Prepare a shift handoff for three fictional Shopify parcels. A is on the bench with a one-hour-old label, no events and unknown service. B is missing from the dock with no scan. C has a carrier acceptance scan. Give each case an owner, one check to run, a hold or release condition and the next customer update. Flag missing manifest, service and custody evidence. Never assume a void, credit or reroute succeeded. Do not change orders or send messages.",
+    "output": "One next action per parcel with an owner and a condition for releasing the hold",
+    "review": "Check the physical parcel, order and carrier before changing anything. Never include real addresses or tracking codes.",
+    "guide": "/blog/shopify-change-address-after-buying-shipping-label",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]
