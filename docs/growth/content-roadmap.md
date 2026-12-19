@@ -455,3 +455,15 @@ Review these briefs against the next complete report before commissioning.
 - [Why do customers still see a password after my Shopify store opens?](https://help.shopify.com/en/manual/online-store/themes/password-page) Check private mode from a fresh visitor session and separate storefront access from theme preview sharing and billing.
 - [Which translations does Shopify Translate & Adapt update after a product change?](https://help.shopify.com/en/manual/international/languages/translate-adapt-app/automatic-translation) Use synthetic edits to compare missing strings and existing translations that require review. Separate from theme key implementation.
 - [How should a receiver record an incomplete Shopify stock transfer?](https://help.shopify.com/en/manual/inventory-and-locations/inventory-transfers/receiving-and-managing-transfers) Reconcile cartons arriving on separate days, damaged units and a short shipment. Keep separate from a location quality hold.
+
+## December 19, 2026 · Shopify checkout links and inventory checks
+
+The [merchant decisions batch](publication-2026-12-19-shopify-merchant-decisions.json) covers cart permalinks versus draft invoices, shared components across promotions and a correction after receipt. Each guide links to a prompt in the ungated library.
+
+Retire the private mode and automatic translation briefs. The [private launch guide](https://www.adsx.com/blog/shopify-private-mode-launch-checklist) and [source change guide](https://www.adsx.com/blog/shopify-translation-source-change-ai-review) already cover them. The [supplier receiving guide](https://www.adsx.com/blog/shopify-purchase-order-partial-receiving) covers short deliveries. The new transfer guide addresses a completed receipt between locations.
+
+Research queue for the next review
+
+- [Which name will appear on the first buyer’s card statement?](https://help.shopify.com/en/manual/payments/shopify-payments/configuring-shopify-payments) Separate the Shopify Payments customer descriptor from the merchant payout name and check regional constraints.
+- [Does Shopify Flow check fresh order data after a Wait action?](https://help.shopify.com/en/manual/shopify-flow/reference/actions/wait) Test a cancellation during a delay with a synthetic order timeline and a draft AI audit. Distinct from schedule time zones and retries.
+- [Can I move one unfulfilled line to a different Shopify location?](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/single-fulfillment) Inspect fulfillment status and line splitting for one order. Keep separate from routing priorities and stock transfers.

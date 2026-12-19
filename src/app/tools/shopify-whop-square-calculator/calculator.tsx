@@ -6,7 +6,7 @@ import { whopCalculatorUrl } from "@/lib/whop-partner-links.mjs";
 import { trackWhopReferralClick } from "@/lib/whop-referral";
 import {currentPlacement,placementFields,signupKey} from "@/lib/calculator-distribution.mjs";
 import { sourceArticle } from "@/lib/article-attribution.mjs";
-import { calculate, initialRates, path, presetFromHash, presets, providers, readSales, slug,
+import { calculate, hasComparisonEdit, initialRates, path, presetFromHash, presets, providers, rateDisabled, readSales, slug,
   type Preset, type Provider, type Rate, type Sales } from "./costs";
 import css from "./costs.module.css";
 
@@ -81,9 +81,7 @@ export default function Calculator({embed=false}:{embed?:boolean}) {
   const s=readSales(sales);
   const rows=providers.map(p=>({p,c:s?calculate(s,rates[p]):null}));
   const valid=!!s && rows.every(r=>r.c);
-  const initial=initialRates();
-  const edited=orderFields.some(([key])=>sales[key]!==presets[baseline][key])
-    || providers.some(p=>fields.some(([key])=>rates[p][key]!==initial[p][key]));
+  const edited=valid && hasComparisonEdit(baseline,sales,rates);
   useEffect(()=>{if(!valid && settings.current && readSales(sales))settings.current.open=true;},[sales,valid]);
   const ceiling=Math.max(1,...rows.map(r=>r.c?.total??0));
   const retail=Number(sales.retail)>0;
@@ -92,15 +90,38 @@ export default function Calculator({embed=false}:{embed?:boolean}) {
   // One visible example and one visible, valid, user-adjusted comparison per visit.
   // The visitor's prices, sales counts and quotes stay in component state.
   useEffect(()=>{
-    if(embed || !valid || !resultRef.current || !("IntersectionObserver" in window))return;
-    const observer=new IntersectionObserver(items=>{
-      if(!items.some(item=>item.isIntersecting))return;
+    if(embed || !valid || !resultRef.current || !("IntersectionObserver" in window)
+      || (seen.current && (!edited || completed.current)))return;
+    let visible=false;
+    let timer:number|undefined;
+    let tries=0;
+    function flush(){
+      if(!visible || document.hidden)return;
+      if(typeof (window as Window & {gtag?:unknown}).gtag!=="function"){
+        // The results can enter the viewport before the afterInteractive script runs.
+        if(timer===undefined)timer=window.setInterval(()=>{
+          if(++tries>=40)window.clearInterval(timer);
+          flush();
+        },250);
+        return;
+      }
+      window.clearInterval(timer);
       if(!seen.current){seen.current=true;send("platform_result_view");}
       if(edited && !completed.current){completed.current=true;send("platform_comparison");}
       observer.disconnect();
+      document.removeEventListener("visibilitychange",flush);
+    }
+    const observer=new IntersectionObserver(items=>{
+      visible=items[items.length-1].isIntersecting;
+      flush();
     });
+    document.addEventListener("visibilitychange",flush);
     observer.observe(resultRef.current);
-    return ()=>observer.disconnect();
+    return ()=>{
+      observer.disconnect();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange",flush);
+    };
   },[embed,valid,edited]);
 
   const presetUrl="https://www.adsx.com"+path;
@@ -146,8 +167,7 @@ export default function Calculator({embed=false}:{embed?:boolean}) {
       <div className={css.columns}>{providers.map(p=><fieldset key={p}><legend>{label(p)}</legend>
         {fields.map(([key,title])=><Field key={key} label={title} value={rates[p][key]} whole={key==="months"}
           max={key==="months"?12:key.endsWith("Pct")?100:key.endsWith("Fixed")?10000:1000000}
-          disabled={(key==="promo" && !Number(rates[p].months)) || (key.startsWith("pos") && !retail)
-            || (key.startsWith("online") && !Number(sales.web)) || (["hardware","location"].includes(key) && !Number(sales.sites))}
+          disabled={rateDisabled(key,sales,rates[p])}
           onValue={v=>changeRate(p,key,v)}/>)}
       </fieldset>)}</div>
       <p>Use up to two decimals for dollars and percentages. Enter 0–100% for rates, $0–10,000 for fixed transaction fees and $0–1,000,000 for other costs. Promo months must be whole.</p>

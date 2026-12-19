@@ -1,0 +1,76 @@
+---
+title: "Shopify Checkout Links for DMs and Repeat Orders"
+excerpt: "Choose a reusable cart link or a draft order invoice, build a two-item Shopify link and catch missing quantities before a buyer pays."
+date: "2026-12-19"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["start-a-store","running-a-store"]
+tags: ["Shopify","Cart permalinks","Draft orders","Checkout"]
+image: "/images/editorial/shopify-cart-permalink-vs-draft-order.png"
+imageAlt: "A standard two-item offer can use a reusable cart link. A buyer with a custom price or a stock hold needs a draft order review."
+---
+
+“Can I order the same blue notebook and two refills you showed yesterday?”
+
+If ten people can buy that combination at the same public price, send a **reusable cart permalink**. If you’ve promised one customer a special price, personalization or a hold on the last blue notebook, build a **draft order** and review the details before sharing its checkout link.
+
+The distinction matters when a buyer forwards the message. A second shopper can use the same cart permalink to start a purchase. You wouldn’t want that shopper opening a private quote.
+
+![A standard two-item offer can use a reusable cart link. A buyer with a custom price or a stock hold needs a draft order review.](/images/editorial/shopify-cart-permalink-vs-draft-order.png)
+
+*Original AdsX illustration of the choice a seller makes before sharing a link.*
+
+## Make a one-product link from the admin
+
+The [Buy Button sales channel](https://help.shopify.com/en/manual/online-sales-channels/buy-button) is included on all Shopify subscription plans. Check that it’s installed on the store. For a single product, Shopify’s [cart permalink instructions](https://help.shopify.com/en/manual/checkout-settings/cart-permalink) give you a quick route.
+
+1. In **Products**, open the notebook.
+2. Choose **More actions → Create checkout link**.
+3. Select the blue variant and copy the link.
+4. Open it as a shopper. Confirm the cover color, price and destination before pasting it into a reply.
+
+That shortcut starts with one unit of one variant. If your customer routinely adds two refills, a multi-item link saves them a second trip through the catalog.
+
+## Build a reusable two-item cart
+
+Suppose a notebook is $18 and each refill is $6. The intended merchandise subtotal is $30. Before you make the link, write down the expected lines.
+
+| Item | Example variant ID | Units | Line total |
+|---|---|---|---|
+| Blue notebook | 41001 | 1 | $18 |
+| Ruled refill | 52002 | 2 | $12 |
+
+These numbers are fictional. Use [Shopify’s variant ID lookup](https://help.shopify.com/en/manual/products/variants/find-variant-id) for the exact color and paper style. A product ID, SKU or barcode in the wrong place can break the link. Even a product sold without options has a variant ID.
+
+**If you’re building a new link**, follow Shopify’s [Cart and Checkout Permalinks guide](https://shopify.dev/docs/agents/carts-and-checkout/permalinks). Open the store’s public `/.well-known/ucp` profile, find `dev.ucp.shopping.permalink` and copy its `config.endpoint`. Use the endpoint it gives you. Append each variant ID and quantity, with a comma between items.
+
+For a fictional shop whose endpoint ends in `/buy`, this example opens the populated cart for review.
+
+`https://shop.example/buy/41001:1,52002:2?continue_to=/cart`
+
+**If your store’s profile lacks that capability**, Shopify still documents [legacy cart permalinks](https://shopify.dev/docs/apps/build/checkout/create-cart-permalinks). For a standard Shopify online store, the corresponding cart review example looks like this.
+
+`https://shop.example/cart/41001:1,52002:2?storefront=true`
+
+Leave email addresses, customer names, private notes and delivery details out of reusable URLs. Neither format supports selling plans. For a subscription, send the customer to a product page that lets them choose the purchase option.
+
+## What if one refill sells out?
+
+A link that loads can still produce the wrong basket. Shopify documents that the newer permalink can reduce a quantity to available stock or omit an unavailable item. If only one refill remains, the shopper could see $24 before tax and delivery. That’s a different purchase.
+
+Try a normal cart, a low-stock cart and a sold-out variant using a test catalog. Check each from a fresh browser session and from the app where customers read your messages. Make sure the buyer can see exactly what’s included before paying. If every sale requires the full kit, [check your bundle options](/blog/best-shopify-bundle-apps) before promoting the items as a single offer.
+
+A clear reply might read, “Here’s the cart for one blue notebook and two ruled refills. Please check that all three items are there. If a refill is missing, message me before you pay.”
+
+## When one customer needs a different deal
+
+For a school ordering 20 notebooks with a custom cover, prepare a draft and confirm the approved artwork, quantity, price and delivery charge. In Shopify’s [draft invoice workflow](https://help.shopify.com/en/manual/fulfillment/managing-orders/create-orders/send-draft), you can send the invoice by email or share the checkout link directly. For staff, check **Draft orders → Create and edit** in the [store permissions](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions).
+
+If you promised a stock hold, [set and verify a reservation](/blog/shopify-draft-order-inventory-reservations) separately. For a quoted price that needs to survive a catalog update, [review draft price locking](/blog/shopify-draft-order-price-locks) as well.
+
+This untested [merchant prompt](/resources/shopify-merchant-prompt-library#shopify-cart-permalink-vs-draft-order) can help train a teammate on fictional messages.
+
+> Sort these requests into product page, reusable cart or draft order. A wants the standard $18 notebook and two $6 refills. B needs 20 covers with a school logo at an agreed price. C wants monthly refills. Explain each choice, calculate only known subtotals and name the stock or pricing check before payment. Flag missing information. Do not create links, reserve inventory or contact anyone.
+
+If you’re [moving orders out of DMs](/blog/social-media-dm-orders-to-shopify), add one repeatable basket and one private quote to your [Shopify launch plan](/start-a-shopify-store). You can [review Shopify’s trial options](https://www.shopify.com/free-trial) before committing to a plan. AdsX may earn a commission on qualifying signups.

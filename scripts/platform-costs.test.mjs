@@ -1,12 +1,28 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {presets,initialRates,calculate,readSales,presetFromHash,path,slug} from "../src/app/tools/shopify-whop-square-calculator/costs.ts";
+import {presets,initialRates,calculate,readSales,presetFromHash,path,slug,hasComparisonEdit} from "../src/app/tools/shopify-whop-square-calculator/costs.ts";
 import {sourceArticle,articleJourneyHref,assistedAffiliateHref} from "../src/lib/article-attribution.mjs";
 import {shopifyAffiliateHref} from "../src/lib/affiliate.ts";
 import {newsletterSourcePath,validatedNewsletterPath} from "../src/lib/newsletter/sources.mjs";
 
 const mix=readSales(presets.mixed);
 const rates=initialRates();
+test("comparison events require a numerical change to the landing scenario",()=>{
+  const edited=initialRates();
+  edited.Shopify.onlinePct="2.90";
+  assert.equal(hasComparisonEdit("mixed",{...presets.mixed,ticket:"60.00",web:"030"},edited),false);
+  assert.equal(hasComparisonEdit("mixed",{...presets.mixed,ticket:"60.01"},edited),true);
+  assert.equal(hasComparisonEdit("mixed",presets.online,edited),true);
+  assert.equal(hasComparisonEdit("online",presets.online,edited),false);
+  edited.Whop.app="1.50";
+  assert.equal(hasComparisonEdit("online",presets.online,edited),true);
+});
+test("inactive promo, location and counter rates cannot create a comparison",()=>{
+  const edited=initialRates();
+  Object.assign(edited.Square,{promo:"2",posFixed:"0.19",hardware:"200"});
+  assert.equal(hasComparisonEdit("online",presets.online,edited),false);
+  assert.equal(hasComparisonEdit("mixed",presets.mixed,edited),true);
+});
 test("mixed example includes the separate retail processor for the Whop scenario",()=>{
   assert.equal(mix.gross,300000);
   assert.deepEqual(calculate(mix,rates.Shopify),{plans:46800,online:6120,retail:3320,once:0,extras:0,monthly:13340,total:160080});

@@ -1,0 +1,73 @@
+---
+title: "How to Correct a Received Inventory Transfer in Shopify"
+excerpt: "Fix the accepted, rejected or canceled quantities on a received shipment. Use a two-location stock check to avoid counting a found carton twice."
+date: "2026-12-19"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store","ai-commerce"]
+tags: ["Shopify","Inventory transfers","Locations","Receiving"]
+image: "/images/editorial/shopify-correct-received-inventory-transfer.png"
+imageAlt: "A twelve-unit shipment was recorded as nine accepted and three rejected. Two found units change the record to eleven accepted and one rejected."
+---
+
+The receiving team marked three units as rejected yesterday. This morning someone found two of them, undamaged, in a second tote. The shop needs those units available for sale. Should you add two to the inventory count?
+
+**Open the original shipment first.** Shopify lets you change the quantities on a received shipment through **Manage received items**. Correcting the receipt and also adding two units manually would count the same stock twice.
+
+This guide covers a movement between two of your own locations. For an open delivery from a vendor, start with the [partial purchase order guide](/blog/shopify-purchase-order-partial-receiving).
+
+## Reconstruct the receipt from the physical count
+
+A warehouse sent 12 blue mugs to a shop. The shipment is already recorded as fully received, with nine accepted and three rejected. The receiver has now located two intact mugs. The last mug is chipped and still set aside. Assume the destination stocks this variant, with no intervening sales, returns or adjustments.
+
+| Receipt line | Yesterday | Corrected quantity |
+|---|---|---|
+| Accept | 9 | 11 |
+| Reject | 3 | 1 |
+| Cancel | 0 | 0 |
+| Total accounted for | 12 | 12 |
+
+![A twelve-unit shipment was recorded as nine accepted and three rejected. Two found units change the record to eleven accepted and one rejected.](/images/editorial/shopify-correct-received-inventory-transfer.png)
+
+*Original AdsX illustration of a fictional transfer. The colored blocks represent units on the same shipment.*
+
+The **change** to accepted stock is two. The **corrected accepted quantity** is 11. Those numbers answer different questions. If you type two as the entire accepted quantity, your receipt will no longer represent the original nine good mugs.
+
+Before editing, match the SKU, origin, destination, shipment reference and packing record. A transfer can include multiple shipments. If the two mugs actually belong to a different shipment that’s still open, receive them there instead.
+
+## Make the correction in Shopify admin
+
+Shopify’s [inventory transfer overview](https://help.shopify.com/en/manual/inventory-and-locations/inventory-transfers) distinguishes a transfer from its shipments. Check access with the person who manages [store permissions](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions). Under Products, **View transfers**, **Manage transfers** and **Manage shipments** cover different tasks. General inventory access excludes transfers. Ask for the access needed for this shipment and have the inventory lead review exceptions.
+
+1. Open **Products → Transfers** and select the transfer.
+2. Find the shipment with the incorrect receipt. Open its actions menu and choose **Manage received items**.
+3. For the blue mug variant, set **Accept** to 11 and **Reject** to one. Use the plus control to add a separate action row if needed.
+4. Check that the action quantities add up to the shipment total. Review other variants for unintended changes, then save.
+5. Reopen the shipment. Compare the saved action quantities with the count sheet and check the destination’s available stock.
+
+See Shopify’s [instructions for correcting a received shipment](https://help.shopify.com/en/manual/inventory-and-locations/inventory-transfers/receiving-and-managing-transfers) for the exact actions. If the destination doesn’t normally stock the item, pay attention to the availability choice when saving.
+
+## Should the missing unit go back to the warehouse?
+
+Ask whether it ever left. An item still on a shelf at the origin and an item damaged in transit have different effects.
+
+- **Accepted** units can enter available inventory at the destination.
+- **Rejected** units are recorded on the transfer. The rejection itself doesn’t restore available stock at either location.
+- **Canceled** units were never shipped. For a movement between your own locations, this returns them to availability at the origin.
+
+If the warehouse finds a mug that never left, confirm the original count with the sender before choosing Cancel for that unit. The chipped mug in this example did leave. Treating it as canceled would make a saleable mug appear back at the warehouse.
+
+Canceling an entire transfer is a separate option for a draft or a transfer ready to ship. An already processed transfer also has fixed origin and destination locations. Stop for a location reconciliation if the parcel went to the wrong store. Changing the accepted number won’t move the physical stock.
+
+## Check for a second correction
+
+Suppose the shop had five available mugs before delivery. The first receipt brought the count to 14. With the two found mugs, the clean result is 16.
+
+If the shop already shows 16 **before** you edit the receipt, look for a manual addition or an app update. Check Shopify’s [inventory adjustment history](https://help.shopify.com/en/manual/inventory-and-locations/adjusting-inventory/adjustment-history) for the same variant and location. The item view covers the last 180 days. Compare timestamps with the receiving log. If the same two mugs are already in the count, ask the stock owner to reconcile both entries before saving another change.
+
+For a quick handoff, the [merchant prompt library](/resources/shopify-merchant-prompt-library#shopify-correct-received-inventory-transfer) includes this untested worksheet. It requires no admin connection.
+
+> Reconcile a fictional internal shipment of 12 mugs, initially nine accepted and three rejected. Two rejected units were found intact and one is damaged. The shop started with five available. Compare a current count of 14 with a second scenario where the shop shows 16 after a manual addition of two. Show the corrected action totals, net changes and any risk of double counting. Identify what the sender and receiver must verify. Do not suggest a second adjustment without evidence or modify records.
+
+For unexplained changes after a recount, follow the [inventory history investigation](/blog/shopify-inventory-adjustment-keeps-reverting). If you’re [planning a second stocking location](/start-a-shopify-store), use fictional units to rehearse the handoff while you [evaluate Shopify](https://www.shopify.com/free-trial). AdsX may earn a commission on qualifying signups.
