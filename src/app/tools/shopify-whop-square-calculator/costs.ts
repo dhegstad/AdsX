@@ -58,3 +58,18 @@ export function presetFromHash(hash:string):Preset {
   const key=hash.slice(1);
   return Object.hasOwn(presets,key) ? key as Preset : "mixed";
 }
+
+export function rateDisabled(key:keyof Rate, sales:Sales, rate:Rate) {
+  return (key==="promo" && !Number(rate.months)) || (key.startsWith("pos") && !Number(sales.retail))
+    || (key.startsWith("online") && !Number(sales.web))
+    || ((key==="hardware" || key==="location") && !Number(sales.sites));
+}
+
+// Only compare valid scenarios. Formatting and unused inputs aren't changes to the example.
+export function hasComparisonEdit(baseline:Preset, sales:Sales, rates:Record<Provider,Rate>) {
+  const original=presets[baseline];
+  if ((["web","retail","ticket","sites"] as const).some(k=>Number(sales[k])!==Number(original[k]))) return true;
+  const defaults=initialRates();
+  return providers.some(p=>(Object.keys(defaults[p]) as (keyof Rate)[]).some(k=>
+    !rateDisabled(k,sales,rates[p]) && Number(rates[p][k])!==Number(defaults[p][k])));
+}

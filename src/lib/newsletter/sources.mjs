@@ -39,6 +39,10 @@ export const articleNewsletterSources = {
   'shopify-forms-local-field-vs-customer-metafield': 'apps',
   'shopify-change-address-after-buying-shipping-label': 'support',
 
+  'shopify-cart-permalink-vs-draft-order': 'launch',
+  'shopify-bundles-shared-inventory-ai-check': 'apps',
+  'shopify-correct-received-inventory-transfer': 'ai',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

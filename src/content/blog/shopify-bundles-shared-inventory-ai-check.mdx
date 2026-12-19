@@ -1,0 +1,83 @@
+---
+title: "How Many Shopify Bundles Can You Sell From Shared Stock?"
+excerpt: "Two kits use the same component. Work out a safe sales mix, check inventory settings and use an AI prompt to catch double counting before a promotion."
+date: "2026-12-19"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["shopify-apps","ai-commerce","running-a-store"]
+tags: ["Shopify Bundles","Shared inventory","AI workflows"]
+image: "/images/editorial/shopify-bundles-shared-inventory-ai-check.png"
+imageAlt: "Six starter kits use six bottles. Eight refill pairs use sixteen. Together they need 22 bottles, four more than the 18 on hand."
+---
+
+Your store has enough stock for six starter kits. It also has enough for nine refill pairs. Can you promise all 15 offers in a weekend promotion?
+
+No. Both kits draw from the **same 18 bottles**. The individual availability figures answer what you could sell if each offer had the shelf to itself. To plan a promotion, subtract every use of the shared part from one balance.
+
+## Find the component that runs out first
+
+Consider a shop selling a reusable dispenser and bottles of soap. It has six pumps and 18 bottles of the same unscented refill variant. All are available at one warehouse. Inventory tracking is on, and the shop stops selling at zero.
+
+| Offer | Recipe | Maximum sold alone |
+|---|---|---|
+| Starter kit | One pump and one bottle | 6 kits |
+| Refill pair | Two bottles | 9 pairs |
+| Single refill | One bottle | 18 singles |
+
+[Shopify Bundles](https://apps.shopify.com/shopify-bundles) is Shopify’s free app for fixed bundles and multipacks. It’s available on all Shopify plans. For an online shop, confirm the store has an eligible Online Store channel or custom storefront and the bundles app installed. You’ll need access to the app and the component records to do the review.
+
+Shopify’s [bundle inventory calculation](https://help.shopify.com/en/manual/products/bundles/eligibility-and-considerations) estimates how many complete kits the limiting component can support, taking the quantity per kit into account. That explains the six and nine in the table. Shopify updates component inventory as sales happen. A spreadsheet made on Friday morning won’t update itself when customers buy loose bottles at lunch.
+
+## Test the promotion before you buy traffic
+
+The proposed weekend offer is six starter kits and eight refill pairs. The stock check is short enough to do by hand.
+
+- Six starters consume six pumps and six bottles.
+- Eight refill pairs consume 16 more bottles.
+- You need 22 bottles. You have 18. The shortage is four bottles.
+
+![Six starter kits use six bottles. Eight refill pairs use sixteen. Together they need 22 bottles, four more than the 18 on hand.](/images/editorial/shopify-bundles-shared-inventory-ai-check.png)
+
+*Original AdsX illustration. The quantities are a planning example for one variant.*
+
+You have two reasonable choices. Protect all six starter kits and offer six refill pairs. Or protect eight refill pairs and offer only two starters. Both plans use all 18 bottles, but they leave very different numbers of pumps on the shelf.
+
+Suppose each starter contributes $12 after variable costs and each pair contributes $8. If everything sells, the first mix contributes $120 and the second $88. That $32 difference gives the team a reason to prioritize starters if demand supports it. It says nothing about which mix will actually sell through.
+
+## Leave room for individual sales
+
+The store also wants three bottles available to walk-in customers. Take those three off your planning sheet first. After six starters, nine bottles remain for refill pairs. That’s four complete pairs and one spare bottle.
+
+For a spreadsheet, enter the following values in column B.
+
+| Cell | Meaning | Example |
+|---|---|---|
+| B2 | Available bottles | 18 |
+| B3 | Bottles set aside for singles | 3 |
+| B4 | Planned starter kits | 6 |
+| B5 | Available pumps | 6 |
+
+Check that B4 fits both the pump count and the remaining bottle count. Then use `=INT((B2-B3-B4)/2)` for the maximum pairs. Stop if the numerator is negative. A negative result means the commitments already exceed stock.
+
+That buffer exists only on the planning sheet. It doesn’t put inventory on hold in Shopify. If staff need an enforceable stock allocation between locations or channels, confirm the allocation in the actual inventory system before announcing a limit.
+
+## When the storefront number looks wrong
+
+**Start with the variant.** A lavender bottle can’t cover a shortage of unscented bottles unless your product design explicitly allows that choice. Compare variant IDs across both recipes.
+
+**Check tracking and overselling.** The calculation can ignore a component if inventory tracking is off or the item can sell when out of stock. In that situation a high number on the bundle page can coexist with an empty bin.
+
+**Check the packing location.** Shopify’s [app documentation](https://help.shopify.com/en/manual/products/bundles/shopify-bundles) describes inventory across locations. Six pumps at the counter and 18 bottles at another site don’t guarantee that anyone can pack a starter kit today. Verify [which location will fulfill the order](/blog/shopify-order-routing-location-checklist) and whether the parts can reach it in time.
+
+## Ask AI to check the allocation
+
+Use this illustrative, untested prompt from the [merchant prompt library](/resources/shopify-merchant-prompt-library#shopify-bundles-shared-inventory-ai-check) with fictional or approved inventory totals.
+
+> Check a proposed promotion against one warehouse with 18 bottles and six pumps. A starter consumes one pump and one bottle. A pair consumes two bottles. Show the shortage for six starters and eight pairs. Then protect three single bottles and six starters. Show maximum complete pairs and remaining units by component. Write out the arithmetic. Flag unknown tracking, overselling or location facts. Never change inventory, promise availability or substitute variants.
+
+The second calculation should leave four pairs and one additional loose bottle beyond the three protected singles. Reject any answer that gives the same 18 bottles to both offers.
+
+If all you need is this periodic check, start with the sheet. For a continuously changing mix, [compare bundle apps](/blog/best-shopify-bundle-apps) and ask each vendor to demonstrate the exact conflict with a loose sale. Include setup time, monthly reconciliation and order fees in the [app break-even calculator](/tools/shopify-app-break-even-calculator).
+
+Planning a new store? Include one shared component in your [launch tests](/start-a-shopify-store) if you [try Shopify](https://www.shopify.com/free-trial). AdsX may earn a commission on qualifying store signups.

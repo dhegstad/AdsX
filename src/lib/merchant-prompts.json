@@ -1619,5 +1619,41 @@
     "review": "Check the physical parcel, order and carrier before changing anything. Never include real addresses or tracking codes.",
     "guide": "/blog/shopify-change-address-after-buying-shipping-label",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-cart-permalink-vs-draft-order",
+    "title": "Choose a checkout link for a message order",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional products and quantities, pricing rules, stock constraints and customization needs",
+    "prompt": "Sort these requests into product page, reusable cart or draft order. A wants the standard $18 notebook and two $6 refills. B needs 20 covers with a school logo at an agreed price. C wants monthly refills. Explain each choice, calculate only known subtotals and name the stock or pricing check before payment. Flag missing information. Do not create links, reserve inventory or contact anyone.",
+    "output": "A suggested ordering path and a short prepayment check for each message",
+    "review": "Confirm item IDs, stock, prices and the resulting checkout. Do not send the draft or reserve inventory automatically.",
+    "guide": "/blog/shopify-cart-permalink-vs-draft-order",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-bundles-shared-inventory-ai-check",
+    "title": "Check a bundle promotion for shared stock",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Invented component quantities, kit recipes, separate sales and proposed promotion volumes",
+    "prompt": "Check a proposed promotion against one warehouse with 18 bottles and six pumps. A starter consumes one pump and one bottle. A pair consumes two bottles. Show the shortage for six starters and eight pairs. Then protect three single bottles and six starters. Show maximum complete pairs and remaining units by component. Write out the arithmetic. Flag unknown tracking, overselling or location facts. Never change inventory, promise availability or substitute variants.",
+    "output": "A component ledger, shortfalls, a feasible sales mix and missing data",
+    "review": "Check each variant, tracking flag and location. Recalculate after any component sells on its own.",
+    "guide": "/blog/shopify-bundles-shared-inventory-ai-check",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-correct-received-inventory-transfer",
+    "title": "Reconcile a Shopify transfer after a recount",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Synthetic shipment quantities, the original receipt, physical recount and any later adjustments",
+    "prompt": "Reconcile a fictional internal shipment of 12 mugs, initially nine accepted and three rejected. Two rejected units were found intact and one is damaged. The shop started with five available. Compare a current count of 14 with a second scenario where the shop shows 16 after a manual addition of two. Show the corrected action totals, net changes and any risk of double counting. Identify what the sender and receiver must verify. Do not suggest a second adjustment without evidence or modify records.",
+    "output": "A proposed corrected receipt, expected stock changes and stop conditions",
+    "review": "Reconcile both locations and the original shipment. Stop if another stock adjustment may already cover the same units.",
+    "guide": "/blog/shopify-correct-received-inventory-transfer",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]
