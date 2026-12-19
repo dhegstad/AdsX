@@ -456,7 +456,7 @@ Review these briefs against the next complete report before commissioning.
 - [Which translations does Shopify Translate & Adapt update after a product change?](https://help.shopify.com/en/manual/international/languages/translate-adapt-app/automatic-translation) Use synthetic edits to compare missing strings and existing translations that require review. Separate from theme key implementation.
 - [How should a receiver record an incomplete Shopify stock transfer?](https://help.shopify.com/en/manual/inventory-and-locations/inventory-transfers/receiving-and-managing-transfers) Reconcile cartons arriving on separate days, damaged units and a short shipment. Keep separate from a location quality hold.
 
-## December 19, 2026 · Shopify checkout links and inventory checks
+## December 19, 2026 · Published Shopify checkout links and inventory checks
 
 The [merchant decisions batch](publication-2026-12-19-shopify-merchant-decisions.json) covers cart permalinks versus draft invoices, shared components across promotions and a correction after receipt. Each guide links to a prompt in the ungated library.
 
