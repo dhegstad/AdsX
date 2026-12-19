@@ -603,3 +603,11 @@ Published and verified [three new Shopify guides](publication-2026-12-18-shopify
 The build, content and referral audits, 79 regression tests and six additional newsletter checks passed. Verified seven production paths, mobile graphics, consent, article sources and assisted referral links. Confirmation and unsubscribe used a disposable local database and simulated delivery. IndexNow returned HTTP 200 for the guides and library. Search Console acknowledged one crawl request for the existing platform calculator. Neither receipt establishes indexing.
 
 Checked the platform calculator rates and mobile results, 13 query-preserving redirects, three placements and a sanitized missing-page event. Keep the trial and calculator baselines stable. Review discovery after a week and weigh private mode, translation updates and partial stock transfers against the next weekly report.
+
+## December 19, 2026 · Shopify checkout links and inventory
+
+Published and verified [three new Shopify guides](publication-2026-12-19-shopify-merchant-decisions.json) in [#246](https://github.com/dhegstad/AdsX/pull/246). The articles answer when to send a reusable cart, how to avoid double-counting shared kit inventory and how to correct a shipment after receiving. Added three inbound links, preserved original dates and expanded the merchant prompt library to 140 entries.
+
+The calculator now ignores equivalent formatting and checks for late analytics readiness when the result is visible. Its costs, referral codes and content are unchanged. Annotated the measurement change for weekly reporting. Verified 81 tests, six newsletter checks, the build, attribution and local and live browser behavior. Isolated email and analytics tests did not submit real signups, click through to partners or establish provider reporting. IndexNow acknowledged four URLs. No ranking or indexing inference.
+
+Next review the queued decisions and the first partial placement week, preserve the November and December measurement windows, and recheck the selected canonicals after a fresh crawl.
