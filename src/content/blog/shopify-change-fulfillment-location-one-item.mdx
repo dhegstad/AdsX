@@ -1,0 +1,59 @@
+---
+title: "How to Change the Shopify Fulfillment Location for One Item"
+excerpt: "Move a single line to a second warehouse, split a quantity when needed and check whether an outside fulfillment service has already accepted the work."
+date: "2026-12-20"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store","start-a-store"]
+tags: ["Shopify","Fulfillment","Locations","Inventory"]
+image: "/images/editorial/shopify-change-fulfillment-location-one-item.png"
+imageAlt: "Before reassignment, North has two mugs and one apron to ship. Afterward, North ships two mugs and East ships one apron. The order still contains three items."
+---
+
+North has two mugs ready for dispatch. The apron beside them has a torn strap. East has a good apron and can still make today’s collection. How do you move just the apron without handing both warehouses the same order to ship?
+
+For an eligible unfulfilled shipping order, open the relevant fulfillment in **Shopify admin on desktop**, choose **Change location**, select the apron line and choose East. Shopify lets you select the items in that dialog. You can leave both mugs with North.
+
+![Before reassignment, North has two mugs and one apron to ship. Afterward, North ships two mugs and East ships one apron. The order still contains three items.](/images/editorial/shopify-change-fulfillment-location-one-item.png)
+
+*Original AdsX example. The two shipping lists should still add up to three units.*
+
+## Choose the control that matches the problem
+
+| What needs to happen | First choice |
+| --- | --- |
+| One item should ship from a different warehouse | Change location and select that item. |
+| One of two identical units needs a separate shipment | Split fulfillment by quantity, then review the new group. |
+| All items can ship together tomorrow from the same place | Keep the group together if the delivery promise allows it. |
+| An outside warehouse has already accepted the job | Resolve the fulfillment request with that service before reassigning it. |
+
+Shopify’s [individual fulfillment instructions](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/single-fulfillment) rule out location changes for local delivery and in-store pickup. Check the delivery method on the group you’re working on, particularly when a single order includes different methods.
+
+## Hand off the apron without sending it twice
+
+1. **Stop the first pick.** Ask North to set the damaged apron aside. Check whether the team has already packed it, bought a label or sent a pick list to an external system. Get a response from the person controlling the shipment.
+2. **Check the destination.** Confirm East has a saleable apron in the correct size and color, can handle the delivery method and can meet the cutoff. Review [how the location fulfills online orders](https://help.shopify.com/en/manual/inventory-and-locations/locations/fulfillment). An inventory number doesn’t tell you when a carrier leaves.
+3. **Open Orders and select the order.** Find the North group marked **Unfulfilled** or **In progress**. Open its more-actions menu and choose **Change location**. Check the apron alone. If Shopify recommends another location based on routing, compare it with your confirmed stock and cutoff.
+4. **Choose East and confirm Change location.** Reopen the order. Read each group back to the team as an item list. North has two mugs. East has one apron. The order total is still three units.
+5. **Reconcile what each team actually sees.** Ask both locations to refresh their queues. If the apron is still on North’s pick list, keep it on hold until the duplicate is explained. Deal with the damaged unit separately in your [inventory review](/blog/shopify-inventory-quality-hold-reconciliation).
+
+A location change assigns shipping work. It doesn’t send replacement stock from one building to the other. If you regularly see the wrong warehouse picked, investigate the [order routing rules](/blog/shopify-order-routing-location-checklist) after this shipment is safe.
+
+## What if only one mug needs to move?
+
+Suppose the apron is fine but North has just one of two identical mugs. You need a one-unit group. In the **Unfulfilled** section choose **Split fulfillment**, select the mug line and set the quantity to one. Review the split. If East will ship that mug, use **Change location** on the separated work and confirm the new assignment.
+
+Shopify supports splitting on desktop or the mobile web. The native mobile app doesn’t offer this control. If a teammate can’t perform the handoff, have the owner review [Orders permissions](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions), including order visibility and **Fulfill and ship**, before changing anyone’s access.
+
+## When another service controls the order
+
+Under [Shopify’s app fulfillment process](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/app-fulfillment), cancel an outstanding request first if it hasn’t been accepted. Once the service has accepted, request cancellation and wait for its response. A rejection means the service continues fulfillment. Don’t send a second instruction while that’s unresolved.
+
+If two packages really are going out, [check both tracking numbers](/blog/shopify-two-tracking-numbers-one-order) against the correct items and the promised dates. Compare the extra parcel cost with the cost of sourcing a replacement locally before paying for a second label.
+
+Here’s a deliberately flawed handoff for a [practice exercise](/resources/shopify-merchant-prompt-library#shopify-change-fulfillment-location-one-item). This prompt hasn’t been tested against a store.
+
+> The original shipping order has two mugs and one apron. North’s refreshed queue shows two mugs and one apron. East’s shows one apron. Reconcile by item and location, flag any duplicate or missing units, and propose the corrected pick lists if East owns the apron. If an outside service has accepted the apron, state what confirmation is missing. Do not change an order or release a shipment.
+
+If you’re [opening a two-location Shopify store](/start-a-shopify-store), include one deliberately short pick in your launch rehearsal. New merchants can [check Shopify’s trial terms](https://www.shopify.com/free-trial) before choosing a plan. AdsX may earn a commission on qualifying signups.

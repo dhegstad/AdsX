@@ -1,0 +1,63 @@
+---
+title: "Does Shopify Flow Refresh Order Data After a Wait?"
+excerpt: "Put the cancellation check on the right side of a Shopify Flow delay. Follow a two-hour example and use an AI prompt to spot stale decisions."
+date: "2026-12-20"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["shopify-apps","ai-commerce","running-a-store"]
+tags: ["Shopify Flow","Wait action","Workflow testing"]
+image: "/images/editorial/shopify-flow-wait-order-data.png"
+imageAlt: "At 9 a.m. an order is open. At 10 a.m. the buyer cancels. At 11 a.m. a fresh cancellation check routes the order out of the review queue."
+---
+
+**Yes. Shopify Flow refreshes store data when a Wait ends.** Earlier conditions don’t run again automatically. Unless you add another check, the run can continue down a branch the order no longer belongs on.
+
+Imagine a shop that gives customers two hours to cancel a monogram request before a staff member reviews it. At 9 a.m. an order qualifies. At 10 a.m. the customer cancels the whole order. At 11 a.m. should the order enter the personalization queue?
+
+![At 9 a.m. an order is open. At 10 a.m. the buyer cancels. At 11 a.m. a fresh cancellation check routes the order out of the review queue.](/images/editorial/shopify-flow-wait-order-data.png)
+
+*Original AdsX timeline of a fictional cancellation. The outcome assumes a second check after the delay.*
+
+A delay by itself doesn’t enforce a cancellation policy, hold fulfillment or stop a production app.
+
+## Move the decision next to the action
+
+Start with a copy of the workflow that stays off. Use [Order created](https://help.shopify.com/en/manual/shopify-flow/reference/triggers/order-created) as the trigger. The first condition can narrow the audience to orders containing a personalized item. The question to ask after two hours is different. **Is that work still eligible?**
+
+| Point in the run | What to check | Why it matters |
+| --- | --- | --- |
+| Order arrives | Does it contain the intended item? | Ordinary orders can skip the wait. |
+| Two hours pass | Has the order been canceled? | Send a canceled order to the exit branch. |
+| Before review | Is the personalized item still present and awaiting work? | An edit can remove a line while the order stays open. |
+| Review branch | Would this add a second task for the same work? | A prior manual handoff might already exist. |
+
+In Flow’s condition picker, look for the order’s cancellation timestamp. Shopify defines [Order.cancelledAt](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) as the time of cancellation, with a null value for an order that hasn’t been canceled. Route a populated timestamp out of the queue. An empty timestamp answers only the cancellation question. If you can’t verify the line or prior handoff, route it to a person.
+
+For the first pass, put a [Log output action](https://help.shopify.com/en/manual/shopify-flow/reference/actions/log-output) at each endpoint with a fixed label such as `cancelled`, `check-line` or `ready-for-review`. Leave customer information out of those labels. Keep production instructions, order tags and messages disconnected during review.
+
+## What happens to data you already fetched?
+
+[Shopify’s Wait reference](https://help.shopify.com/en/manual/shopify-flow/reference/actions/wait) makes a distinction that matters when you build a second condition. Flow refreshes data it retrieves from the store. Results from **Get, Sum and Count** steps before a wait are unavailable after it. If your decision needs a count of open requests, run the count again on the far side of the delay.
+
+That second count tells you how many requests are open now. If your policy depends on the original count as well, pause the design until you have an approved way to retain the earlier value. Running the query twice won’t preserve the first result for comparison.
+
+Waits along a single path can total up to 91 days. Different branches have their own totals. Within a For each loop, Wait can follow **After last item** but can’t follow **Repeat for each item**.
+
+## Review the paths with AI, then check them in Flow
+
+This [merchant prompt](/resources/shopify-merchant-prompt-library#shopify-flow-wait-order-data) is an untested review exercise. It needs only fictional facts.
+
+> Review this proposed workflow. At 09:00 an order has a monogram item and no cancellation. The workflow checks eligibility, counts open requests, waits two hours and sends the original count to a work queue. Model three independent cases at 11:00. A canceled at 10:00. B removed just the monogram line. C still needs the work. List the old decision, required fresh checks, missing inputs and expected branch for each. A pre-Wait Count result is unavailable after Wait. Do not assume a missing field means approval. Suggest log labels only. Do not run anything.
+
+A useful answer keeps A out, flags B even though the order itself remains open and lets C proceed only after checking for an earlier handoff. Reject any suggestion that reads the old Count result after Wait.
+
+[Flow is free](https://help.shopify.com/en/manual/shopify-flow) on Basic, Grow, Advanced and Plus. Staff need [Flow access and permissions](https://help.shopify.com/en/manual/shopify-flow/getting-started/staff-permissions) for the relevant data and actions. Editing a workflow and turning it on have different requirements.
+
+Use [Flow’s test feature](https://help.shopify.com/en/manual/shopify-flow/manage/test-workflow) to review representative cases. Tests use store data and stop at the first attempted change. A simulated branch result doesn’t demonstrate a two-hour production run. Check an authorized run’s history before connecting a downstream action.
+
+## Check the waiting runs before an edit
+
+An active run can pick up revised downstream steps when it resumes. Deactivating or deleting the workflow stops waiting runs. Check the waiting list, assign someone to reconcile affected orders and agree on a cutover time. Save a [manual retry review](/blog/shopify-flow-manual-retry-ai-checklist) for a finished run.
+
+If you’re [planning a Shopify launch](/start-a-shopify-store), run this scenario on paper before budgeting for another automation app. [Shopify’s trial page](https://www.shopify.com/free-trial) lists the current offer for new stores. AdsX may earn a commission on qualifying signups.

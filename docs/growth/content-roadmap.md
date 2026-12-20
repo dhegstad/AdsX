@@ -467,3 +467,13 @@ Research queue for the next review
 - [Which name will appear on the first buyer’s card statement?](https://help.shopify.com/en/manual/payments/shopify-payments/configuring-shopify-payments) Separate the Shopify Payments customer descriptor from the merchant payout name and check regional constraints.
 - [Does Shopify Flow check fresh order data after a Wait action?](https://help.shopify.com/en/manual/shopify-flow/reference/actions/wait) Test a cancellation during a delay with a synthetic order timeline and a draft AI audit. Distinct from schedule time zones and retries.
 - [Can I move one unfulfilled line to a different Shopify location?](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/single-fulfillment) Inspect fulfillment status and line splitting for one order. Keep separate from routing priorities and stock transfers.
+
+## December 20, 2026 · Shopify statements, delayed checks and fulfillment locations
+
+The [merchant decisions batch](publication-2026-12-20-shopify-merchant-decisions.json) covers the three December 19 questions. The new examples distinguish two statement fields, check whether work still belongs in a queue and reconcile a single order across warehouses. The open library now has 143 prompts.
+
+Check the next complete weekly report and the existing catalog before commissioning these briefs.
+
+- [Can Shopify order numbers start at 5000?](https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-business-settings) Show how a seller with an existing order register can avoid confusing two stores when formatting order names.
+- [Which details should go into a Shopify Flow log?](https://help.shopify.com/en/manual/shopify-flow/reference/actions/log-output) Use a synthetic example to replace unnecessary customer fields with a short decision label. Check overlap with the Wait example and existing Flow troubleshooting before writing.
+- [When is exchange inventory reserved?](https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/creating-returns) Follow a last-unit exchange across return creation and processing. Recheck availability and plan requirements.

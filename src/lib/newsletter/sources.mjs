@@ -43,6 +43,10 @@ export const articleNewsletterSources = {
   'shopify-bundles-shared-inventory-ai-check': 'apps',
   'shopify-correct-received-inventory-transfer': 'ai',
 
+  'shopify-payments-customer-statement-name': 'launch',
+  'shopify-flow-wait-order-data': 'ai',
+  'shopify-change-fulfillment-location-one-item': 'support',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

@@ -31,6 +31,8 @@ For a fictional order, the original event occurred before cancellation. Today th
 
 Supply AI with sanitized original-run evidence, the proposed correction, current resource state and destination results. Ask it to identify differences that change the intended outcome. Missing destination evidence should remain unresolved, not be interpreted as proof that an action never happened.
 
+If the run is still waiting, [check which data Flow refreshes after a delay](/blog/shopify-flow-wait-order-data) before you consider starting another run.
+
 ## Classify effects before selecting a cohort
 
 Create columns for action, original evidence, current destination state, consequence of repetition and reviewer decision. Adding an existing internal label may have different consequences from creating another ticket or sending another message. Do not infer that every connector handles duplicates safely; verify the particular action and receiving system.
