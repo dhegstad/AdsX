@@ -1655,5 +1655,41 @@
     "review": "Reconcile both locations and the original shipment. Stop if another stock adjustment may already cover the same units.",
     "guide": "/blog/shopify-correct-received-inventory-transfer",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-payments-customer-statement-name",
+    "title": "Check two statement names before launch",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional shop name, customer statement name, phone coverage and payout label",
+    "prompt": "A fictional store trades as MOSS LANE. The proposed customer name is MOSS LANE GARDEN SHOP, the payout label is ML WEB PAYOUTS, and phone coverage is unknown. Count characters including spaces. Check the buyer field against 2–19 characters and the store identity. Check the deposit field against 5–22 letters, numbers or spaces with at least one letter. Suggest one recognizable buyer name. List what only the owner and the bank can verify. Use no real payment data.",
+    "output": "Two length checks and a list of details to verify with the store owner",
+    "review": "Confirm the identity and phone with the owner. Only a real statement can establish the bank’s display.",
+    "guide": "/blog/shopify-payments-customer-statement-name",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-flow-wait-order-data",
+    "title": "Audit a Shopify Flow delay for stale decisions",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "A fictional order timeline, condition order and the proposed next step",
+    "prompt": "Review this proposed workflow. At 09:00 an order has a monogram item and no cancellation. The workflow checks eligibility, counts open requests, waits two hours and sends the original count to a work queue. Model three independent cases at 11:00. A canceled at 10:00. B removed just the monogram line. C still needs the work. List the old decision, required fresh checks, missing inputs and expected branch for each. A pre-Wait Count result is unavailable after Wait. Do not assume a missing field means approval. Suggest log labels only. Do not run anything.",
+    "output": "A before-and-after decision table with missing checks and expected branches",
+    "review": "Check the field and branch against a test run. Keep writes disabled while evaluating examples.",
+    "guide": "/blog/shopify-flow-wait-order-data",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-change-fulfillment-location-one-item",
+    "title": "Reconcile a split order across two locations",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional line quantities, assigned locations, delivery method and fulfillment status",
+    "prompt": "The original shipping order has two mugs and one apron. North’s refreshed queue shows two mugs and one apron. East’s shows one apron. Reconcile by item and location, flag any duplicate or missing units, and propose the corrected pick lists if East owns the apron. If an outside service has accepted the apron, state what confirmation is missing. Do not change an order or release a shipment.",
+    "output": "A before-and-after shipping list and an exception for any duplicate or missing unit",
+    "review": "Compare quantities to the order and confirm control with both locations before releasing anything.",
+    "guide": "/blog/shopify-change-fulfillment-location-one-item",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]

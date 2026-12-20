@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-20",
+  "status": "prepared",
+  "new_article_count": 3,
+  "articles": [
+    {
+      "slug": "shopify-payments-customer-statement-name",
+      "kind": "new",
+      "new": true,
+      "url": "https://www.adsx.com/blog/shopify-payments-customer-statement-name",
+      "sources": [
+        "https://help.shopify.com/en/manual/payments/shopify-payments/configuring-shopify-payments",
+        "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries",
+        "https://help.shopify.com/en/manual/payments/shopify-payments/testing-shopify-payments",
+        "https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions"
+      ]
+    },
+    {
+      "slug": "shopify-flow-wait-order-data",
+      "kind": "new",
+      "new": true,
+      "url": "https://www.adsx.com/blog/shopify-flow-wait-order-data",
+      "sources": [
+        "https://help.shopify.com/en/manual/shopify-flow/reference/actions/wait",
+        "https://shopify.dev/docs/api/admin-graphql/latest/objects/Order",
+        "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/order-created",
+        "https://help.shopify.com/en/manual/shopify-flow",
+        "https://help.shopify.com/en/manual/shopify-flow/getting-started/staff-permissions",
+        "https://help.shopify.com/en/manual/shopify-flow/manage/test-workflow",
+        "https://help.shopify.com/en/manual/shopify-flow/reference/actions/log-output"
+      ]
+    },
+    {
+      "slug": "shopify-change-fulfillment-location-one-item",
+      "kind": "new",
+      "new": true,
+      "url": "https://www.adsx.com/blog/shopify-change-fulfillment-location-one-item",
+      "sources": [
+        "https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/single-fulfillment",
+        "https://help.shopify.com/en/manual/inventory-and-locations/locations/fulfillment",
+        "https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions",
+        "https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/app-fulfillment"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "path": "/resources/shopify-merchant-prompt-library",
+      "kind": "expanded",
+      "prompts": 143
+    }
+  ],
+  "incomingLinks": [
+    "shopify-first-payout-working-capital",
+    "shopify-flow-manual-retry-ai-checklist",
+    "shopify-order-routing-location-checklist"
+  ],
+  "maintenance": [],
+  "selection": "A buyer-facing payment name needs a different launch check from payout timing. Flow delays require a new decision after resuming. A one-line location change applies to an existing order and leaves routing policy alone.",
+  "media": "Original AdsX diagrams with SVG and PNG versions. Cases are fictional and the three prompts are illustrative, not store-tested.",
+  "backlog": [
+    {
+      "intent": "Can a new store start Shopify order numbers at 5000?",
+      "distinctFrom": "Reconcile a sample prefix and suffix with an existing order log without confusing the order name and system ID.",
+      "source": "https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-business-settings"
+    },
+    {
+      "intent": "How can I debug a Shopify Flow condition without putting customer details in the run log?",
+      "distinctFrom": "Use a synthetic true or false Log output and a prompt to remove unnecessary fields. Separate from timing, retries and workflow generation.",
+      "source": "https://help.shopify.com/en/manual/shopify-flow/reference/actions/log-output"
+    },
+    {
+      "intent": "Is the last exchange item reserved when I create a Shopify return?",
+      "distinctFrom": "Trace creation and processing on a one-unit timeline before promising a replacement. Check exchange eligibility first.",
+      "source": "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/creating-returns"
+    }
+  ],
+  "checks": {
+    "local": "Build passed. Verified 81 tests plus six subscription checks using a disposable database and simulated email. All three prompts copied at 320, 390 and 1280 px. Reviewed the illustrations, article tags, signup consent, direct citations, inlinks and launch-page assists. Checked the six calculator source paths with isolated analytics and no external clicks.",
+    "production": "pending"
+  },
+  "measurement": "Separate trial query clicks by hostname, market and device. Keep the trial page group stable. Treat the first placement week as partial and annotate the December 19 calculator fix. No changes to price assumptions or referral codes."
+}
