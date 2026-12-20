@@ -468,7 +468,7 @@ Research queue for the next review
 - [Does Shopify Flow check fresh order data after a Wait action?](https://help.shopify.com/en/manual/shopify-flow/reference/actions/wait) Test a cancellation during a delay with a synthetic order timeline and a draft AI audit. Distinct from schedule time zones and retries.
 - [Can I move one unfulfilled line to a different Shopify location?](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/single-fulfillment) Inspect fulfillment status and line splitting for one order. Keep separate from routing priorities and stock transfers.
 
-## December 20, 2026 · Shopify statements, delayed checks and fulfillment locations
+## December 20, 2026 · Published Shopify statements, delayed checks and fulfillment locations
 
 The [merchant decisions batch](publication-2026-12-20-shopify-merchant-decisions.json) covers the three December 19 questions. The new examples distinguish two statement fields, check whether work still belongs in a queue and reconcile a single order across warehouses. The open library now has 143 prompts.
 
