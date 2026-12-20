@@ -611,3 +611,11 @@ Published and verified [three new Shopify guides](publication-2026-12-19-shopify
 The calculator now ignores equivalent formatting and checks for late analytics readiness when the result is visible. Its costs, referral codes and content are unchanged. Annotated the measurement change for weekly reporting. Verified 81 tests, six newsletter checks, the build, attribution and local and live browser behavior. Isolated email and analytics tests did not submit real signups, click through to partners or establish provider reporting. IndexNow acknowledged four URLs. No ranking or indexing inference.
 
 Next review the queued decisions and the first partial placement week, preserve the November and December measurement windows, and recheck the selected canonicals after a fresh crawl.
+
+## December 20, 2026 · Payment names, workflow delays and single-item fulfillment
+
+Published and verified [three illustrated Shopify guides](publication-2026-12-20-shopify-merchant-decisions.json) through [#248](https://github.com/dhegstad/AdsX/pull/248). Linked them from the relevant payout, retry and routing guides with original dates intact. Three new merchant prompts bring the ungated library to 143. Recorded Rubik’s program terms and kept its listing direct.
+
+The build, content checks, rendered attribution audit, 81 regression tests and six isolated newsletter checks passed. Verified seven production paths and all eight linked destinations, including mobile layout, sponsored tags, source persistence and the prompt copy controls. IndexNow acknowledged four URLs. Receipt does not establish indexing.
+
+Checked all six calculator sources on mobile and desktop with isolated events. Verified redirects, missing-page handling and QA exclusions. The next review should distinguish the partial placement week and December 19 measurement correction. Check directory visibility on schedule and revisit trial canonicals after a fresh crawl. No campaign or program enrollment.
