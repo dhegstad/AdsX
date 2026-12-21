@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "status": "prepared",
+  "status": "published-live-verified",
   "articles": [],
   "newArticleCount": 0,
   "pages": [
@@ -35,5 +35,21 @@
     "node --test scripts/shopify-launch-tools.test.mjs",
     "node scripts/verify-shopify-planning-tools.mjs --live",
     "node scripts/verify-platform-release.mjs --live"
-  ]
+  ],
+  "release": {
+    "pullRequest": "https://github.com/dhegstad/AdsX/pull/250",
+    "commit": "c669f31ea0cd5c6aadd2ad89d5fa0267ff5e29fb",
+    "deployment": "dpl_CwSPR9yaxhds2RaVNV4HbYWybu6m",
+    "verifiedBy": "2026-12-21T00:04:57.601Z"
+  },
+  "validation": {
+    "local": "Production build, editorial checks, rendered attribution audit, 88 tests plus 4 isolated signup lifecycle checks. Layouts checked from 320 to 1280 pixels.",
+    "production": "Verified desktop and mobile tools, 5 linking pages, all 13 planner destinations, canonical and sitemap entries, schema, consent UI, source tags, root domain redirects, legacy redirect and query preservation. Checked with analytics isolated and no external affiliate clicks or live signup submissions."
+  },
+  "indexNow": {
+    "submittedAt": "2026-12-21T00:04:57.601Z",
+    "httpStatus": 200,
+    "urlCount": 2,
+    "outcome": "Receipt only. Indexing unknown."
+  }
 }
