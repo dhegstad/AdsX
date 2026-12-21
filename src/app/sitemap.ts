@@ -88,6 +88,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: `${baseUrl}/tools/shopify-app-break-even-calculator`, lastModified: new Date("2026-12-17"), changeFrequency: "monthly" as const, priority: 0.8 },
       { url: `${baseUrl}/tools/shopify-order-row-checker`, lastModified: new Date("2026-12-16"), changeFrequency: "monthly" as const, priority: 0.8 },
       { url: `${baseUrl}/resources/whop-launch-checklist`, lastModified: new Date("2026-10-04"), changeFrequency: "monthly" as const, priority: 0.8 },
+      { url: `${baseUrl}/tools/shopify-first-year-profit-calculator`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly" as const, priority: 0.85 },
+      { url: `${baseUrl}/tools/shopify-launch-planner`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly" as const, priority: 0.85 },
       { url: `${baseUrl}/tools/shopify-whop-square-calculator`, lastModified: new Date("2026-12-16"), changeFrequency: "monthly" as const, priority: 0.9 },
       // Free planning resource
       { url: `${baseUrl}/resources/shopify-launch-checklist`, lastModified: new Date("2026-09-16"), changeFrequency: "monthly" as const, priority: 0.8 },

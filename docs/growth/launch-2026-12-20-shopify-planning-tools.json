@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-20",
+  "status": "prepared",
+  "articles": [],
+  "newArticleCount": 0,
+  "pages": [
+    {
+      "path": "/tools/shopify-first-year-profit-calculator",
+      "kind": "new"
+    },
+    {
+      "path": "/tools/shopify-launch-planner",
+      "kind": "new"
+    }
+  ],
+  "incomingLinks": [
+    "/",
+    "/resources/shopify-launch-checklist",
+    "/tools/shopify-startup-cost-calculator",
+    "/blog/shopify-store-budget-10-50-100-orders",
+    "/blog/shopify-soft-launch-first-paid-orders"
+  ],
+  "sources": [
+    "https://www.shopify.com/pricing",
+    "https://www.shopify.com/uk/pricing",
+    "https://www.shopify.com/ca/pricing",
+    "https://www.shopify.com/au/pricing",
+    "https://help.shopify.com/en/manual/checkout-settings/test-orders",
+    "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/free-trial",
+    "https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-prepare-for-launch"
+  ],
+  "tracking": "The tool slug identifies the final Shopify link, with placement and an optional originating article. Direct newsletter submissions retain the tool path. A validated article takes precedence. Amounts, dates and task details stay in the browser.",
+  "maintenance": "Exempt the new forecast from the retired niche redirect. Preserve the existing dates of linking guides.",
+  "verification": [
+    "node --test scripts/shopify-launch-tools.test.mjs",
+    "node scripts/verify-shopify-planning-tools.mjs --live",
+    "node scripts/verify-platform-release.mjs --live"
+  ]
+}

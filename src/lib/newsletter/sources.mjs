@@ -79,7 +79,12 @@ export const articleNewsletterSources = {
   'shopify-liquid-basics-beginners': 'ai',
   'claude-code-shopify-theme-liquid-build-guide': 'ai',
 };
+const launchTools = new Map([
+  ['shopify-first-year-profit-calculator', '/tools/shopify-first-year-profit-calculator'],
+  ['shopify-launch-planner', '/tools/shopify-launch-planner'],
+]);
 export function newsletterSourcePath(source) {
+  if (launchTools.has(source)) return launchTools.get(source);
   for (const id of placements) if (source === signupKey(id)) return signupPath(id);
   if (source === 'platform-calculator') return '/tools/shopify-whop-square-calculator';
   if (source === 'prompt-library') return '/resources/shopify-merchant-prompt-library';
@@ -92,9 +97,10 @@ export function newsletterArticleHref(slug) {
 
 // Validate submitted paths too: clients cannot invent article records.
 export function validatedNewsletterPath(path) {
+  for (const tool of launchTools.values()) if (path === tool) return path;
   for (const id of placements) if (path === signupPath(id)) return path;
   if (path === '/tools/shopify-whop-square-calculator') return path;
   if (path === '/resources/shopify-merchant-prompt-library') return path;
-  return typeof path === 'string' && path.startsWith('/blog/')
-    ? newsletterSourcePath(path.slice(6)) : '/newsletter';
+  return typeof path === 'string' && path.startsWith('/blog/') && publishedArticleSlugs.has(path.slice(6))
+    ? path : '/newsletter';
 }

@@ -6,7 +6,7 @@ import {sourceArticle} from "@/lib/article-attribution.mjs";
 import {isWhopReferralUrl} from "@/lib/whop-referral";
 
 const tool = "/tools/shopify-whop-square-calculator";
-const decisions = new Set([tool,"/start-a-shopify-store","/shopify-free-trial-deal"]);
+const decisions = new Set([tool,"/tools/shopify-first-year-profit-calculator","/tools/shopify-launch-planner","/start-a-shopify-store","/shopify-free-trial-deal"]);
 
 // Compare eligible sessions in GA4. A view is neither a click nor a provider action.
 export function ConversionViews(){
@@ -33,6 +33,7 @@ export function ConversionViews(){
           provider="whop"; placement="inline";
         }else if(u.pathname==="/newsletter"){
           provider="newsletter"; placement=pathname===tool?"calculator-result":
+            pathname.startsWith("/tools/")?"result":
             a.closest("article")?"article-mid":"article-end";
         }else if(u.pathname===tool){
           provider="calculator"; placement="internal";
