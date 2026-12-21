@@ -9,3 +9,40 @@ The [profit calculator](https://www.adsx.com/tools/shopify-first-year-profit-cal
 - GA4 Content group is `shopify-planning/TOOL-SOURCE`. Report sessions with `planning_arrival`, edited visible results (`tool_used`), and Shopify `affiliate_click` separately when available. Distinguish sessions from event counts. For direct directory or navigation opt-ins use the registry's `signupPath` with the existing private newsletter queries. An assisted article keeps its original signup path, shared with other links on the article. Do not credit all article confirmations to the tool.
 - Read `planningDistribution` from the [weekly Impact report](../../scripts/weekly-impact-report.mjs). The `paidTrials150` array is a filtered view of `rows` by exact known SharedId, eligible page, Paid Trial and Impact CustomerCountry in the [published US$150 tier](https://help.shopify.com/en/affiliates/earnings). Recheck the agreement and code list before interpreting. Separate reversed actions. Report unknown, untagged and other-market activity apart from this view. The latest complete week and previous week use Chicago boundaries. Revisit the lookback for delayed actions and mark partial exposure. Do not add the filtered view, article assists, placements or final pages together.
 - Report Full Price Shop actions and pending, approved, reversed and settled commissions separately by currency. A trial has no implied payout. Keep all metrics and raw evidence private. No click-to-trial rate without comparable cohorts.
+
+## December 20 expansion
+
+This round adds 21 sources beyond the original four. Each tool has a distinct placement ID even when a directory accepts only one product per domain. The table records the first check in Chicago time. The [live ledger](directory-status.json) carries subsequent decisions and per-tool check dates.
+
+The main audience is people opening a Shopify store in the US, UK, Canada and Australia. The calculator includes examples in those markets' currencies. We also considered European directories such as TechTools and Lunaris. These are audience choices based on language, use case and available categories. There is no verified traffic split by country for these directories. Use the merchant country reported by Impact to measure actual market fit.
+
+| Submission route | Intended use | Profit calculator | Launch planner |
+| --- | --- | --- | --- |
+| [CheckToolForMe](https://www.checktoolforme.com/submit) | Ecommerce marketing decisions | Received | Received |
+| [Conversion Gems](https://www.conversiongems.com/submit-your-tool) | Ecommerce software | Received | Received |
+| [Business Tool Vault](https://www.businesstoolvault.com/submit/) | Ecommerce brands | Received | Duplicate |
+| [PeplioHUB](https://peplio.com/pepliohub/) | Ecommerce tools for creators | Domain already queued | Received |
+| [StartupsTools](https://startupstools.com/submit/) | Forecasting and launch projects | Free queue | Free queue |
+| [TechTools](https://techtools.cz/tools/launchpad/) | Business and productivity | [Live](https://techtools.cz/tools/launchpad/?tool=24846) | [Live](https://techtools.cz/tools/launchpad/?tool=24847) |
+| [FreeNoSignup](https://freenosignup.com/submit/) | No-account utilities | Received | Received |
+| [NoSignupTools](https://nosignuptools.com/submit) | Free business tools | Received | Received |
+| [Free Instead](https://freeinstead.app/submit/) | Free alternatives for a single task | Received | Received |
+| [AppRater](https://apprater.net/add) | Browser software | Received | Received |
+| [MyTools](https://mytools.directory/listings/create/) | Tools from small teams | Received | Received |
+| [Web Apps Directory](https://webapps.directory/submit) | Finance and productivity | Free queue | Free queue |
+| [manytools](https://manytools.com/submit-tool/) | To-do lists | No forecast category | Received |
+| [Craftisle](https://craftisle.com/directory/submit) | Free browser tools | Server error | Server error |
+| [Toolsora](https://toolsora.com/submit) | Productivity | Save failed | Unconfirmed |
+| [The GTM Directory](https://thegtmdirectory.com/submit?type=tool) | Launch and budget decisions | Form disabled | Form disabled |
+| [Fewertools](https://fewertools.com/submit/) | Ecommerce software | Browser check | Browser check |
+| [Lunaris](https://lunarisagency.fr/outils-gratuits/proposer) | French entrepreneur resources | Verification | Verification |
+| [SaaShelf](https://saashelf.com/submit) | Finance and productivity | Human check | Human check |
+| [Tool For Business](https://toolforbusiness.com/get-listed/) | Small business buying guides | Security check | Security check |
+| [SaaSuji](https://www.saasuji.com/submit) | Business analysis and task management | Sign-in | Sign-in |
+
+### Follow-up
+
+- The initial 23 receipts include two live user-submitted listings. Both use `ugc nofollow noopener`. Keep the separate editorial backlink count unchanged.
+- Check the outstanding entries in batch `planning_expansion_2026_12_20` once per due `check_dates` value in the ledger. Group checks by directory. Stop on a verified public listing, an explicit decline or exhaustion of scheduled checks. Skip blocked and unconfirmed forms. Never resubmit based on absence from public search.
+- Verify the tool title, listing, outbound destination and campaign tags on the actual public page. Record its first verified date and any redirect or tag loss. Keep private return links, management keys, email receipts and analytics outside the public repository.
+- Web Apps Directory estimated 32 days. StartupsTools displayed June 21, 2027 for both free entries. Treat those as estimates. In weekly reports, flag any tagged activity before verified exposure as possible review traffic. Use actual reported paid trials and later full-price outcomes to decide which placements merit further work.
