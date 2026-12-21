@@ -478,10 +478,14 @@ Check the next complete weekly report and the existing catalog before commission
 - [Which details should go into a Shopify Flow log?](https://help.shopify.com/en/manual/shopify-flow/reference/actions/log-output) Use a synthetic example to replace unnecessary customer fields with a short decision label. Check overlap with the Wait example and existing Flow troubleshooting before writing.
 - [When is exchange inventory reserved?](https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/creating-returns) Follow a last-unit exchange across return creation and processing. Recheck availability and plan requirements.
 
-## December 21, 2026 · Shopify merchant research queue
+## December 21, 2026 · Published Shopify market payments, PayPal payouts and supplier case packs
 
 1. [Can a US seller take a first market payment with just an iPhone?](https://help.shopify.com/en/manual/sell-in-person/shopify-pos/payment-management/tap-to-pay-iphone) Walk through a stall rehearsal, device and account eligibility, staff access, and a fallback for a card that needs insertion. Link to the launch planner. Keep the broader Square comparison separate.
 2. [Where does a US PayPal Wallet order appear in a Shopify payout?](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-states/paypal-wallet) Trace a fictional order through the [payout transaction export](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details). Show what to check when a bank deposit combines multiple orders. Keep the existing processor comparison focused on selection.
 3. [How many units belong on a Shopify purchase order when the supplier quotes cases?](https://help.shopify.com/en/manual/inventory-and-locations/purchase-orders/creating-purchase-orders) Reconcile cartons, single units and quoted costs before ordering. Include an optional AI prompt that flags an ambiguous pack size for a human buyer. Leave demand forecasting and receiving to their existing guides.
 
-Keep the December 20 questions in reserve. Recheck official requirements and the latest release manifests before drafting. Preserve the current trial and conversion pages during observation. Review the [platform calculator placements](directory-status.json) again on December 28 without resubmitting.
+The [December 21 release record](publication-2026-12-21-shopify-merchant-decisions.json) covers all three questions above. The [open library](https://www.adsx.com/resources/shopify-merchant-prompt-library) now offers 146 prompts. Review the market guide’s launch planner path and the supplier guide’s calculator path under the [existing distribution rules](planning-distribution.md).
+
+## Next research queue
+
+Revisit the December 20 reserve on order numbering, privacy in Flow logs and the timing of exchange inventory reservations. Check the latest eligible referral and confirmed subscriber cohorts before selecting the next three topics. Recheck official requirements and the latest release manifests before drafting. Preserve the current trial and conversion pages during observation. Review the [platform calculator placements](directory-status.json) again on December 28 without resubmitting.
