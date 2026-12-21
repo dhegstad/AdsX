@@ -5,6 +5,7 @@ import { planningDistribution } from "./planning-distribution-report.mjs";
 import {
   planningPlacements as rows,
   planningOrigin as origin,
+  planningEntryGroup,
   planningPaths as paths,
 } from "../src/lib/planning-distribution.mjs";
 import {
@@ -20,6 +21,22 @@ import {
   validatedNewsletterPath,
 } from "../src/lib/newsletter/sources.mjs";
 const entry = "https://www.adsx.com";
+test("unknown planning entries disclose only the tool and tag status", () => {
+  for (const [tool, path] of Object.entries(paths)) {
+    for (const query of ["", "?price=42", "?example=private"]) {
+      assert.deepEqual(planningEntryGroup(path, query), {
+        content_group: "planning-unknown/" + tool + "-untagged",
+      });
+    }
+    for (const query of ["?utm_source=private", "?from_article=unknown", "?via=home&via=home", "?calc_ref=bad"]) {
+      assert.equal(origin(path, query), null);
+      assert.deepEqual(planningEntryGroup(path, query), {
+        content_group: "planning-unknown/" + tool + "-unmatched",
+      });
+    }
+  }
+  assert.deepEqual(planningEntryGroup("/newsletter", "?via=home"), {});
+});
 const aff =
   "https://shopify.pxf.io/c/6318547/3797171/13624?subId1=start-a-shopify-store&subId2=cta-top";
 const tagged = (s) =>

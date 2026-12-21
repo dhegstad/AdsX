@@ -1,0 +1,72 @@
+---
+title: "Shopify Purchase Orders When You Buy Cases and Sell Singles"
+excerpt: "Convert a supplier’s case price into unit cost, check how many singles to order and use a draft AI prompt to catch expensive pack-size mistakes."
+date: "2026-12-21"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store","ai-commerce"]
+tags: ["Purchase orders","Inventory","Merchant AI"]
+image: "/images/editorial/shopify-purchase-order-supplier-case-pack-units.png"
+imageAlt: "Four cartons of twelve contain 48 singles. A need for 37 leaves 11 extra. Four $48 cartons and 48 singles at $4 both cost $192."
+---
+
+You sell dish towels one at a time. Your supplier sells sealed cartons of 12 for $48 each. The forecast says you need another 37 towels. What goes in Shopify’s **Quantity** and **Cost** fields?
+
+If the variant you stock represents one towel and the supplier confirms four full cartons, enter **48 units at $4 each**. Write the carton count alongside the line so the supplier knows how to pack it. Four units at $48 each gives you the right total and the wrong inventory count.
+
+![Four cartons of twelve contain 48 singles. A need for 37 leaves 11 extra. Four $48 cartons and 48 singles at $4 both cost $192.](/images/editorial/shopify-purchase-order-supplier-case-pack-units.png)
+
+*Original AdsX illustration of a fictional supplier quote in US dollars, before freight and tax.*
+
+## Agree on what a unit means
+
+Read the variant, the quote and the supplier’s ordering instructions side by side. The description “blue towel, 12 pack” could mean a retail bundle you sell intact or a shipping carton you break open. The distinction matters even when the barcode on the outer box looks familiar.
+
+Ask the vendor to confirm the following in writing.
+
+- How many individually sellable towels are in each carton of this specific color and size?
+- Is $48 the price for a whole carton or the price for each towel when you buy a carton?
+- Can you mix colors within a carton? Does a minimum apply per color or across the whole order?
+
+If you actually sell an unopened carton as one variant, four cartons at $48 may be exactly right. Stop here if your warehouse records cartons and your online store records singles. Agree on who converts the quantities before importing a second set of counts.
+
+## Turn a shortfall into a supplier order
+
+Start with the number you still need **after** accounting for usable stock and confirmed incoming units. The [inventory forecasting guide](/blog/shopify-ai-inventory-forecasting) covers that earlier decision. Here, the shortfall is 37 singles and the supplier accepts full cartons only.
+
+| Check | Calculation | Result |
+| --- | --- | --- |
+| Cartons required | 37 divided by 12, rounded up | 4 cartons |
+| Singles to order | 4 × 12 | 48 towels |
+| Cost of a single | $48 divided by 12 | $4 |
+| Supplier subtotal | 4 × $48 | $192 |
+| Shopify line subtotal | 48 × $4 | $192 |
+
+Three cartons would leave you one towel short. A fourth means **11 extra towels**, tying up $44 beyond the $148 you would spend if the supplier sold exactly 37. That cash buys stock you can sell later. Treating the $44 as a loss today understates the value still on the shelf.
+
+Now change just one rule. You need 13 blue, 13 white and 11 green towels, and the vendor won’t mix colors. Round each color separately. Two blue cartons, two white and one green make **five cartons**, or $240. Rounding the combined 37 first would leave you a carton short even though you have enough towels in total.
+
+## Enter the draft and check both sides
+
+Shopify’s [purchase order instructions](https://help.shopify.com/en/manual/inventory-and-locations/purchase-orders/creating-purchase-orders) require the product to exist in your store. A staff member creating the draft needs **Manage purchase orders**, which depends on **View purchase orders** and **Manage transfers**. Check the [store permissions](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) with the owner if the action is unavailable.
+
+1. Go to **Products → Purchase orders → Create purchase order**. Select the supplier, check the supplier currency and choose the destination if known. You can add the location later while drafting.
+2. Add the existing single blue towel variant for the original one-color example. Check the supplier SKU against the quote. Shopify can reuse a cost from a previous purchase order or suggest the cost on the variant. A change from 10 to 12 per carton makes an old unit cost unreliable.
+3. Set **Quantity** to **48** and **Cost** to **4.00**. In the supplier note, write “Please ship four sealed cartons of 12 blue towels each, 48 individual towels total, at $48 per carton.”
+4. Check the merchandise subtotal before any shipping, taxes or other adjustments. **48 at $48** produces $2,304, a clear sign you used the carton price for a single. Also compare the quantity against the packing instructions, since the subtotal alone can be right by accident.
+5. Save the draft. Ask the supplier to confirm both the carton count and the number of singles before you mark the purchase order **Ordered**. Track goods arriving on the linked [inventory transfer](https://help.shopify.com/en/manual/inventory-and-locations/purchase-orders). A confirmed order alone doesn’t put 48 towels on the shelf.
+
+Shopify’s walkthrough shows where to create the order. Use the supplier’s written quote to decide what to type into those fields.
+
+https://www.youtube.com/watch?v=bvVvNaeZ4HE
+
+## Give an AI assistant a second quote with a missing detail
+
+Use the [case pack prompt](/resources/shopify-merchant-prompt-library#shopify-purchase-order-supplier-case-pack-units) as a draft check with fictional data. This example is untested. It gives the assistant no store access and leaves the buying decision with you.
+
+> Review two fictional USD quotes. We stock one towel per variant unit. Blue needs 37 singles, sold only in cartons of 12 at $48 per carton, one carton minimum. Green needs 20 singles, quoted at $42 per full carton with no pack size stated. Work by color. Return cartons, quantity in singles, cost per single, subtotal and surplus for each complete line. Verify subtotal two ways. For an incomplete line, name the missing fact and write a question to the supplier. Never copy a pack size across colors. Do not place or edit any order.
+
+Reject an answer that prices green singles. Even if the blue calculation is perfect, the supplier still owes you a pack size.
+
+If you’re evaluating a first product, use $4 as the starting unit cost in the [first-year profit calculator](/tools/shopify-first-year-profit-calculator). Add inbound costs once and separately check that you have the full $192 available to order. If the minimum fits your budget, [review the store setup steps](/start-a-shopify-store) and [check the current Shopify trial](https://www.shopify.com/free-trial) when your product details are ready. AdsX may earn a commission on qualifying signups.

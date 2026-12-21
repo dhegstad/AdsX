@@ -48,6 +48,10 @@ export const articleNewsletterSources = {
   'shopify-flow-wait-order-data': 'ai',
   'shopify-change-fulfillment-location-one-item': 'support',
 
+  'shopify-pos-tap-to-pay-iphone-first-market': 'launch',
+  'shopify-paypal-wallet-find-order-in-payout': 'support',
+  'shopify-purchase-order-supplier-case-pack-units': 'ai',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',
