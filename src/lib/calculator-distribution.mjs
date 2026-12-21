@@ -1,3 +1,4 @@
+import {planningOrigin,planningPaths,planningRow,carryPlanning} from './planning-distribution.mjs';
 // Only stable placement IDs can enter GA4, Impact or newsletter reports.
 // External links use standard campaign parameters. Internal links never reset campaigns.
 export const calculatorPath = '/tools/shopify-whop-square-calculator';
@@ -42,16 +43,19 @@ export function currentPlacement() {
   const {pathname,search} = window.location;
   let referrer = '';
   // A referrer belongs to the original document, not subsequent SPA navigations.
-  if (pathname === calculatorPath && !search.includes('utm_') && !search.includes('via=')) {
+  if ((pathname === calculatorPath || Object.values(planningPaths).includes(pathname)) && !search.includes('utm_') && !search.includes('via=')) {
     const first = window.performance?.getEntriesByType('navigation')[0]?.name;
     if (first && new URL(first).pathname === pathname) referrer = window.document.referrer;
   }
-  return calculatorOrigin(pathname,search,referrer);
+  return planningOrigin(pathname,search,referrer) || calculatorOrigin(pathname,search,referrer);
 }
 export function placementFields(id = currentPlacement()) {
+  const plan=planningRow(id);
+  if(plan)return {content_group:plan.group, planning_placement:plan.id};
   return placements.includes(id) ? {content_group:'platform-costs/'+id, calculator_placement:id} : {};
 }
 export function carryCalculator(href,id) {
+  if(planningRow(id))return carryPlanning(href,id);
   if (!placements.includes(id) || !href.startsWith('/')) return href;
   const u = new URL(href,'https://www.adsx.com');
   if (u.origin !== 'https://www.adsx.com' || !bridgePaths.includes(u.pathname)) return href;
