@@ -619,3 +619,9 @@ Published and verified [three illustrated Shopify guides](publication-2026-12-20
 The build, content checks, rendered attribution audit, 81 regression tests and six isolated newsletter checks passed. Verified seven production paths and all eight linked destinations, including mobile layout, sponsored tags, source persistence and the prompt copy controls. IndexNow acknowledged four URLs. Receipt does not establish indexing.
 
 Checked all six calculator sources on mobile and desktop with isolated events. Verified redirects, missing-page handling and QA exclusions. The next review should distinguish the partial placement week and December 19 measurement correction. Check directory visibility on schedule and revisit trial canonicals after a fresh crawl. No campaign or program enrollment.
+
+## December 20, 2026 · Shopify planning tools
+
+Published [two additional ungated tools](launch-2026-12-20-shopify-planning-tools.json) in [#250](https://github.com/dhegstad/AdsX/pull/250). The first-year calculator estimates profit and break-even volume in four currencies. The launch planner schedules eleven checks by delivery method. Added five paths into the tools, kept existing article dates and protected the new calculator from the retired niche redirect. The separate daily batch remains at three new guides.
+
+Verified both tools on mobile and desktop, including editable costs, slower sales, local plan saving, consent, source tags, all thirteen planner destinations, canonicals and query preservation. One request during deployment reached the previous redirect. Fresh browser sessions and direct checks on both hosts passed. IndexNow acknowledged the two new URLs. Check search visibility and final versus assisted signups after sufficient data arrives.
