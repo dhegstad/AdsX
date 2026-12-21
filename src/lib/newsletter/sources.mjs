@@ -1,4 +1,5 @@
 import {placements,signupKey,signupPath} from '../calculator-distribution.mjs';
+import {planningPlacements} from '../planning-distribution.mjs';
 import {publishedArticleSlugs} from './published-articles.mjs';
 // Selected from the latest complete 28-day Search Console report, ending Nov 26.
 // Keep private traffic and referral counts outside the public repository.
@@ -84,6 +85,8 @@ const launchTools = new Map([
   ['shopify-launch-planner', '/tools/shopify-launch-planner'],
 ]);
 export function newsletterSourcePath(source) {
+  const placement=planningPlacements.find(r=>!r.article&&r.signupKey===source);
+  if(placement)return placement.signupPath;
   if (launchTools.has(source)) return launchTools.get(source);
   for (const id of placements) if (source === signupKey(id)) return signupPath(id);
   if (source === 'platform-calculator') return '/tools/shopify-whop-square-calculator';
@@ -97,6 +100,7 @@ export function newsletterArticleHref(slug) {
 
 // Validate submitted paths too: clients cannot invent article records.
 export function validatedNewsletterPath(path) {
+  if(planningPlacements.some(r=>!r.article&&r.signupPath===path))return path;
   for (const tool of launchTools.values()) if (path === tool) return path;
   for (const id of placements) if (path === signupPath(id)) return path;
   if (path === '/tools/shopify-whop-square-calculator') return path;

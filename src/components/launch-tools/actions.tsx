@@ -4,13 +4,19 @@ import { ArrowUpRight, Copy } from "lucide-react";
 import Link from "@/components/article-aware-link";
 import { ShopifyAffiliateLink } from "@/components/shopify-affiliate-link";
 import { profitSlug, plannerSlug } from "@/lib/launch-tools";
+import { placementFields } from "@/lib/calculator-distribution.mjs";
 import s from "./tools.module.css";
 
 function track(slug: string, event: string) {
   const send = (window as Window & { gtag?: (...args: unknown[]) => void })
     .gtag;
   if (!send) return false;
-  send("event", event, { post_slug: slug, tool_id: slug, placement: "result" });
+  send("event", event, {
+    post_slug: slug,
+    tool_id: slug,
+    placement: event === "planning_arrival" ? "entry" : "result",
+    ...placementFields(),
+  });
   return true;
 }
 
@@ -104,6 +110,19 @@ export function CopyButton({ text, slug }: { text: string; slug: string }) {
 
 export function Actions({ slug }: { slug: string }) {
   const calc = slug === profitSlug;
+  useEffect(() => {
+    // Count entry once. A second tool in the same journey is a handoff.
+    if (new URLSearchParams(location.search).has("plan_ref")) return;
+    let attempts = 0;
+    const timer = window.setInterval(() => {
+      if (
+        (!document.hidden && track(slug, "planning_arrival")) ||
+        ++attempts >= 40
+      )
+        window.clearInterval(timer);
+    }, 250);
+    return () => window.clearInterval(timer);
+  }, [slug]);
   return (
     <section className={s.next} aria-label="Next steps">
       <div>

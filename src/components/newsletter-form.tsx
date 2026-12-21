@@ -1,5 +1,6 @@
 'use client';
 import {placements,signupPath,placementFields} from '@/lib/calculator-distribution.mjs';
+import {planningPlacements} from '@/lib/planning-distribution.mjs';
 import {whopArticleFields} from '@/lib/whop-partner-links.mjs';
 import {useRef,useState} from 'react';
 import Link from 'next/link';
@@ -9,7 +10,8 @@ export function NewsletterForm({source='/newsletter'}:{source?:string}) {
     if(started.current)return;
     started.current=true;
     const article = source.startsWith('/blog/') ? source.slice(6) : null;
-    (window as Window & {gtag?:(...args:unknown[])=>void}).gtag?.('event','newsletter_form_start',{signup_source:source,...whopArticleFields(article),...placementFields(placements.find(id=>signupPath(id)===source)??null)});
+    const plan=planningPlacements.find(r=>!r.article&&r.signupPath===source);
+    (window as Window & {gtag?:(...args:unknown[])=>void}).gtag?.('event','newsletter_form_start',{signup_source:source,...whopArticleFields(article),...placementFields(plan?.id??placements.find(id=>signupPath(id)===source)??null)});
   }
   const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const [done,setDone]=useState(false);
   return <form className="max-w-xl space-y-5" onSubmit={async e=>{
