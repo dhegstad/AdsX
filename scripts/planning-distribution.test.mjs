@@ -184,3 +184,33 @@ test("only tagged Shopify paid trials with a listed merchant country enter the m
     1,
   );
 });
+
+test("directory trials retain both source and original tool across registered handoffs", () => {
+  const external = rows.filter((row) => row.host);
+  const events = external.map((r) => ({
+    CampaignId: "13624",
+    Id: r.id,
+    SharedId: r.sharedId,
+    SubId1: "start-a-shopify-store",
+    SubId2: "top",
+    EventDate: "2026-12-20T12:00Z",
+    CustomerCountry: "CA",
+    State: "PENDING",
+    ActionTrackerName: "Paid Trial",
+  }));
+  const { current } = planningDistribution(
+    events,
+    "2026-12-07T06:00Z",
+    "2026-12-14T06:00Z",
+    "2026-12-21T06:00Z",
+  );
+  assert.deepEqual(
+    current.paidTrials150.map((e) => e.placement).sort(),
+    external.map((r) => r.id).sort(),
+  );
+  for (const r of external) {
+    assert.equal(origin(r.path, "", "https://" + r.host + "/"), r.id);
+    assert.equal(origin(r.path, "", "https://" + r.host + ".example/"), null);
+    assert.equal(origin(r.path, tagged(r.source) + "&utm_source=bad"), null);
+  }
+});
