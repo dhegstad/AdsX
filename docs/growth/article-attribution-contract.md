@@ -18,3 +18,9 @@ Checks: `node --test scripts/affiliate-links.test.mjs scripts/article-attributio
 ## Platform calculator
 
 The calculator tags its own subscription path with `source=platform-calculator`. The stored source is `/tools/shopify-whop-square-calculator`. An explicit, recognized `from_article` can identify an assist on calculator events and Shopify SubId3. The signup stays with the calculator. Never infer a confirmed subscription on an earlier article from an assist, or attribute Whop revenue to a page based on outbound traffic alone.
+
+## Shopify planning tools
+
+For the [first-year calculator and launch planner](launch-2026-12-20-shopify-planning-tools.json), SubId1 holds the tool slug, SubId2 holds the placement and SubId3 carries a validated originating article if present. Check the final-page and assisted reports separately. A direct newsletter signup stores the tool path. An explicit, recognized article passed to either tool owns the assisted newsletter signup through confirmation. Count that subscriber only once.
+
+The tools emit `tool_used` once per mount when a valid edited result is visible and `tool_copy` after clipboard success. Neither event includes financial inputs, chosen dates or task details. Tool selections do not establish the merchant location in Impact.

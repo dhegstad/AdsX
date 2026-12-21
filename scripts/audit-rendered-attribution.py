@@ -14,7 +14,7 @@ for file in Path('.next/server/app').rglob('*.html'):
   if not any(x.get('href')=='/newsletter?source='+slug for x in parser.links):issues.append([str(file),'missing newsletter'])
  for a in parser.links:
   u=urlparse(a.get('href',''));q=parse_qs(u.query)
-  if isarticle and not u.netloc and u.path in ['/start-a-shopify-store','/shopify-free-trial-deal','/is-shopify-right-for-you','/topics/start-a-store','/tools/shopify-startup-cost-calculator','/tools/shopify-whop-square-calculator','/resources/shopify-launch-checklist'] and q.get('from_article')!=[slug]: issues.append([str(file),'missing article bridge',a])
+  if isarticle and not u.netloc and u.path in ['/start-a-shopify-store','/shopify-free-trial-deal','/is-shopify-right-for-you','/topics/start-a-store','/tools/shopify-startup-cost-calculator','/tools/shopify-whop-square-calculator','/resources/shopify-launch-checklist','/tools/shopify-first-year-profit-calculator','/tools/shopify-launch-planner'] and q.get('from_article')!=[slug]: issues.append([str(file),'missing article bridge',a])
   if u.hostname=='shopify.pxf.io':
    count+=1
    if u.path!='/c/6318547/3797171/13624' or not q.get('subId1') or not q.get('subId2') or 'sponsored' not in a.get('rel',''):issues.append([str(file),'bad affiliate',a])

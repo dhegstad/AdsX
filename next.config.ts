@@ -35,7 +35,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/tools/shopify-:niche-profit-calculator",
+        // Keep retired niche URLs off the live first-year forecast.
+        source: "/tools/shopify-:niche((?!first-year-profit-calculator/?$)[^/]+)-profit-calculator",
         destination: "/tools/roas-calculator",
         permanent: true,
       },
