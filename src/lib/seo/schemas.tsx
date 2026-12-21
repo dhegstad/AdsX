@@ -316,6 +316,14 @@ export function createVideoSchema(config: {
 
 // A third-party walkthrough can predate its article. Keep verified details by video ID.
 const verifiedVideos: Partial<Record<string, Parameters<typeof createVideoSchema>[0]>> = {
+  bvVvNaeZ4HE: {
+    name: "How to create and manage Purchase Orders in Shopify",
+    description: "Shopify demonstrates how to create and manage a purchase order in the Shopify admin.",
+    embedUrl: "https://www.youtube-nocookie.com/embed/bvVvNaeZ4HE",
+    thumbnailUrl: "https://i.ytimg.com/vi/bvVvNaeZ4HE/hqdefault.jpg",
+    uploadDate: "2026-05-28T12:13:30-07:00",
+    publisher: { name: "Shopify", url: "https://www.youtube.com/@shopify" },
+  },
   qyCPbXqr_ow: {
     name: "How to create a draft order || Shopify Help Center",
     description: "Shopify Academy explains creating and duplicating draft orders, adding products and setting payment terms.",

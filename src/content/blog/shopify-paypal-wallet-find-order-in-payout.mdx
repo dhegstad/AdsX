@@ -1,0 +1,65 @@
+---
+title: "How to Find a PayPal Wallet Order in a Shopify Payout"
+excerpt: "Trace a US PayPal Wallet payment from one order to a combined bank deposit. Use the payout ID, match net amounts and handle a pending payment."
+date: "2026-12-21"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store"]
+tags: ["PayPal Wallet","Shopify Payments","Payout reconciliation"]
+image: "/images/editorial/shopify-paypal-wallet-find-order-in-payout.png"
+imageAlt: "A fictional $57.80 net PayPal Wallet payment and a $38.50 net card payment, less a $12 refund, produce one $84.30 payout."
+---
+
+A shopper pays $60 with PayPal. The order is paid, your PayPal dashboard looks quiet, and the bank shows $84.30 from Shopify. Where did the $60 go?
+
+For a US store using [PayPal Wallet through Shopify Payments](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-states/paypal-wallet), Shopify bundles wallet transactions with other Shopify Payments transactions. Find the order in Shopify, then trace it to the **payout ID**. Searching your bank for an exact $60 deposit can miss the payment altogether.
+
+![A fictional $57.80 net PayPal Wallet payment and a $38.50 net card payment, less a $12 refund, produce one $84.30 payout.](/images/editorial/shopify-paypal-wallet-find-order-in-payout.png)
+
+*Original AdsX illustration. Amounts are fictional and use one USD payout.*
+
+## Start with the payment on the order
+
+Open the order in Shopify admin and expand its payment details in the timeline. Write down the order number, payment method, processor, currency and captured amount. If you see PayPal Wallet with Shopify Payments, keep going in Shopify.
+
+An older PayPal Express Checkout transaction can follow a different path. For example, Shopify directs disputes on earlier Express purchases to PayPal Business Center. Check which integration took that particular payment before using the store’s current settings to decide where to look.
+
+An **authorization** can also explain a missing payment. A card or wallet approval by itself doesn’t tell you that the store collected funds. Check the [authorization and capture status](https://help.shopify.com/en/manual/payments/payment-authorization) before you search for a bank transfer. Don’t capture or refund an order just to make the numbers match.
+
+## Find the transaction first, then widen the search
+
+Ask the owner for the right level of [finance access](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions). Shopify distinguishes **View payouts** for summaries from **View Shopify Payments payouts** for the underlying Shopify Payments activity. The latter has additional settings permissions. If you only need totals, have an authorized teammate do the lookup.
+
+1. Open **Finance → Payouts → View transactions**. Use the payment-method filter to narrow the list to PayPal. Find the order and match the amount and currency.
+2. Check the payout status. If the transaction is **Pending**, the payout ID can be empty and the date is an estimate. Keep the row on your follow-up list. You can’t reconcile it to a sent deposit yet.
+3. Once a payout is assigned, identify that payout. From **Finance → Payouts**, open the date and select the individual payout. Several payouts can share a date.
+4. **Remove the PayPal filter.** Open or export all transactions for that payout. If you keep only wallet rows, you’ll leave out the other sales, fees and adjustments that explain the deposit.
+
+Shopify’s [payout and transaction export guide](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details) describes two files. A payout summary gives you one row per payout. The transaction export gives you the components, including **Order**, **Type**, **Payout ID**, **Amount**, **Fee** and **Net**. A row with no order number may be a reserve or adjustment. Keep it in the calculation if it belongs to this payout.
+
+## Rebuild the $84.30 deposit
+
+Suppose a homewares shop finds the following three rows in one payout. These are invented fees for the example. Use the actual signed net amounts from your own export.
+
+| Row | Amount | Fee | Net |
+| --- | ---: | ---: | ---: |
+| Wallet order A | $60.00 | $2.20 | $57.80 |
+| Card order B | $40.00 | $1.50 | $38.50 |
+| Refund on order C | −$12.00 | $0.00 | −$12.00 |
+
+The wallet payment contributes **$57.80**. Add the card payment of $38.50 and subtract the $12 refund. The result is **$84.30**. If you subtract the $3.70 in fees again, you’ll get $80.60 and spend the afternoon looking for a missing $3.70.
+
+A quick cross-check is to calculate the gap from the wallet row alone. The bank deposit exceeds $57.80 by $26.50. The other two rows also total $26.50. That explains the difference without changing the order.
+
+## If Shopify balances but the bank doesn’t
+
+Check the payout currency, destination account and status. Shopify’s payout date is when it sends the money. Bank posting can take another one to three business days. For a sent payout that still hasn’t appeared, an authorized person can use the bank reference from the payout details with the bank. Keep that reference out of screenshots and AI prompts.
+
+The [first payout cash calendar](/blog/shopify-first-payout-working-capital) helps separate the day an order comes in from the day you can spend the money. If the payment method itself looks wrong, review [how the payment providers differ](/blog/shopify-payments-vs-stripe-vs-paypal).
+
+For staff training, the [payout matching prompt](/resources/shopify-merchant-prompt-library#shopify-paypal-wallet-find-order-in-payout) below adds a fourth row as a check. It’s an illustrative, untested exercise. Use fictional labels and amounts only.
+
+> Reconcile fictional USD payout P with a bank deposit of 84.30. Signed net rows in P are Wallet A 57.80, Card B 38.50 and Refund C −12.00. Wallet D is 28.00, pending, with no payout ID. Return the included rows, excluded rows and reason, net sum, difference from the deposit and next step for D. Do not subtract fees from net values or silently assign a missing payout ID.
+
+A useful answer should leave D open and return a zero difference for P. If it treats all four rows as deposited, the group selection failed even if the addition is correct.

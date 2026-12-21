@@ -31,6 +31,8 @@ export const planningHosts = {
   saasuji: "saasuji.com",
 };
 const guides = {
+  market: ["planner", "shopify-pos-tap-to-pay-iphone-first-market"],
+  cases: ["profit", "shopify-purchase-order-supplier-case-pack-units"],
   ventures: ["planner", "shopify-ventures-whop-investment-merchant-decisions"],
   ai: ["profit", "ai-tools-shopify-store-optimization"],
   refurb: ["profit", "shopify-for-refurbished-electronics"],
@@ -83,6 +85,17 @@ for (const tool of Object.keys(planningPaths)) {
 export const planningPlacements = rows;
 export function planningRow(id) {
   return rows.find((r) => r.id === id);
+}
+
+// Diagnostic groups never become placement IDs or referral credit.
+export function planningEntryGroup(path, search) {
+  const tool = Object.keys(planningPaths).find((key) => planningPaths[key] === path);
+  if (!tool) return {};
+  const q = new URLSearchParams(search);
+  const tagged = [...q.keys()].some((k) =>
+    ["via", "from_article", "plan_ref", "calc_ref"].includes(k) || k.startsWith("utm_"),
+  );
+  return { content_group: `planning-unknown/${tool}-${tagged ? "unmatched" : "untagged"}` };
 }
 
 export function planningOrigin(path, search, referrer = "") {

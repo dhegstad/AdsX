@@ -1691,5 +1691,41 @@
     "review": "Compare quantities to the order and confirm control with both locations before releasing anything.",
     "guide": "/blog/shopify-change-fulfillment-location-one-item",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-pos-tap-to-pay-iphone-first-market",
+    "title": "Rehearse an iPhone market checkout",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Device, location, payment setup, staff role and fallback options",
+    "prompt": "Make an opening checklist for a US ceramics stall using Shopify POS on an iPhone. The owner activated Shopify Payments, a helper will open the stall, location access is unknown and there is no chip reader. For a $36 cart, list what the owner must check tonight, what the helper can rehearse without charging anyone and what to do if insertion is required. Leave unknown permissions and connectivity unresolved. Do not request credentials, card details or a real transaction.",
+    "output": "An opening checklist with each unresolved dependency and its owner.",
+    "review": "Run through the steps on your own device. A rehearsal cannot establish authorization or payout.",
+    "guide": "/blog/shopify-pos-tap-to-pay-iphone-first-market",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-paypal-wallet-find-order-in-payout",
+    "title": "Match a wallet order to a payout",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Invented order labels, payout groups, signed net amounts and expected deposit",
+    "prompt": "Reconcile fictional USD payout P with a bank deposit of 84.30. Signed net rows in P are Wallet A 57.80, Card B 38.50 and Refund C −12.00. Wallet D is 28.00, pending, with no payout ID. Return the included rows, excluded rows and reason, net sum, difference from the deposit and next step for D. Do not subtract fees from net values or silently assign a missing payout ID.",
+    "output": "A grouped total, difference, excluded rows and one next check.",
+    "review": "Check against the full transaction export in one currency. Never share real bank references or customer records.",
+    "guide": "/blog/shopify-paypal-wallet-find-order-in-payout",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-purchase-order-supplier-case-pack-units",
+    "title": "Check supplier case packs against a purchase order",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Unit of sale, requested quantity, supplier minimum, case size, currency and price basis",
+    "prompt": "Review two fictional USD quotes. We stock one towel per variant unit. Blue needs 37 singles, sold only in cartons of 12 at $48 per carton, one carton minimum. Green needs 20 singles, quoted at $42 per full carton with no pack size stated. Work by color. Return cartons, quantity in singles, cost per single, subtotal and surplus for each complete line. Verify subtotal two ways. For an incomplete line, name the missing fact and write a question to the supplier. Never copy a pack size across colors. Do not place or edit any order.",
+    "output": "A draft line in individual units, total cash outlay, surplus and any question that blocks approval.",
+    "review": "Check each variant, pack size and cost with the supplier. Verify the line total independently before marking an order as ordered.",
+    "guide": "/blog/shopify-purchase-order-supplier-case-pack-units",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]
