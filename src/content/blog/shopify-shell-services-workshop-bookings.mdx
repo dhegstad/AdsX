@@ -1,0 +1,55 @@
+---
+title: "Can Shopify Shell Run Bookings for an Eight-Seat Workshop?"
+excerpt: "Use Shell to draft a class page and instructor roster. Test a two-seat order, a move to another date and two shoppers competing for the final seat."
+date: "2026-12-21"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["start-a-store","ai-commerce","shopify-apps"]
+tags: ["Shopify Shell","Services","Bookings"]
+image: "/images/editorial/shopify-shell-services-workshop-bookings.png"
+imageAlt: "Three orders for two, three and two seats fill seven of eight places in a pottery class."
+---
+
+**Use Shopify Shell to design the class page and the roster your instructor needs. Keep one calendar in charge of reservations until you can prove what happens when two people try to buy the last seat.** Shopify’s [Shell announcement](https://www.shopify.com/news/introducing-shell) includes service businesses among its starting points. It doesn’t specify how a generated booking system resolves simultaneous purchases.
+
+Take a pottery studio with eight wheels. It sells a Saturday class at $65 per person. Three customers have paid, and the teacher wants to know how much clay to prepare. Counting the orders gives the wrong answer.
+
+![Three orders for two, three and two seats fill seven of eight places in a pottery class.](/images/editorial/shopify-shell-services-workshop-bookings.png)
+
+## Write the offer in units the teacher can count
+
+A buyer can reserve several wheels in one transaction. In this fictional class, the three orders cover two, three and two people. Seven students are coming, so the teacher needs seven portions of clay. The class has one place left. At $65 per seat, the orders total $455 before any taxes, discounts or fees.
+
+The public page should make the unit of sale explicit. Try “Saturday wheel workshop, 10 a.m. to noon in Austin. $65 reserves one wheel for one person. Clay and firing included. Choose two places if you’re bringing a friend.” Add the real venue, pickup date for finished pieces and cancellation policy before publishing.
+
+For a standalone in-person class with nothing to ship, follow [Shopify’s service setup instructions](https://help.shopify.com/en/manual/products/digital-service-product/selling-services-or-digital-products). In **Products**, open the product or relevant variant. Under **Shipping**, turn off **Physical product** and save. If you ship a starter kit, plan its fulfillment separately.
+
+## Ask Shell for two views of the same class
+
+The instructor needs a count and a list of unresolved bookings. A buyer needs a clear answer about availability. Start with this [workshop prompt](/resources/shopify-merchant-prompt-library#shopify-shell-services-workshop-bookings). It uses invented order labels and hasn’t been tested with a booking provider.
+
+> Draft an unpublished page and an internal instructor roster for a fictional Austin pottery class. Saturday has eight wheels at $65 per seat. Confirmed bookings A, B and C cover two, three and two seats respectively. Show seats taken, places left and class value before fees. Explain how a two-person request should be handled when only one seat remains. Identify which live calendar data you would need. Do not connect a calendar, accept payment, publish or change bookings.
+
+Expect the result to keep the party together unless the buyer agrees to split it. If your calendar can’t fit two, offer another date. A generated “1 seat left” label should stay in the draft until you can trace the count back to current reservations.
+
+## Which system owns the last seat?
+
+Shopify’s service guide points merchants to booking apps for schedules, capacity and recurrence. One option to investigate is [Appointo’s Shopify listing](https://apps.shopify.com/appointo-appointments-and-bookings), which describes a scheduling popup, a customer booking portal and capacity limits. Check your required features on the plan you’d use. The listing alone doesn’t establish that a Shell roster can read Appointo’s calendar.
+
+Choose one place where reservations are created, changed and released. If Shell has no verified connection to that calendar, keep the booking link and roster there. You can still use Shell to draft the class description, preparation instructions and staff checklist.
+
+## Rehearse the awkward bookings
+
+Use test sessions and a supported test checkout. Restore the seven-seat starting point before each case.
+
+| Rehearsal | What would pass |
+| --- | --- |
+| Two people try to buy the last place at once | One confirmed seat at most. The other buyer gets a clear outcome with no unexplained charge. |
+| The last buyer abandons checkout | Any temporary hold expires according to the provider’s rule. Check the actual time. |
+| Party A moves both seats to Sunday | Saturday drops to five students. Sunday gains two only if it can fit them. |
+| One attendee from party B cancels | The roster loses one place under the studio’s cancellation policy. Staff can separately verify any refund due. |
+
+Check the calendar, the roster and what the buyer receives. If a rescheduled guest still gets Saturday’s reminder, trace who sent it before letting two systems handle confirmations.
+
+For a new studio, run the [service booking checklist](/blog/shopify-service-booking-first-store) before committing to a plan. For an existing shop, the [Shell overview](/blog/shopify-shell) explains how to try a page alongside the admin you already use.

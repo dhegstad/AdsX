@@ -52,6 +52,14 @@ export const articleNewsletterSources = {
   'shopify-paypal-wallet-find-order-in-payout': 'support',
   'shopify-purchase-order-supplier-case-pack-units': 'ai',
 
+  'shopify-shell': 'ai',
+  'how-to-use-shopify-shell': 'ai',
+  'shopify-shell-vs-sidekick-flow': 'ai',
+  'shopify-shell-prompts-product-drop': 'growth',
+  'shopify-shell-scheduled-inventory-report': 'ai',
+  'shopify-shell-services-workshop-bookings': 'launch',
+  'shopify-shell-app-store': 'apps',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

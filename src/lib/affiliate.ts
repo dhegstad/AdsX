@@ -92,9 +92,9 @@ export function withShopifyAffiliate(
   }
   if (!/^https?:$/.test(url.protocol)) return href;
   if (SHOPIFY_MARKETING_HOST.test(url.hostname)) {
-    // Blog articles are editorial sources, not signup CTAs. 1MBB has its own
+    // Blog articles and newsroom posts are editorial sources, not signup CTAs. 1MBB has its own
     // enrollment route; a standard affiliate link must not imply eligibility.
-    if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:1mbb|blog|partners)(?:\/|$)/i.test(url.pathname)) {
+    if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:1mbb|blog|news|partners)(?:\/|$)/i.test(url.pathname)) {
       return href;
     }
     const isRoot = url.pathname === "/" && !url.search && !url.hash;
@@ -102,7 +102,7 @@ export function withShopifyAffiliate(
   }
   if (url.hostname === "shopify.pxf.io") {
     const destination = shopifyDestination(url.searchParams.get("u") || SHOPIFY_FREE_TRIAL_URL);
-    if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:1mbb|blog|partners)(?:\/|$)/i.test(new URL(destination).pathname)) return destination;
+    if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:1mbb|blog|news|partners)(?:\/|$)/i.test(new URL(destination).pathname)) return destination;
     url.protocol = "https:";
     url.searchParams.set("u", destination);
     return tagImpactLink(url, opts);

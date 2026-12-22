@@ -1,0 +1,59 @@
+---
+title: "When to Use Shopify Shell vs. Sidekick or Shopify Flow"
+excerpt: "Follow one rush order through Shopify. See when to ask Sidekick a question, when to use a Flow trigger and when a custom Shell workspace earns its keep."
+date: "2026-12-21"
+category: "Shopify Apps"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["ai-commerce","shopify-apps"]
+tags: ["Shopify Shell","Shopify Flow","Sidekick"]
+image: "/images/editorial/shopify-shell-vs-sidekick-flow.png"
+imageAlt: "For rush orders, Sidekick can investigate yesterday’s backlog, Flow can tag paid orders and Shell can organize a dispatcher’s board."
+---
+
+**Ask Sidekick when you need an answer. Use Shopify Flow when you can state a rule that should run every time. Try Shell when your team needs a different way to see and manage the work.** These tools overlap. Sidekick works inside Shell, and a conversation with Sidekick in Shopify admin can produce a Flow workflow.
+
+Consider a candle maker that sells a rush option before the holidays. One afternoon, six rush orders miss the carrier pickup. The owner asks for “an AI tool to fix shipping.” That request contains three jobs with different answers.
+
+![For rush orders, Sidekick can investigate yesterday’s backlog, Flow can tag paid orders and Shell can organize a dispatcher’s board.](/images/editorial/shopify-shell-vs-sidekick-flow.png)
+
+## How the three tools fit together
+
+| Tool | Best starting point | What to check |
+| --- | --- | --- |
+| Sidekick in admin | A question about data or a task you’re working on now | Which records and dates informed the answer? |
+| Sidekick app generation in admin | A reusable internal tool that fits inside admin | Who can edit the app later? |
+| Shopify Flow | A repeatable event or schedule with a specific action | What starts the run, and did the action succeed? |
+| Shopify Shell | A workspace built around the way your business operates | Which changes are drafts, and which data or actions are live? |
+
+## Why did yesterday’s rush orders miss pickup?
+
+Start in [Sidekick in Shopify admin](https://help.shopify.com/en/manual/ai-powered-tools/sidekick). The owner wants to know how many rush orders were actually paid before the packing deadline. The order creation time alone won’t answer that.
+
+Try this question with an account that can view the relevant orders. “For yesterday’s rush orders, compare the time each became fully paid with our 2 p.m. Chicago cutoff. Group the results into before, at or after, and unknown. Show the time field you used. Leave out customer details and make no changes.”
+
+Check a few examples against the order history. A payment timestamp can tell you that an order qualified for the afternoon batch. It can’t establish whether the driver arrived early. Ask the packer for the pickup record before changing a deadline.
+
+## Which orders should Flow tag?
+
+If dispatchers keep missing eligible orders, write the rule in [Shopify Flow](https://help.shopify.com/en/manual/shopify-flow). Imagine the merchant wants to mark every paid order using a particular rush shipping method, even after today’s pickup. The team will decide the dispatch date separately.
+
+1. Start with [Order paid](https://help.shopify.com/en/manual/shopify-flow/reference/triggers/order-paid). An authorization alone or a partial payment won’t start this trigger.
+2. Inspect the shipping method on representative orders. Set a condition against the actual identifying field available in Flow. Check for different labels across markets and a missing shipping method on pickup orders.
+3. Use [Add order tags](https://help.shopify.com/en/manual/shopify-flow/reference/actions/add-order-tags) to add `rush-paid` on matches. Test a paid rush order, an authorized rush order and a paid standard order. Only the first should get the tag at this point.
+
+Inspect the run and the final order. Shopify documents cases where another app overwrites tags after Flow finishes. If an order loses its tag, [inspect that run](/blog/shopify-sidekick-flow-run-debugging) before creating a second workflow.
+
+Flow can also [start on a schedule](https://help.shopify.com/en/manual/shopify-flow/reference/triggers/scheduled-time). A recurring task alone gives you little reason to move it into Shell.
+
+## What does dispatch need to see?
+
+Try a saved order view first. If packers need a dedicated page inside admin, [Sidekick can generate an admin app](https://help.shopify.com/en/manual/ai-powered-tools/sidekick/generate-apps) on Basic, Grow, Advanced and Plus in a desktop browser. This route uses admin data. The app itself runs inside admin and can’t serve as a storefront widget. Shopify also says only its original creator can edit it with Sidekick. Decide who will maintain it before handing the project to temporary staff.
+
+[Shell](https://shell.app/#faq) becomes interesting if dispatch needs to reshape the Orders page around pickup windows, highlight exceptions and pair that work with a routine for the next shift. Try a draft that divides paid rush jobs into **Today**, **Next pickup** and **Missing cutoff**. Test Friday afternoon and a holiday with no collection. This is a proposed design. You’ll need a reliable source for the carrier calendar before trusting those labels.
+
+## Where should the rule live?
+
+Give one tool responsibility for writing the rush tag. In this example Flow writes it, the dispatcher reads it and Sidekick helps investigate surprises. If both a Shell routine and Flow try to fix the same order, a late change can be difficult to trace.
+
+The candle maker might stop at the first step. If five of the six orders were paid after the cutoff, the most useful change may be a clearer promise on the product page. For a case that does need a custom screen, try our [Shell order board walkthrough](/blog/how-to-use-shopify-shell). If the remaining problem involves a carrier integration, compare [Flow, an admin app and a maintained custom app](/blog/shopify-flow-sidekick-custom-app).

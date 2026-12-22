@@ -1,0 +1,76 @@
+---
+title: "How to Use Shopify Shell to Build Your First Order Board"
+excerpt: "Sign in with your existing store, give Sidekick four sample orders and check a draft that sorts engraving jobs before your team starts work."
+date: "2026-12-21"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["ai-commerce","running-a-store"]
+tags: ["Shopify Shell","Orders","Sidekick"]
+image: "/images/editorial/how-to-use-shopify-shell.png"
+imageAlt: "Of four sample orders, A is ready for engraving, B is waiting for artwork, C has conflicting tags and D stays off the board."
+howto:
+  name: "Draft an engraving order board in Shopify Shell"
+  steps:
+    - name: "Sign in and check your store"
+      text: "Open Shell on desktop, sign in with Shopify and confirm the store and user before starting."
+    - name: "Define the order groups"
+      text: "Write down the tags that mark an engraving order, a proof approval and a request for new artwork."
+    - name: "Request a draft with sample orders"
+      text: "Give Sidekick the four fictional orders and ask for a read-only board without accessing store records."
+    - name: "Test the conflict rule"
+      text: "Check that an order with both status tags appears once in review. Remove one tag from the fictional example and check the new result."
+    - name: "Review the proposed live data access"
+      text: "Compare permitted records to Shopify admin, inspect the proposed changes and apply only the reviewed view or discard the draft."
+---
+
+To try Shopify Shell with an existing store, sign in on desktop and ask Sidekick for a draft of one small tool. **Start with four invented orders and a result you can check by hand.** You’ll learn more from one order that lands in the wrong column than from an impressive dashboard full of totals.
+
+Here’s a project for a shop that engraves flasks. A customer approved the proof yesterday and sent a correction this morning. The order still carries both tags. If a staff member sees it in the ready pile, the shop could engrave the wrong name.
+
+![Of four sample orders, A is ready for engraving, B is waiting for artwork, C has conflicting tags and D stays off the board.](/images/editorial/how-to-use-shopify-shell.png)
+
+## 1. Open Shell and confirm the store
+
+Go to [shell.app](https://shell.app/) on a desktop computer. Choose **Try on web** or **Download on macOS**. Sign in with your Shopify account. If you manage several shops, confirm the business before you enter a request. Open Shopify admin from Shell’s settings and check the store there too.
+
+The [Shell FAQ](https://shell.app/#faq) says agents inherit your Shopify permissions and can work with shared store data. Review saved approvals in settings first. A request to use sample data expresses your intent. The permissions on the account control what it can access.
+
+## 2. Decide what the board adds
+
+Shopify already lets you [filter orders by tag](https://help.shopify.com/en/manual/shopify-admin/productivity-tools/using-tags) and [save an order view](https://help.shopify.com/en/manual/fulfillment/managing-orders/viewing-orders/searching-orders). If the shop only needs a list of engraving orders, try that first.
+
+Here the team wants each open engraving order in exactly one group, even when two people have entered contradictory instructions. Suppose the shop uses three order tags. `engrave` means the job belongs to the workshop, `proof-ok` means the buyer approved it and `art-needed` means the artist needs to make a change.
+
+## 3. Ask Sidekick for a draft
+
+Use this [copyable brief](/resources/shopify-merchant-prompt-library#how-to-use-shopify-shell) in Shell. It’s an illustrative request we haven’t run against a merchant account.
+
+> Draft a read-only engraving board using only these fictional open orders. A has engrave and proof-ok. B has engrave and art-needed. C has engrave, proof-ok and art-needed. D has proof-ok alone. Include only orders tagged engrave. With just proof-ok as a status, show Ready. With just art-needed, show Waiting. With both statuses or neither, show Review. Show each included ID once, its reason and group counts. Do not read or change store records, create orders, send messages or apply the draft. If a sample-only preview is unavailable, return a table in chat.
+
+A table in chat can validate the rules. It leaves the actual board to build. If a proposed action asks to create the four orders in your store, decline it.
+
+## 4. Make the draft fail on purpose
+
+Check the IDs before you count the cards. Two swapped orders could still give you the right totals.
+
+| Sample | Expected result | Why |
+| --- | --- | --- |
+| A | Ready | Approval is the only status |
+| B | Waiting | The artist owes a revision |
+| C | Review | A person must resolve the conflict |
+| D | Excluded | The engraving tag is missing |
+
+Now ask Sidekick to remove `art-needed` from **fictional C only** and rerun the example. Ready should show A and C. Waiting should still show B. Review should be empty. Then remove both status tags from fictional C while leaving `engrave`. C should return to Review.
+
+If either result is wrong, describe the single failure and repeat both tests. Watch for a shortcut that always routes C to Review by name.
+
+## 5. Check the real data before applying anything
+
+Once the sample works, ask Shell to describe which fields it would read for a staff-only version using open orders. Confirm how it defines open, what happens to canceled or completed jobs and which users could see the view. Check the proposed access against Shopify’s [order permissions](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions). Names, addresses and engraving text are unnecessary for this board.
+
+If your account permits a preview, compare a small set of authorized orders against the same orders in admin. Look for missing jobs as well as duplicates. If you can’t verify the result before it affects the team, keep using the saved view.
+
+Review the draft for changes to tags, customer messages or fulfillment. Discard it if those actions appear. Apply only the view you intended, then have a workshop user check it with their own account. For the first shift, keep the old list beside it. **Ready means ready for the engraver’s final proof check.** The board can’t read the correction sitting in an inbox.
+
+For a wider rollout, use our [AI app testing checklist](/blog/test-ai-built-shopify-app) or compare [Shell with Shopify Flow](/blog/shopify-shell-vs-sidekick-flow) if you want to automate a separate step.

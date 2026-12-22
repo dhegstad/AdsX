@@ -70,6 +70,14 @@ test('editorial blog citations stay direct, including localized paths, queries a
   assert.equal(parsed(withShopifyAffiliate('https://www.shopify.com/blogger', tags)).hostname, 'shopify.pxf.io');
 });
 
+test('Shopify Shell and newsroom citations stay direct, including copied Impact links', () => {
+  const source = 'https://www.shopify.com/news/introducing-shell';
+  assert.equal(withShopifyAffiliate(source, tags), source);
+  assert.equal(withShopifyAffiliate(shopifyAffiliateHref({ ...tags, deepLink: source }), tags), source);
+  assert.equal(withShopifyAffiliate('https://shell.app/#faq', tags), 'https://shell.app/#faq');
+  assert.equal(parsed(withShopifyAffiliate('https://www.shopify.com/newsletter', tags)).hostname, 'shopify.pxf.io');
+});
+
 test('documentation, app listings and non-Shopify destinations are not replaced with a signup page', () => {
   for (const href of ['/topics', '#costs', 'mailto:hello@adsx.com', 'https://help.shopify.com/en/manual', 'https://shopify.dev/docs', 'https://apps.shopify.com/flow', 'https://other.pxf.io/example', 'https://notpxf.io/example', 'https://www.shopify.com.example.org/', 'not a URL']) {
     assert.equal(withShopifyAffiliate(href, tags), href);

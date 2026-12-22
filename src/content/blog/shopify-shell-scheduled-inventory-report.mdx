@@ -1,0 +1,57 @@
+---
+title: "How to Plan a Daily Inventory Report in Shopify Shell"
+excerpt: "Design a scheduled Shell routine that flags low stock at one location. Use five test rows to catch missing data, misleading totals and stale reports."
+date: "2026-12-21"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["ai-commerce","running-a-store"]
+tags: ["Shopify Shell","Inventory","Automation"]
+image: "/images/editorial/shopify-shell-scheduled-inventory-report.png"
+imageAlt: "North has 2 available blue cups and South has 18. A combined total of 20 would hide North’s shortage."
+---
+
+A store manager arrives at North at 8 a.m. and needs to know which shelves to check before opening. The blue cup looks fine on the company report. There are 20 available across the business. Eighteen of them are at South.
+
+[Shopify Shell supports scheduled routines and live reports](https://shell.app/#faq). For a first routine, ask for a short list of variants running low at one location. Check a manual version against Shopify admin before putting it on the clock. Below is a proposed report with fictional data. We haven’t run this routine in a store.
+
+![North has 2 available blue cups and South has 18. A combined total of 20 would hide North’s shortage.](/images/editorial/shopify-shell-scheduled-inventory-report.png)
+
+## Which inventory number should the report use?
+
+Use **Available** if the question is how many units the location can still sell. [Shopify’s inventory definitions](https://help.shopify.com/en/manual/inventory-and-locations/fundamentals/inventory-states) distinguish those units from stock committed to orders, set aside or still on the way.
+
+Suppose North has nine blue cups on hand. Five are committed and two failed inspection. That leaves two available. If the report already reads Available, subtracting those seven again would give a false reading of minus five. A carton expected tomorrow won’t help someone shopping this morning.
+
+Pick a rule the manager can explain. At North, the opening team checks any tracked variant with **fewer than three** available. Three exactly is fine. The team also wants to see where the quantity is missing, since a blank should never clear a shelf for the day.
+
+## Can the draft pass these five rows?
+
+| Variant | Location | Available | Expected result |
+| --- | --- | --- | --- |
+| Blue cup | North | 2 | Check shelf |
+| Blue cup | South | 18 | Outside scope |
+| White cup | North | 3 | No alert |
+| Tea tin | North | 0 | Check shelf |
+| Glass lid | North | Unknown | Check data |
+
+Copy the [sample inventory prompt](/resources/shopify-merchant-prompt-library#shopify-shell-scheduled-inventory-report) into Sidekick in Shell.
+
+> Draft an opening report using these five sample rows only. Available quantities are Blue cup at North 2, Blue cup at South 18, White cup at North 3, Tea tin at North 0 and Glass lid at North unknown. At North only, list variants below 3 under Check shelf. Put missing quantities under Check data. Show how many rows you considered for North, how many you excluded and why. Do not access live records, schedule anything, send alerts, change stock or create purchase orders.
+
+You should see two shelf checks, one data check and one North item exactly at the threshold. All four North rows are accounted for. If the report flags the white cup, check whether the rule quietly became “three or fewer.”
+
+## How do you put the report on a schedule?
+
+1. **Request one live preview.** With an authorized account, ask Shell to identify the exact location and the fields it can read. Limit the preview to a few known variants. If it can only show store totals, keep using the location view in admin.
+2. **Reconcile the preview.** In Shopify admin, open **Products → Inventory** and check the same location, variants and time. Investigate any missing row. On a variant detail page, a dash for Available can mean the location doesn’t fulfill that variant. Treat it separately from zero.
+3. **Describe the routine.** Ask for a weekday run at 7:30 a.m. in America/Chicago, with the location, run time and number of records checked at the top. Request an internal report only. Have Shell show the proposed schedule, destination and approvals. Check that someone can stop it before enabling it.
+4. **Observe the first openings.** Keep the existing shelf check in place. Verify Friday’s result, the absence of a weekend run and Monday’s fresh timestamp. If the report is late or partial, have the opener use admin for that shift.
+
+A useful empty report says “North, 7:30 a.m., 84 variants checked, zero below three, zero missing.” If the job couldn’t read inventory, it should say so. Ask for that failure message explicitly. Silence can mean either a well-stocked store or a routine that never ran.
+
+## When would Flow be simpler?
+
+If you already have a working [Shopify Flow schedule](/blog/shopify-flow-schedule-timezone-ai), keep it while you compare coverage. Flow’s [Get product variant data action](https://help.shopify.com/en/manual/shopify-flow/reference/actions/get-product-variant-data) returns up to 100 results per query. A store checking 140 variants needs to account for the other 40 if a single query stops at 100. That limit belongs to the Flow action. Verify Shell’s coverage independently.
+
+Use the morning report to decide where to look. To decide how many units to buy, bring in sales history, lead time and open orders using our [inventory forecasting guide](/blog/shopify-ai-inventory-forecasting).
