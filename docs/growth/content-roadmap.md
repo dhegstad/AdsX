@@ -486,6 +486,10 @@ Check the next complete weekly report and the existing catalog before commission
 
 The [December 21 release record](publication-2026-12-21-shopify-merchant-decisions.json) covers all three questions above. The [open library](https://www.adsx.com/resources/shopify-merchant-prompt-library) now offers 146 prompts. Review the market guide’s launch planner path and the supplier guide’s calculator path under the [existing distribution rules](planning-distribution.md).
 
+## December 21, 2026 · Shopify Shell
+
+The [Shell series](publication-2026-12-21-shopify-shell.json) covers the launch, a first order board, tool selection, product drops, scheduled inventory reports, workshop bookings and App Store implications. The [merchant prompt library](https://www.adsx.com/resources/shopify-merchant-prompt-library) now has 154 entries, including eight Shell prompts. Revisit the [Shell FAQ](https://shell.app/#faq) before expanding the series, especially for access and support changes.
+
 ## Next research queue
 
 Revisit the December 20 reserve on order numbering, privacy in Flow logs and the timing of exchange inventory reservations. Check the latest eligible referral and confirmed subscriber cohorts before selecting the next three topics. Recheck official requirements and the latest release manifests before drafting. Preserve the current trial and conversion pages during observation. Review the [platform calculator placements](directory-status.json) again on December 28 without resubmitting.
