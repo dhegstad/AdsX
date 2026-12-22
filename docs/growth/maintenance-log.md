@@ -639,3 +639,9 @@ The [directory ledger](directory-status.json) records eight free submissions for
 [Release #254](https://github.com/dhegstad/AdsX/pull/254) registered 21 more directory sources and tested attribution across both planning tools. The [distribution table](planning-distribution.md#december-20-expansion) and [ledger](directory-status.json) record 11 calculator and 12 planner receipts across 13 sites for $0. TechTools displayed both tagged links publicly. The remaining 21 receipts await public verification. Duplicate responses, blocked forms and missing acknowledgements were excluded.
 
 The production build, 92 tests, content and attribution audits, 64 route checks and 84 placement scenarios per environment passed. Both public listing links opened the intended live tool with the expected campaign, Shopify placement and newsletter source. QA isolated analytics and affiliate destinations. Follow the ledger dates and the private weekly report. No outreach, paid promotions, new articles or indexing notifications.
+
+## December 21, 2026 · Shopify Shell
+
+[Release #259](https://github.com/dhegstad/AdsX/pull/259) added seven articles, seven original illustrations and eight prompts. Verified HTTP 200, canonical URLs, article markup, matching media, source links, mobile layouts and prompt copying on production. The blog, sitemap and RSS feed list all seven articles.
+
+The [release record](publication-2026-12-21-shopify-shell.json) includes the IndexNow receipt for seven articles and the expanded prompt library (HTTP 200). Search indexing remains unconfirmed. Recheck Shopify Labs documentation before adding product claims.
