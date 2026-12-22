@@ -60,6 +60,10 @@ export const articleNewsletterSources = {
   'shopify-shell-services-workshop-bookings': 'launch',
   'shopify-shell-app-store': 'apps',
 
+  'shopify-order-number-start-1001-prefix': 'launch',
+  'shopify-flow-log-output-branch-labels': 'ai',
+  'shopify-exchange-when-inventory-reserved': 'support',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

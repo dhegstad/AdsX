@@ -1823,5 +1823,41 @@
     "review": "Count seven attendees and one opening. Test simultaneous bookings before offering seats.",
     "guide": "/blog/shopify-shell-services-workshop-bookings",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-order-number-start-1001-prefix",
+    "title": "Check an order prefix for collisions",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Two fictional order logs, proposed prefix and suffix, and any software that strips characters",
+    "prompt": "A phone ledger contains 1001, 1002 and 4999. A new website has WEB-1001 and WEB-1002. Compare three lookups using the full display text, digits only, and source plus full display text. Return each collision with both original references, then write one support lookup test and one warehouse acceptance test. Keep all original values. Do not invent system IDs or change a Shopify setting.",
+    "output": "Distinct visible references, possible collisions and a lookup test for support.",
+    "review": "Check the full order name, store and system identifier against your own export. Keep the original log intact.",
+    "guide": "/blog/shopify-order-number-start-1001-prefix",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-flow-log-output-branch-labels",
+    "title": "Review a Flow branch using only test labels",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional product tags, a packing rule and the two permitted output labels",
+    "prompt": "Review a fictional packing rule. Add padding if any product has the exact tag fragile. Mug tags are ceramic and fragile. Towel has no tags. Box has fragile-kit only. For mug, towel, mug with towel, and box, return PACK_V1_PAD or PACK_V1_STANDARD and the reason. Identify which test distinguishes any product from every product and which detects a substring match. Suggest what to check in Flow if a mixed cart returns standard. List data to leave out of the log. Do not ask for real orders or run history.",
+    "output": "Expected labels, a test that separates two similar conditions and a list of fields to leave out.",
+    "review": "Check the configured condition and the highlighted path in Flow. Never paste real run details or secrets into the assistant.",
+    "guide": "/blog/shopify-flow-log-output-branch-labels",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-exchange-when-inventory-reserved",
+    "title": "Draft an exchange reply for the last unit",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Return stage, replacement availability, approved alternatives and the next update time",
+    "prompt": "A customer requested navy M in exchange for navy S. The S arrived today. The return is open and unprocessed. Navy M now shows zero available at the only location. Our approved options are to check another color with the customer’s consent or discuss a refund. We can update the customer by 4 p.m. local time tomorrow. Write a two-sentence reply and a separate staff checklist. Do not promise inventory, a ship date, a refund amount or a completed transaction.",
+    "output": "A customer reply and a separate staff check before promising a replacement.",
+    "review": "Verify the replacement variant, order balance and fulfillment status in Shopify. Send only after approval.",
+    "guide": "/blog/shopify-exchange-when-inventory-reserved",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]

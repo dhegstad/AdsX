@@ -1,0 +1,73 @@
+---
+title: "When Does Shopify Reserve Inventory for an Exchange?"
+excerpt: "Follow the last size M through a Shopify return. Learn what to tell the buyer before processing, how to check stock again and when a payment hold matters."
+date: "2026-12-22"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store"]
+tags: ["Exchanges","Returns","Inventory"]
+image: "/images/editorial/shopify-exchange-when-inventory-reserved.png"
+imageAlt: "Two customers want the last size M. Opening a return leaves one available. A second shopper buys it, leaving zero before the first return is processed."
+---
+
+**Shopify reserves exchange inventory when you process the return.** Adding a replacement while you create the return leaves a window in which another shopper can buy the last unit. That window can last as long as it takes the original item to get back to you.
+
+This is the rule for [returns created in Shopify admin](https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/creating-returns). If a returns app or warehouse also controls your inventory, find out whether it places an earlier hold before you tell a buyer you’ve saved their size.
+
+![Two customers want the last size M. Opening a return leaves one available. A second shopper buys it, leaving zero before the first return is processed.](/images/editorial/shopify-exchange-when-inventory-reserved.png)
+
+*Original AdsX illustration of a fictional shop with one location and tracked inventory. The shop stops selling at zero.*
+
+## What happens to the last medium?
+
+On Monday, a shopper asks to exchange a small navy sweatshirt for a medium. The store has one navy medium left. Support adds the medium to the return and sends instructions for mailing back the small.
+
+On Tuesday, a second shopper orders the medium through the website. On Friday, the warehouse receives the small in perfect condition. Restocking it gives the store another **small**. It does nothing for the first shopper’s medium.
+
+| Moment | Available navy mediums | What support can confirm |
+| --- | ---: | --- |
+| Before opening the return | 1 | The size is available right now |
+| Immediately after creating the return | 1 | The store recorded a request for M |
+| After the second sale | 0 | The last M has been sold |
+| When the small arrives | 0 | The returned item can be inspected |
+
+If no one else had bought the medium, the team could have selected it when processing the return. That’s the point to verify the reservation. An earlier screenshot showing one available can’t settle the question on Friday.
+
+## What to check before accepting a swap
+
+Open the original order and confirm which line the buyer is sending back. Shopify allows returns for fulfilled items that haven’t already been refunded. If the item is coming back, create the return before issuing a refund.
+
+Check for **Exchange items**. Shopify excludes custom items as replacements and prevents adding exchange items to an order with duties. The latter can still have a return. If the admin shows **Unable to add exchange items**, read its reason before offering another variant. On Plus, Shopify documents activation of exchanges through the feature test drive. Check the feature in your own store before announcing a new policy.
+
+The owner or a staff member with the **Return** permission can create and process returns. [Refund permissions](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) are separate for the original payment method and store credit. Decide who can authorize an alternative if an exchange falls through while the package is in transit.
+
+Open the sale in **Orders**. Choose **Return** for a fulfilled order or **More actions → Return** if the order still has unfulfilled items. Choose the items coming back. Under **Exchange items**, add the exact replacement variant and review the estimated balance and any fees. Check the instructions the buyer will receive before clicking **Create return**.
+
+Here’s one way to describe that step to the shopper.
+
+*We’ve added a navy medium to your return request. We’ll check stock again when your small arrives. If the medium sells out before then, we’ll contact you about the available options before sending anything else.*
+
+## Make the second stock check part of receiving
+
+Before processing, look up the replacement color and size at the location that can fulfill the exchange. Use **Available** in Shopify’s [inventory states](https://help.shopify.com/en/manual/inventory-and-locations/fundamentals/inventory-states). A medium can be on the shelf and already committed to another order. A delivery due tomorrow is still incoming.
+
+**If the medium is available**, inspect the small and open **Return in progress → Process return** on the order. Select the item you received, decide whether it can be restocked and where, and confirm the exchange item to release. Shopify supports partial processing, so confirm only the lines you’re ready to handle. Review the balance before committing.
+
+**If the medium has sold out**, pause the replacement. Check other eligible locations and any stock held in a separate system. Give the buyer choices your policy and current stock actually support. Assign a person to follow up by a specific time. Avoid silently substituting a color or creating a second order while the first exchange is unresolved.
+
+## A reserved item can still be waiting for payment
+
+Suppose the original sweatshirt cost $60 and the buyer agrees to a different $72 style. With no tax, discount, shipping or fee changes, the difference is $12. Check Shopify’s calculation on the actual order.
+
+Shopify’s [return processing instructions](https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/processing-returns) let you send an invoice when the customer owes money. Exchange items awaiting payment can be on a fulfillment hold. Review the balance and hold before packing. Releasing the hold allows fulfillment to proceed and doesn’t collect the $12.
+
+For a shop choosing between [returns apps](/blog/shopify-returns-exchanges-apps), ask each vendor to walk through this same sale. When does available stock change? If the original parcel never arrives, what releases the unit? Ask to see the available count before and after that release.
+
+## Rehearse the sold-out reply
+
+Use the [exchange reply prompt](/resources/shopify-merchant-prompt-library#shopify-exchange-when-inventory-reserved) with fictional details. This untested draft only prepares text. A staff member still needs to verify stock and approve the response.
+
+> A customer requested navy M in exchange for navy S. The S arrived today. The return is open and unprocessed. Navy M now shows zero available at the only location. Our approved options are to check another color with the customer’s consent or discuss a refund. We can update the customer by 4 p.m. local time tomorrow. Write a two-sentence reply and a separate staff checklist. Do not promise inventory, a ship date, a refund amount or a completed transaction.
+
+Add the second stock check and the follow-up owner to your [first return workflow](/blog/shopify-first-return-request-workflow). That gives the person receiving the parcel a clear next step even if the original support rep is off duty.

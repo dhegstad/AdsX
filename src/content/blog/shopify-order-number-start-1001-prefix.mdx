@@ -1,0 +1,65 @@
+---
+title: "Can You Start Shopify Order Numbers at 5000?"
+excerpt: "Shopify starts at 1001. Choose a prefix, keep an older order log searchable and help staff find a sale when a buyer only has a checkout confirmation number."
+date: "2026-12-22"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["start-a-store","running-a-store"]
+tags: ["Shopify setup","Order numbers","First sale"]
+image: "/images/editorial/shopify-order-number-start-1001-prefix.png"
+imageAlt: "Order 4999 in the old shop stays in its log. The new store starts at WEB-1001, followed by WEB-1002. The prefix distinguishes the two stores."
+---
+
+**Shopify starts at 1001. You can’t set the first order number to 5000.** You can change what comes before or after the number. If your old shop ended at 4999, a prefix such as `WEB-` gives the new shop a recognizable first order, `WEB-1001`.
+
+Before you open checkout, find out who needs the number 5000. If it’s a colleague who wants to recognize online orders, a prefix may solve the problem. If it’s a warehouse that rejects an order whenever its numeric reference matches a past shipment, you have a different launch decision.
+
+![Order 4999 in the old shop stays in its log. The new store starts at WEB-1001, followed by WEB-1002. The prefix distinguishes the two stores.](/images/editorial/shopify-order-number-start-1001-prefix.png)
+
+*Original AdsX illustration of a fictional store opening a second sales channel.*
+
+## Try the proposed format against an old order
+
+A US stationery shop has sold holiday cards over the phone for years. Its original ledger runs from 1001 to 4999. Its first website order is a $28 box of cards. A customer service rep sees `WEB-1001` and knows where to look.
+
+The shipping desk uses a spreadsheet that strips punctuation and letters. It turns `WEB-1001` into `1001`. An old phone order for a wedding invitation has that number already. A lookup that returns the first match could pull up the wrong shipment.
+
+| Record | Full reference | After keeping only digits |
+| --- | --- | --- |
+| Early phone sale | 1001 | 1001 |
+| Last phone sale | 4999 | 4999 |
+| First website sale | WEB-1001 | 1001 |
+| Next website sale | WEB-1002 | 1002 |
+
+Test both ends of the old ledger. Comparing the new order with 4999 alone misses the collision. Have the shipping desk search for each sample in a copy of the sheet. If the result changes when the rows are sorted, stop the handoff and fix the lookup.
+
+A practical approach for this shop is to keep a **source** column and a **full order reference** column. The pair `phone` and `1001` leads to the wedding invitation. The pair `online` and `WEB-1001` leads to the cards. If the warehouse only accepts sequential digits, ask it to assign its own shipment reference and save the matching store order on the same row. Agree on how it handles a resend before switching on an automated import.
+
+## Set the prefix or suffix in Shopify
+
+Ask the store owner or a staff member with the appropriate [settings access](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) to make the change. Follow Shopify’s [order ID format instructions](https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-business-settings).
+
+1. In Shopify admin, open **Settings → General** and find **Order ID format**.
+2. Replace the default `#` in **Prefix** with `WEB-`. Leave **Suffix** empty for the example above.
+3. Save the change. If your team prefers a suffix, try a reference such as `1001-WEB` in your spreadsheet first. Shopify allows up to 20 characters in the suffix.
+
+Typing a 5 in the prefix field would give you `51001` for order 1001. It adds a character to the front. It can’t advance the counter. Treat 1001 as the beginning of the sequence, and use whatever number the store actually assigns after any test orders.
+
+## Give support a way to find all three references
+
+**Order name.** In the [Shopify order CSV](https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders), the **Name** column contains the number as displayed in the admin. Compare this field with the reference shown in your notification template. Keep the column formatted as text when importing it into a spreadsheet.
+
+**Order ID.** The export also has an **Id** column. Keep that identifier intact if an integration uses it. Don’t derive it by removing the prefix from Name. One order with several products can occupy [several rows in the CSV](/blog/shopify-order-csv-blank-rows).
+
+**Checkout confirmation number.** A shopper may read a different code from the checkout screen. Shopify generates a [confirmation number](https://help.shopify.com/en/manual/fulfillment/setup/order-status-page/order-confirmation-numbers) before it creates the order. After creation, you can find that code in the order timeline. Search Shopify admin with the full code if the buyer hasn’t received the order email. A successful lookup still requires the usual identity checks before anyone shares order details.
+
+## Rehearse one sale before launch
+
+Run the [test order checklist](/blog/shopify-test-order-before-launch-checklist) with the people who answer emails and prepare shipments. Ask one person to find the order from the buyer’s message and another to find it from an export. They should arrive at the same order, including its items and total. If a downstream app ignores test orders, mark its import as unverified until you have an approved way to check it.
+
+The [order prefix prompt](/resources/shopify-merchant-prompt-library#shopify-order-number-start-1001-prefix) is an untested exercise. Use fictional rows so you can try bad matches without uploading a customer list.
+
+> A phone ledger contains 1001, 1002 and 4999. A new website has WEB-1001 and WEB-1002. Compare three lookups using the full display text, digits only, and source plus full display text. Return each collision with both original references, then write one support lookup test and one warehouse acceptance test. Keep all original values. Do not invent system IDs or change a Shopify setting.
+
+If you’re still deciding [whether to start a Shopify store](/start-a-shopify-store), settle the warehouse requirement first. Use the [launch planner](/tools/shopify-launch-planner) to choose a checkout rehearsal date. Once you have a sample product and a workable import, you can [check Shopify’s current trial offer](https://www.shopify.com/free-trial) to plan the rehearsal. AdsX may earn a commission on qualifying signups.
