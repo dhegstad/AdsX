@@ -1,0 +1,67 @@
+---
+title: "Shopify Flow Log Output Without Customer Details"
+excerpt: "Use two short labels to check a Shopify Flow condition. Try a mixed cart, spot a false match and ask AI to review the rule without sharing an order."
+date: "2026-12-22"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store","ai-commerce"]
+tags: ["Shopify Flow","Log output","Merchant AI"]
+image: "/images/editorial/shopify-flow-log-output-branch-labels.png"
+imageAlt: "In a mixed cart, the mug has the fragile tag and the towel does not. An at least one rule takes the pad branch. An all items rule would take the standard branch."
+---
+
+A warehouse wants extra padding if **any** item in a Shopify order has the product tag `fragile`. A mug on its own gets padding. A mug sold with a towel slips through. What should you write to the Shopify Flow run log to find the problem?
+
+Start with two fixed messages, `PACK_V1_PAD` and `PACK_V1_STANDARD`. Put one on each side of the condition. A single mixed cart can tell you more about the rule than a page of order details.
+
+![In a mixed cart, the mug has the fragile tag and the towel does not. An at least one rule takes the pad branch. An all items rule would take the standard branch.](/images/editorial/shopify-flow-log-output-branch-labels.png)
+
+*Original AdsX diagram of a hypothetical packing rule. The labels are examples you can choose yourself.*
+
+## Design the case that separates two similar rules
+
+A mug-only order passes both “at least one item is fragile” and “all items are fragile.” A towel-only order fails both. Checking just those two examples can make the wrong rule look right.
+
+Draw the outcomes before opening the editor. Assume each product below exists, the mug has the exact tag `fragile`, and the towel has no tags.
+
+| Cart | At least one matches | All items match | Packing team expects |
+| --- | --- | --- | --- |
+| Mug | Yes | Yes | Pad |
+| Towel | No | No | Standard |
+| Mug and towel | Yes | No | Pad |
+| Two towels | No | No | Standard |
+
+The third row is the useful one. If the output says standard, inspect the list operator and which product field the rule reads. A missing product tag or a different workflow version can produce the same symptom. The label narrows the search.
+
+## Put the label where the decision happens
+
+[Shopify Flow](https://help.shopify.com/en/manual/shopify-flow) is a free app for Basic, Grow, Advanced and Plus. This example uses a standard trigger, one condition and Shopify’s [Log output action](https://help.shopify.com/en/manual/shopify-flow/reference/actions/log-output). You can build it in the Flow editor without a separate server or an AI subscription.
+
+Start with an inactive practice workflow. Check [staff access](https://help.shopify.com/en/manual/shopify-flow/getting-started/staff-permissions) first. **View, create, and delete automations** gives access to Flow. For testing, the person also needs permission to view the data and apps the workflow uses. Turning on a workflow requires the relevant permissions for its operations. This example needs no connections or secrets.
+
+1. Use **Order created** as the trigger. Add a condition and follow Shopify’s [list condition example](https://help.shopify.com/en/manual/shopify-flow/reference/conditions) for product tags on order line items.
+2. Ask whether **at least one** line item has a product tag **equal to** `fragile`. Inspect both levels of the list. One order can contain several products, and one product can have several tags. An order tag is a different field.
+3. On the true branch, add **Log output** and type `PACK_V1_PAD` in **Output**. On the false branch, add another **Log output** with `PACK_V1_STANDARD`.
+4. Leave both messages as plain text. Skip the variable picker. Leave out names, email addresses, customer notes, order IDs and the raw tag list. If you change the rule later, change both labels to V2 so a reviewer can tell the versions apart.
+
+That’s the whole practice workflow. It won’t tell the warehouse to pack an order. If you adapt the labels for a working automation, the message before an action tells you which branch Flow reached. It can’t establish that a packing slip changed or that a person added padding.
+
+## Preview the path before looking for a log entry
+
+In the editor, choose **Test your workflow** on the trigger. Under **Add event**, choose **Create event** and select an appropriate example already in the store. Give it a short name such as “mixed cart.” Review the highlighted branch and open **Test results** on the relevant step. Repeat with a single-item case.
+
+Shopify’s [testing guide](https://help.shopify.com/en/manual/shopify-flow/manage/test-workflow) makes two distinctions that matter here.
+
+- A simulated event can use real store data. Use approved sample orders, and keep the test screen inside Shopify. If you don’t have a suitable test record, leave that row unverified.
+- Tests preview the logic without making live changes. They can stop at the first action that would change data, and they don’t appear in **Recent runs**. A missing recent run after a preview is expected.
+
+For an authorized active workflow, open **Run history**, select the run and look in **Run details** for the log step. Shopify’s [monitoring guide](https://help.shopify.com/en/manual/shopify-flow/manage/monitor) says completed runs are kept for 14 days. A fixed message limits what you add to the log. Other parts of the run can still show store data. Keep the entire run private.
+
+## Use AI to challenge the rule
+
+Paste only a made-up rule and expected labels into an approved assistant. This [branch review prompt](/resources/shopify-merchant-prompt-library#shopify-flow-log-output-branch-labels) is illustrative and hasn’t been run against a store.
+
+> Review a fictional packing rule. Add padding if any product has the exact tag fragile. Mug tags are ceramic and fragile. Towel has no tags. Box has fragile-kit only. For mug, towel, mug with towel, and box, return PACK_V1_PAD or PACK_V1_STANDARD and the reason. Identify which test distinguishes any product from every product and which detects a substring match. Suggest what to check in Flow if a mixed cart returns standard. List data to leave out of the log. Do not ask for real orders or run history.
+
+The box should take the standard branch. A substring search could send it for padding because `fragile-kit` contains `fragile`. If the mixed cart takes the right branch but the packing task is still missing, switch to the [run troubleshooting guide](/blog/shopify-sidekick-flow-run-debugging) and inspect the next action before retrying anything.

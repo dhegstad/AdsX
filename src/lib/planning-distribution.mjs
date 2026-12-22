@@ -31,6 +31,7 @@ export const planningHosts = {
   saasuji: "saasuji.com",
 };
 const guides = {
+  "order-id": ["planner", "shopify-order-number-start-1001-prefix"],
   market: ["planner", "shopify-pos-tap-to-pay-iphone-first-market"],
   cases: ["profit", "shopify-purchase-order-supplier-case-pack-units"],
   ventures: ["planner", "shopify-ventures-whop-investment-merchant-decisions"],
