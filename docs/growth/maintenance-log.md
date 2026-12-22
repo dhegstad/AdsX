@@ -645,3 +645,7 @@ The production build, 92 tests, content and attribution audits, 64 route checks 
 [Release #259](https://github.com/dhegstad/AdsX/pull/259) added seven articles, seven original illustrations and eight prompts. Verified HTTP 200, canonical URLs, article markup, matching media, source links, mobile layouts and prompt copying on production. The blog, sitemap and RSS feed list all seven articles.
 
 The [release record](publication-2026-12-21-shopify-shell.json) includes the IndexNow receipt for seven articles and the expanded prompt library (HTTP 200). Search indexing remains unconfirmed. Recheck Shopify Labs documentation before adding product claims.
+
+## December 22, 2026 · Shopify operations
+
+[Release #261](https://github.com/dhegstad/AdsX/pull/261) published three guides and three original illustrations. Added three related links and three optional prompts, bringing the free library to 157. Verified the article-to-planner path, newsletter sources, first valid result events, mobile layouts and production URLs. The [manifest](publication-2026-12-22-shopify-merchant-decisions.json) records the four-URL IndexNow receipt. Indexing remains unconfirmed.

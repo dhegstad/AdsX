@@ -490,6 +490,14 @@ The [December 21 release record](publication-2026-12-21-shopify-merchant-decisio
 
 The [Shell series](publication-2026-12-21-shopify-shell.json) covers the launch, a first order board, tool selection, product drops, scheduled inventory reports, workshop bookings and App Store implications. The [merchant prompt library](https://www.adsx.com/resources/shopify-merchant-prompt-library) now has 154 entries, including eight Shell prompts. Revisit the [Shell FAQ](https://shell.app/#faq) before expanding the series, especially for access and support changes.
 
+## December 22, 2026 · Order numbers, Flow and exchanges
+
+The [three published guides](publication-2026-12-22-shopify-merchant-decisions.json) cover the December 20 reserve. The [merchant prompt library](https://www.adsx.com/resources/shopify-merchant-prompt-library) now has 157 prompts. The order reference example points to a checkout rehearsal in the launch planner. Keep the existing trial and conversion pages stable.
+
 ## Next research queue
 
-Revisit the December 20 reserve on order numbering, privacy in Flow logs and the timing of exchange inventory reservations. Check the latest eligible referral and confirmed subscriber cohorts before selecting the next three topics. Recheck official requirements and the latest release manifests before drafting. Preserve the current trial and conversion pages during observation. Review the [platform calculator placements](directory-status.json) again on December 28 without resubmitting.
+1. [Does a second person packing Shopify orders require Grow?](https://help.shopify.com/en/manual/your-account/users/users-plan-requirements) Separate online fulfillment by an employee from a project collaborator or POS-only helper. Compare the plan cost for two people before launch.
+2. [Will a blank product CSV column erase data on an existing Shopify product?](https://help.shopify.com/en/manual/products/import-export/import-products) Use a three-column update with an AI preflight check for intentionally blank versus omitted fields. Focus on matched handles and variant dependencies, separate from first import or customer merging.
+3. [Can staff receive new Shopify order notifications for only two locations?](https://help.shopify.com/en/manual/fulfillment/setup/notifications/staff-notifications) Route web and point-of-sale alerts to the right staff with a coverage matrix. Separate from buyer confirmation emails and fulfillment routing.
+
+Recheck eligibility, release overlap and the latest referral and confirmed subscriber evidence before selecting topics. Follow the [planning distribution ledger](directory-status.json) on each scheduled date and check the separate platform calculator placements on December 28. Avoid repeat submissions.
