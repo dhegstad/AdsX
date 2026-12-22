@@ -1,0 +1,57 @@
+---
+title: "What Shopify Shell Means for the Shopify App Store"
+excerpt: "A restock alert app shows which features merchants might build in Shell, which services they may keep paying for and where app developers can compete."
+date: "2026-12-21"
+category: "Shopify Apps"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["ai-commerce","shopify-apps","development"]
+tags: ["Shopify Shell","Shopify App Store","App developers"]
+image: "/images/editorial/shopify-shell-app-store.png"
+imageAlt: "At $50 an hour, two hours of setup and 15 minutes of upkeep per billing period cost $250 over twelve periods, versus $228 for twelve $19 payments."
+---
+
+**The first thing Shopify Shell could take away from an app is the merchant’s daily visit. The subscription may survive.** A buyer might start the day in a custom Shell workspace, check demand for a sold-out jacket and make a purchasing decision without ever opening the restock app that collected the requests.
+
+That distinction matters to anyone building, buying or pricing Shopify apps. The first question for an app developer is what customers would still need if they stopped looking at the dashboard. A restock alert is a useful test because it looks like a button and a list.
+
+## Follow one jacket through a restock
+
+A shopper wants the navy jacket in medium. She signs up for a restock notice. A week later, the warehouse receives four navy jackets in small. Then two mediums come back in a return, and one of them fails inspection.
+
+A merchant can ask for a screen showing demand by size next to sellable stock. [Shopify’s Shell launch](https://www.shopify.com/news/introducing-shell) gives them a place to try building that screen against store data. But where did the request for a medium go? If a third-party app recorded it, the store’s product and order history alone won’t tell you who is waiting. The shopper hasn’t bought anything.
+
+| Part of the job | What a merchant could try in Shell | What still needs an owner |
+| --- | --- | --- |
+| Morning buying meeting | Rank sizes by unmet demand | Supply accurate, current waitlist records |
+| Product page | Draft the signup copy and sold-out state | Save the selected variant and contact preference |
+| Stock receipt | Flag newly sellable sizes for review | Exclude damaged returns and resolve duplicate events |
+| Customer notice | Draft the message | Decide who gets it, deliver it and handle failed sends |
+
+This is our assessment of how the work could split. It’s too early to measure how many merchants will cancel a subscription because of Shell. The [Shell FAQ](https://shell.app/#faq) also says Labs products don’t yet have Shopify Support coverage. If the next restock happens over the weekend, decide who will answer when the first alert goes to the wrong size.
+
+## Shopify is already giving apps a role inside Sidekick
+
+In October, Shopify [described how Sidekick uses Notify Me!](https://www.shopify.com/blog/sidekick-third-party-app-extensions) to find outstanding waitlist demand and prepare follow-up work for review. The app holds information Shopify couldn’t infer from past sales. The merchant can ask a question from elsewhere.
+
+This is a documented Sidekick example. Check separately whether your specific app and actions are available in Shell. A vendor saying it works with Sidekick is a good reason to ask for a demonstration using your actual workflow.
+
+For Shopify, the opportunity is to keep the buying meeting, the stock decision and the next sale on its platform, even as each merchant designs a different workspace. The same logic extends to [businesses selling appointments and classes](/blog/shopify-shell-services-workshop-bookings). A studio might choose Shopify checkout because it can also design a useful instructor roster. A scheduling provider could still win the calendar business.
+
+## What would it cost to replace a $19 app?
+
+Consider a separate example. On December 21, 2026, the [Amp Back in Stock & Preorder listing](https://apps.shopify.com/back-in-stock) showed a free tier with 10 notifications a month and a Starter tier with 500. Starter listed $19 USD a month, $49 for Shopify Plus stores, with SMS priced by destination. Check current terms and volume before using these figures.
+
+For a non-Plus merchant paying $19, twelve payments total **$228**. Assume the owner values an hour at $50 and spends two hours setting up a replacement. That leaves $128 for maintenance before the subscription would have been cheaper. Spread across twelve billing periods, that’s about **13 minutes per period**.
+
+![At $50 an hour, two hours of setup and 15 minutes of upkeep per billing period cost $250 over twelve periods, versus $228 for twelve $19 payments.](/images/editorial/shopify-shell-app-store.png)
+
+Those hours are hypothetical. They exclude delivery fees, migration work and mistakes. If the store needs the original app to send alerts anyway, replacing its dashboard saves **$0 in subscription fees**. The value would have to come from a better buying decision or less staff time. Use the [app break-even calculator](/tools/shopify-app-break-even-calculator) with your own costs.
+
+## What should app developers build next?
+
+Start with a question customers ask every Monday. For a restock app, try “Which variants have more people waiting than units we can ship?” Make the answer traceable to the requests, location and stock timestamp. Then let the buyer inspect the proposed recipient list before any messages go out.
+
+Shopify documents [Sidekick app extensions](https://shopify.dev/docs/apps/build/sidekick) for making app data and actions accessible to the assistant. [Flow extensions](https://shopify.dev/docs/apps/build/flow) give developers a way to expose triggers and actions for repeatable processes. A useful product experiment would measure how many merchants complete a correct restock notification through those routes. Dashboard visits alone could fall while successful sends rise.
+
+For merchants, try the new buying view alongside one real replenishment cycle. Compare the proposed audience with the provider’s records without sending a second batch of messages. Before canceling anything, [check which data and jobs would disappear](/blog/when-to-keep-shopify-app-vs-ai) and review [Shopify’s uninstall guidance](https://help.shopify.com/en/manual/apps/uninstalling-apps), especially for charges billed outside Shopify. The strongest reason to keep the app may be the work it does after you close the tab.

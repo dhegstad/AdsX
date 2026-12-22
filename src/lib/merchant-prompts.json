@@ -1727,5 +1727,101 @@
     "review": "Check each variant, pack size and cost with the supplier. Verify the line total independently before marking an order as ordered.",
     "guide": "/blog/shopify-purchase-order-supplier-case-pack-units",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "how-to-use-shopify-shell",
+    "title": "Sort engraving orders into a workshop board",
+    "category": "Shopify Shell",
+    "tool": "Sidekick in Shopify Shell",
+    "inputs": "Fictional order IDs and approval tags",
+    "prompt": "Draft a read-only engraving board using only these fictional open orders. A has engrave and proof-ok. B has engrave and art-needed. C has engrave, proof-ok and art-needed. D has proof-ok alone. Include only orders tagged engrave. With just proof-ok as a status, show Ready. With just art-needed, show Waiting. With both statuses or neither, show Review. Show each included ID once, its reason and group counts. Do not read or change store records, create orders, send messages or apply the draft. If a sample-only preview is unavailable, return a table in chat.",
+    "output": "A read-only board or table with reasons for each included order.",
+    "review": "C should appear once under Review. D has no engraving job. Check the same rules after changing one status.",
+    "guide": "/blog/how-to-use-shopify-shell",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shell-drop-demand",
+    "title": "Match waitlist requests to available colors",
+    "category": "Shopify Shell",
+    "tool": "Sidekick in Shopify Shell",
+    "inputs": "Available quantities, unique requests and a substitution policy",
+    "prompt": "Use only these sample figures. Indigo has 20 available totes and 32 unique requests. Clay has 28 available and 16 unique requests. Each person requested one color and substitutions are off. Draft a table for a launch board showing requests covered, unmet requests and leftover units by color and in total. Explain the difference between a request and a reservation. Do not access the store or contact anyone.",
+    "output": "Demand covered, unmet requests and leftovers by color.",
+    "review": "There should be 36 possible matches, even though both totals are 48.",
+    "guide": "/blog/shopify-shell-prompts-product-drop",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shell-drop-page",
+    "title": "Draft a limited release page",
+    "category": "Shopify Shell",
+    "tool": "Sidekick in Shopify Shell",
+    "inputs": "Price, material, color names, release time and the reminder terms",
+    "prompt": "Draft an unpublished storefront page for a fictional $68 canvas tote in Indigo and Clay. The release is Friday, January 15, 2027 at 10 a.m. Chicago time. Waitlist members get a reminder only. Write a headline, two sentences of body copy, a button label and sold-out text for each color. Omit delivery promises. Flag missing facts separately. Use only this brief and do not publish or connect a form.",
+    "output": "Unpublished launch copy and sold-out text.",
+    "review": "Remove any implied reservation or invented shipping date.",
+    "guide": "/blog/shopify-shell-prompts-product-drop",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shell-drop-timing",
+    "title": "Find conflicts in a product release schedule",
+    "category": "Shopify Shell",
+    "tool": "Sidekick in Shopify Shell",
+    "inputs": "Reminder time, publication time, store time zone and product status",
+    "prompt": "Review this fictional launch plan without opening or changing the store. Our Shopify store uses Chicago time. The reminder says January 15, 2027 at 10 a.m. The Online Store schedule says 10:30 a.m. The product will still be Draft at that time. Indigo and Clay are variants of one product. A teammate wants Clay to publish an hour later using the same product schedule. List each conflict and the decision needed before we send the reminder.",
+    "output": "A list of timing, status and variant issues.",
+    "review": "Verify the actual Online Store schedule and product status in admin.",
+    "guide": "/blog/shopify-shell-prompts-product-drop",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shell-drop-replies",
+    "title": "Prepare two sold-out replies for a helper",
+    "category": "Shopify Shell",
+    "tool": "Sidekick in Shopify Shell",
+    "inputs": "Waitlist terms and sample questions about a paid order",
+    "prompt": "Write two draft replies for a fictional tote drop. A shopper asks whether a reminder reserved Indigo. Another asks to switch a paid Indigo order to Clay. Reminders hold no stock. We have no approved exchange policy in this brief. Keep each answer under 45 words and add one private check for the helper. Do not look up orders, send replies or promise a swap.",
+    "output": "Two short responses with private checks for staff.",
+    "review": "Keep private checks out of the customer reply. Verify any order change before promising it.",
+    "guide": "/blog/shopify-shell-prompts-product-drop",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shell-drop-results",
+    "title": "Review first-hour sales by color",
+    "category": "Shopify Shell",
+    "tool": "Sidekick in Shopify Shell",
+    "inputs": "Opening units, units sold, elapsed time and waitlist counts",
+    "prompt": "Using only this fictional first hour, draft a production note. Indigo started with 20 and sold 20 in nine minutes. Clay started with 28 and sold 12 in an hour. The earlier waitlist had 32 Indigo and 16 Clay requests. We cannot link buyers to requests. Calculate sell-through by color and overall, state what demand remains unknown and suggest one question for the maker before a second batch. Do not change inventory or place an order.",
+    "output": "Sell-through by color and a production question.",
+    "review": "The combined result should be about 67%. Avoid inferring which buyers joined the list.",
+    "guide": "/blog/shopify-shell-prompts-product-drop",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-shell-scheduled-inventory-report",
+    "title": "Check a morning inventory routine at one location",
+    "category": "Shopify Shell",
+    "tool": "Sidekick in Shopify Shell",
+    "inputs": "Variant, location, Available quantity and alert threshold",
+    "prompt": "Draft an opening report using these five sample rows only. Available quantities are Blue cup at North 2, Blue cup at South 18, White cup at North 3, Tea tin at North 0 and Glass lid at North unknown. At North only, list variants below 3 under Check shelf. Put missing quantities under Check data. Show how many rows you considered for North, how many you excluded and why. Do not access live records, schedule anything, send alerts, change stock or create purchase orders.",
+    "output": "Two shelf checks and one missing quantity for North.",
+    "review": "Exclude South, leave zero distinct from unknown and check a variant exactly at the threshold.",
+    "guide": "/blog/shopify-shell-scheduled-inventory-report",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-shell-services-workshop-bookings",
+    "title": "Draft a workshop page and instructor roster",
+    "category": "Shopify Shell",
+    "tool": "Sidekick in Shopify Shell",
+    "inputs": "Class location, seat price, capacity and confirmed group sizes",
+    "prompt": "Draft an unpublished page and an internal instructor roster for a fictional Austin pottery class. Saturday has eight wheels at $65 per seat. Confirmed bookings A, B and C cover two, three and two seats respectively. Show seats taken, places left and class value before fees. Explain how a two-person request should be handled when only one seat remains. Identify which live calendar data you would need. Do not connect a calendar, accept payment, publish or change bookings.",
+    "output": "A draft offer, a roster and the information a calendar must supply.",
+    "review": "Count seven attendees and one opening. Test simultaneous bookings before offering seats.",
+    "guide": "/blog/shopify-shell-services-workshop-bookings",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]

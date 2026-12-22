@@ -16,7 +16,7 @@ const primarySourceHosts = new Set([
   'www.trade.gov', 'judge.me', 'www.photoroom.com', 'www.privy.com', 'www.w3.org', 'flaircommerce.com', 'help.webflow.com', 'help.volusion.com', 'support.3dcart.com',
   'help.etsy.com', 'www.ebay.com', 'sell.amazon.com',
   'devdocs.prestashop-project.org', 'docs.prestashop-project.org', 'docs.opencart.com', 'developer.shopware.com', 'docs.shopware.com',
-  'docs.bigcommerce.com', 'experienceleague.adobe.com', 'support.wix.com', 'www.godaddy.com', 'support.apple.com', 'help.shopify.com', 'shopify.dev', 'www.shopify.com', 'apps.shopify.com',
+  'docs.bigcommerce.com', 'experienceleague.adobe.com', 'support.wix.com', 'www.godaddy.com', 'support.apple.com', 'help.shopify.com', 'shopify.dev', 'www.shopify.com', 'apps.shopify.com', 'shell.app',
   'gumroad.com', 'woocommerce.com', 'www.bigcommerce.com', 'www.bigcartel.com',
   'www.wix.com', 'squareup.com', 'business.adobe.com', 'developers.google.com',
   'support.google.com', 'www.ecwid.com', 'support.ecwid.com', 'www.etsy.com', 'operationhope.org', 'www.patreon.com', 'support.patreon.com',
