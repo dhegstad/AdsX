@@ -1,0 +1,67 @@
+---
+title: "Send Shopify New Order Emails to Staff at Two POS Locations"
+excerpt: "Set up one store lead for two registers at different locations. Keep web orders in a separate inbox and check for gaps or duplicate alerts before the next shift."
+date: "2026-12-23"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store"]
+tags: ["Shopify POS","Staff notifications","Order management"]
+image: "/images/editorial/shopify-staff-new-order-notifications-pos-locations.png"
+imageAlt: "The floor lead gets North and South POS orders through two rules. The web desk gets website orders. A separate East location goes to the East lead."
+---
+
+A floor lead covers the North and South shops. The East shop has its own manager, and an office team handles website orders. How do you keep the first lead’s inbox down to just the two shops?
+
+**Create two New order staff notifications for the lead, one for North and one for South.** With the POS sales channel installed, Shopify lets you choose a particular POS location, the web or All. Choosing All also brings in orders the lead doesn’t cover.
+
+The key question is where the sale happened. A website order that ships from North can still belong in the web team’s inbox.
+
+![The floor lead gets North and South POS orders through two rules. The web desk gets website orders. A separate East location goes to the East lead.](/images/editorial/shopify-staff-new-order-notifications-pos-locations.png)
+
+*Original AdsX illustration of one retailer’s proposed email coverage. Each arrow represents a separate source assignment.*
+
+## Draw the coverage you actually want
+
+Start with inboxes that somebody checks during the shift. In this example, the same person watches the floor inbox at both shops. Each shop has two registers, but the lead wants to hear about sales from either register at a given location.
+
+| Sale | Floor lead | East lead | Web desk |
+| --- | --- | --- | --- |
+| North POS | Yes | No | No |
+| South POS | Yes | No | No |
+| East POS | No | Yes | No |
+| Web, shipped from North | No | No | Yes |
+
+The last row is the easy one to get wrong. Shopify’s [order routing rules](https://help.shopify.com/en/manual/fulfillment/setup/order-routing/understanding-order-routing) determine which locations get priority for fulfillment. Changing those rules to address an email problem can change where work is assigned. If the warehouse needs a queue of shipments, start with [how Shopify selects a fulfillment location](/blog/shopify-order-routing-location-checklist) and check the assigned work directly.
+
+Write down who covers urgent issues before narrowing any alerts. By default the store owner receives new order notifications for all orders. An owner who also belongs to the floor inbox could see the same sale through two routes.
+
+## Set up one location at a time
+
+Use an account with **Orders** and **Manage settings** permissions. Follow Shopify’s [staff notification instructions](https://help.shopify.com/en/manual/fulfillment/setup/notifications/staff-notifications) in the admin.
+
+1. Open **Settings → Notifications → Staff notifications**. In Recipients, take stock of existing entries for the floor lead and any shared mailbox they read.
+2. Choose **Add recipient**. Select the staff member or enter an approved email address. Check who can access a shared inbox before sending order details there.
+3. Choose the North POS location and add the recipient. If the source selector is missing, confirm that the POS sales channel is installed and that you have access to the settings.
+4. Open the entry’s menu and choose **Edit recipient**. Select **New order**, review the other notification types and save. A weekly store summary has a different purpose and can include figures beyond the employee’s locations.
+5. Repeat for South as a separate entry. Check East and web against the last two rows of the table. If the web desk already has a suitable rule, leave it alone.
+
+Look again for an old All entry for the floor inbox. Before turning it off, confirm who will receive East and web alerts and whether the same entry carries other needed messages. If it does, edit the notification types carefully. You can temporarily turn a recipient off and back on without deleting it.
+
+## Check delivery, then check the source
+
+Use **Send test** from the recipient menu for an email address. Shopify uses fictional order and customer details. That lets the lead check inbox delivery and mail filters. It leaves a second question open. Will a sale at each counter reach the right people?
+
+During the next supervised shift, compare the first authorized sale from each source with the table. A simple log needs just the source, time, expected role, observed count and reviewer. Leave customer details in Shopify. A quiet location stays marked “waiting for a sale” until you have evidence.
+
+- **North arrives twice.** Check whether the lead belongs to a forwarding group as well as receiving a direct notification. Look for an All entry alongside North.
+- **Only North arrives.** Confirm that the second entry names South and has New order selected. Check whether the sale actually came through South POS.
+- **The website buyer didn’t get a receipt.** Check [the customer order email](/blog/shopify-order-notification-launch-test) separately. Changing the staff recipient list won’t repair the buyer’s message.
+
+## Check a proposed change without sharing orders
+
+Use this [staff alert review prompt](/resources/shopify-merchant-prompt-library#shopify-staff-new-order-notifications-pos-locations) to spot overlaps in an invented roster. The prompt is untested. A person with access to the inboxes still needs to check delivery.
+
+> A retailer wants North and South POS alerts at Floor, East POS alerts at East, and web orders at Desk. The proposed New order entries are Floor for All, Floor for North, East for East and Desk for web. Expand All over these four sources. Show expected and proposed routes for each inbox, flag extra coverage and possible duplicates, and propose the smallest change that preserves coverage. Don’t assume email delivery, forwarding or deduplication. Don’t change any settings.
+
+For this roster, removing the broad rule alone would leave South uncovered. Set up South first, review the old entry, then repeat the four checks after the change.

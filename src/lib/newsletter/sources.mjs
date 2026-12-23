@@ -64,6 +64,10 @@ export const articleNewsletterSources = {
   'shopify-flow-log-output-branch-labels': 'ai',
   'shopify-exchange-when-inventory-reserved': 'support',
 
+  'shopify-basic-second-staff-account-packing-orders': 'launch',
+  'shopify-product-csv-weight-grams-ai': 'ai',
+  'shopify-staff-new-order-notifications-pos-locations': 'support',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

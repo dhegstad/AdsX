@@ -1,0 +1,68 @@
+---
+title: "Shopify CSV Product Weights in Grams, Even When You Sell in Pounds"
+excerpt: "Convert supplier weights to whole grams, separate display units from import values and use an AI review to flag a case weight before it reaches Shopify."
+date: "2026-12-23"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store","ai-commerce"]
+tags: ["Shopify CSV","Product weights","Merchant AI"]
+image: "/images/editorial/shopify-product-csv-weight-grams-ai.png"
+imageAlt: "A 4 lb single item converts to 1814 grams. The CSV display field can stay lb. A 4 lb case of six needs a measured single unit before import."
+---
+
+A supplier lists a lamp at 4 lb. You want Shopify to display pounds. What goes in the product CSV?
+
+**Enter 1814 in `Weight value (grams)` and `lb` in `Weight unit for display`.** Shopify’s [product CSV field reference](https://help.shopify.com/en/manual/products/import-export/using-csv) uses this four-pound example. Entering 4 in the first column describes four grams, even with pounds selected for display.
+
+There’s a question to settle before doing the arithmetic. Does the supplier mean one lamp or the carton?
+
+![A 4 lb single item converts to 1814 grams. The CSV display field can stay lb. A 4 lb case of six needs a measured single unit before import.](/images/editorial/shopify-product-csv-weight-grams-ai.png)
+
+*Original AdsX illustration of two fictional supplier rows with the same number on the scale.*
+
+## Decide what a customer gets at quantity one
+
+Imagine a lighting store selling a desk lamp, a replacement shade and a twin pack of bulbs. The warehouse buys all three by the case. The shopper gets a different unit for each product.
+
+| Supplier note | What the store sells | Decision for the CSV |
+| --- | --- | --- |
+| Lamp, 4 lb each | One lamp | Use 1814 grams after checking the variant. |
+| Shade, carton of six, 4 lb gross | One shade | Hold. The carton includes packing material. Weigh one shade. |
+| Bulbs, 0.36 kg per twin pack | One twin pack | Use 360 grams. Don’t divide by two. |
+| Brass lamp, 4.5 | One brass lamp | Hold. Ask for the unit before converting. |
+
+A proposed value of 302 grams for the shade looks plausible. Four pounds divided by six works out to roughly that number of grams. But the cardboard and separators are part of the gross weight. A mathematically tidy result can still be the wrong weight for every order.
+
+Keep shipping materials separate. If an outer box is already accounted for in your shipping setup, adding its weight to every variant can count that box several times in a basket. Use the [package weight and checkout guide](/blog/shopify-package-weight-checkout-rates) to test what happens when someone buys two units.
+
+## Convert in a working sheet
+
+Start with a [fresh product export](https://help.shopify.com/en/manual/products/import-export/export-products). Keep the original untouched. Shopify warns that sorting the file can separate variant and image rows. Do the math in a separate worksheet and match by handle and the complete set of variant options.
+
+Give the working sheet four columns for the supplier amount, unit, basis and proposed grams. Keep the supplier’s original note alongside them. In this example the basis must be a verified sellable unit before the row gets a number.
+
+1. Multiply kilograms by 1,000. For pounds, multiply by 453.59237. Leave grams as they are.
+2. Round the final result to the nearest whole gram. Four pounds gives 1814.36948, which rounds to 1814. Keep the original precision until the last step.
+3. Stop on a missing unit, a case weight, conflicting records or an unexpected zero. A blank weight can default to zero. Keep unresolved products out of the upload until you have a measurement.
+4. Use digits only in the weight value field. The separate display choices are `g`, `kg`, `lb` and `oz`.
+
+For a cross-check, convert 1814 grams back to pounds. You should get just under four. If the proposed import says 4 grams, it fails this check by a factor of more than 450.
+
+## Use AI to find ambiguity in supplier notes
+
+A formula can convert a number reliably. An assistant can help spot phrases such as “master case” and “gross” that should keep a number out of the formula. Give it a small set of fictional or approved notes, with supplier names, purchasing terms and private files removed.
+
+This [CSV weight review prompt](/resources/shopify-merchant-prompt-library#shopify-product-csv-weight-grams-ai) is illustrative and untested. It asks for a review list only.
+
+> Read four fictional rows. A sells one lamp, 4 lb each, proposed 1814 grams. B sells one shade, six per carton at 4 lb gross, proposed 302 grams. C sells a twin pack, 0.36 kg per twin pack, proposed 180 grams. D sells a lamp marked 4.5 with no unit. For each row, quote the evidence for the selling unit, classify as check, mismatch or hold, and show whole grams only when supported. State the measurement needed for every hold. Never infer a unit or edit a file.
+
+Your answer key should flag B and D for clarification. C is a mismatch because 180 describes half the pack. Verify A on a scale before accepting the change.
+
+## Protect the variants during the update
+
+Shopify’s [store permissions](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) separate product export from Create and edit, which includes importing. Arrange for someone with the appropriate access to handle each step.
+
+Keep the URL handle and title. Weight depends on variant data, so preserve `Option1 name`, `Option1 value` and the other option pairs that distinguish your variants. Dropping required option details can replace existing variants with a default one. Use the [change review checklist](/blog/shopify-ai-product-csv-change-review) to check everything outside the approved weights.
+
+Try one complete, low-risk product first. Follow [Shopify’s import instructions](https://help.shopify.com/en/manual/products/import-export/import-products) and confirm the matching handle before enabling overwrite. Imports can’t be canceled once started. Export that product again, compare every option and weight, and check a shipping quote for one unit and two. Stop the batch if the variant count changes or the quoted weight is unexpected.
