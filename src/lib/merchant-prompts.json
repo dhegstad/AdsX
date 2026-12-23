@@ -1859,5 +1859,41 @@
     "review": "Verify the replacement variant, order balance and fulfillment status in Shopify. Send only after approval.",
     "guide": "/blog/shopify-exchange-when-inventory-reserved",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-basic-second-staff-account-packing-orders",
+    "title": "Price a second person’s Shopify access",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Anonymous shift duties, plan quotes on the same billing term, number of handoffs and owner time per handoff",
+    "prompt": "Compare an owner-only admin at $39 a month with separate staff access at $105. The packer wraps orders, checks shipments and escalates damaged items. Of 40 handoffs, eight still need approval. Each avoided handoff saves five owner minutes valued at $24 per hour. Separate physical tasks from admin actions, calculate the break-even minutes and flag permissions to verify. Do not assume the packer may issue refunds or that saved minutes reduce payroll.",
+    "output": "A duty-by-duty access check and the value of the owner time each option could save.",
+    "review": "Verify the user limits, roles and rates in your store. Rehearse the exception before assigning access.",
+    "guide": "/blog/shopify-basic-second-staff-account-packing-orders",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-product-csv-weight-grams-ai",
+    "title": "Flag a case weight in a Shopify CSV",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional variant references, supplier weight, unit of measure, packing basis and proposed whole grams",
+    "prompt": "Read four fictional rows. A sells one lamp, 4 lb each, proposed 1814 grams. B sells one shade, six per carton at 4 lb gross, proposed 302 grams. C sells a twin pack, 0.36 kg per twin pack, proposed 180 grams. D sells a lamp marked 4.5 with no unit. For each row, quote the evidence for the selling unit, classify as check, mismatch or hold, and show whole grams only when supported. State the measurement needed for every hold. Never infer a unit or edit a file.",
+    "output": "One row per variant with conversion, review status and the next measurement needed.",
+    "review": "Check the conversion independently, weigh the sellable unit and compare all options with a fresh Shopify export.",
+    "guide": "/blog/shopify-product-csv-weight-grams-ai",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-staff-new-order-notifications-pos-locations",
+    "title": "Check staff order alerts for gaps and overlaps",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional store locations, approved inbox roles, web coverage and existing new order rules",
+    "prompt": "A retailer wants North and South POS alerts at Floor, East POS alerts at East, and web orders at Desk. The proposed New order entries are Floor for All, Floor for North, East for East and Desk for web. Expand All over these four sources. Show expected and proposed routes for each inbox, flag extra coverage and possible duplicates, and propose the smallest change that preserves coverage. Don’t assume email delivery, forwarding or deduplication. Don’t change any settings.",
+    "output": "A source-by-recipient grid with missing, extra and overlapping routes, plus checks for the next shift.",
+    "review": "Verify recipient permissions, email aliases and actual delivery separately for each sales source. Keep customer details out.",
+    "guide": "/blog/shopify-staff-new-order-notifications-pos-locations",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]

@@ -4,6 +4,8 @@ The [profit calculator](https://www.adsx.com/tools/shopify-first-year-profit-cal
 
 ## Placement and reporting
 
+The [second staff account guide](https://www.adsx.com/blog/shopify-basic-second-staff-account-packing-orders) links to the first-year profit calculator as `profit-staff`. Preserve the guide as the article source when evaluating the calculator handoff.
+
 The [order number guide](https://www.adsx.com/blog/shopify-order-number-start-1001-prefix) uses the launch planner for a checkout rehearsal. Its placement is `planner-order-id`. Count a referred trial once even when both the planner and the original guide appear in the report.
 
 The market checkout guide links to the planner as `planner-market`. The supplier case guide links to the profit calculator as `profit-cases`. For arrivals without a recognized placement, report `planning-unknown/{tool}-untagged` separately from `planning-unknown/{tool}-unmatched`. The latter has a source parameter that did not resolve. Neither identifies a referrer. Exclude both groups from placement credit. Keep handoffs with `plan_ref` out of arrival counts.
