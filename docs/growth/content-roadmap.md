@@ -494,10 +494,14 @@ The [Shell series](publication-2026-12-21-shopify-shell.json) covers the launch,
 
 The [three published guides](publication-2026-12-22-shopify-merchant-decisions.json) cover the December 20 reserve. The [merchant prompt library](https://www.adsx.com/resources/shopify-merchant-prompt-library) now has 157 prompts. The order reference example points to a checkout rehearsal in the launch planner. Keep the existing trial and conversion pages stable.
 
+## December 23, 2026 · Shopify staff, product weights and order alerts
+
+The [release](publication-2026-12-23-shopify-merchant-decisions.json) adds a staffing cost decision, a review of supplier weights and two-location POS notifications. The [CSV change guide](https://www.adsx.com/blog/shopify-ai-product-csv-change-review) already covers blank versus omitted fields. The [ungated library](https://www.adsx.com/resources/shopify-merchant-prompt-library) now has 160 prompts.
+
 ## Next research queue
 
-1. [Does a second person packing Shopify orders require Grow?](https://help.shopify.com/en/manual/your-account/users/users-plan-requirements) Separate online fulfillment by an employee from a project collaborator or POS-only helper. Compare the plan cost for two people before launch.
-2. [Will a blank product CSV column erase data on an existing Shopify product?](https://help.shopify.com/en/manual/products/import-export/import-products) Use a three-column update with an AI preflight check for intentionally blank versus omitted fields. Focus on matched handles and variant dependencies, separate from first import or customer merging.
-3. [Can staff receive new Shopify order notifications for only two locations?](https://help.shopify.com/en/manual/fulfillment/setup/notifications/staff-notifications) Route web and point-of-sale alerts to the right staff with a coverage matrix. Separate from buyer confirmation emails and fulfillment routing.
+1. [Can you change your Shopify store name after signing up?](https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-business-settings/) Separate the display name, account identifier and custom domain with a first-store naming checklist. Keep statement descriptors and email authentication in their existing guides.
+2. [How should a Shopify store record units given away as samples?](https://help.shopify.com/en/manual/inventory-and-locations/adjusting-inventory/adjusting-inventory-quantities) Ask AI to reconcile anonymous event notes against units returned and sold. Separate confirmed giveaways from unexplained shortages before choosing an inventory adjustment reason.
+3. [How can a shopper retrieve a digital receipt after a Shopify POS sale?](https://help.shopify.com/en/manual/sell-in-person/shopify-pos/receipt-management/managing-receipts) Trace a missing digital receipt through a Shop match and email or text delivery. Distinguish the POS request from an online buyer confirmation or a staff alert.
 
-Recheck eligibility, release overlap and the latest referral and confirmed subscriber evidence before selecting topics. Follow the [planning distribution ledger](directory-status.json) on each scheduled date and check the separate platform calculator placements on December 28. Avoid repeat submissions.
+Recheck official support, release overlap and referral and confirmed subscriber evidence before choosing topics. Review the [planning placement ledger](directory-status.json) on each scheduled date and check the separate platform calculator campaign on December 28. Avoid repeat submissions.
