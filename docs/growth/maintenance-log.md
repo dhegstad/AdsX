@@ -649,3 +649,7 @@ The [release record](publication-2026-12-21-shopify-shell.json) includes the Ind
 ## December 22, 2026 · Shopify operations
 
 [Release #261](https://github.com/dhegstad/AdsX/pull/261) published three guides and three original illustrations. Added three related links and three optional prompts, bringing the free library to 157. Verified the article-to-planner path, newsletter sources, first valid result events, mobile layouts and production URLs. The [manifest](publication-2026-12-22-shopify-merchant-decisions.json) records the four-URL IndexNow receipt. Indexing remains unconfirmed.
+
+## December 23, 2026 · Shopify staff access, CSV weights and POS notifications
+
+[Release #263](https://github.com/dhegstad/AdsX/pull/263) added three new guides, three original diagrams, three incoming links and three prompts. Verified live mobile layouts, prompt copying, consent and article sources, sponsored links and calculator attribution. Checked comparison calculator rates, voluntary sharing and the embedded example. The [manifest](publication-2026-12-23-shopify-merchant-decisions.json) records the IndexNow receipt for four URLs. Search indexing remains unconfirmed.
