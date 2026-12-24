@@ -18,6 +18,7 @@ export const articleNewsletterSources = {
   'whop-vs-stripe-payment-links': 'platforms',
 
   'shopify-free-trial-what-to-setup-2026': 'launch',
+  'start-health-wellness-store-shopify': 'launch',
   'shopify-share-unpublished-theme-preview': 'preview',
   'shopify-draft-order-invoice-discount-codes': 'quotes',
   'shopify-gift-card-email-not-received': 'support',
