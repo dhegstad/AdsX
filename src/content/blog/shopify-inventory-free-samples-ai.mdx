@@ -1,0 +1,64 @@
+---
+title: "How to Record Free Samples in Shopify Inventory"
+excerpt: "Reconcile sales, sample giveaways and a missing unit after a market. Use an AI checklist to spot double counting before saving a Shopify adjustment."
+date: "2026-12-24"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store","ai-commerce"]
+tags: ["Shopify inventory","Free samples","Merchant AI"]
+image: "/images/editorial/shopify-inventory-free-samples-ai.png"
+imageAlt: "Of 48 bars at a market, 18 sold and 12 were given away. Eighteen should remain. Seventeen were counted, leaving one bar to investigate."
+---
+
+You took 48 sample-size soap bars to a market. Shopify recorded 18 sales. Your tally sheet says you gave away 12 bars, and 17 came home. What should you enter in Shopify?
+
+**Record the 12 documented giveaways with the reason Promotion or donation, provided they haven’t already reduced inventory.** Investigate the remaining bar separately. Adjusting all 13 as samples would make the shelf count agree while leaving a false record of what the promotion cost.
+
+![Of 48 bars at a market, 18 sold and 12 were given away. Eighteen should remain. Seventeen were counted, leaving one bar to investigate.](/images/editorial/shopify-inventory-free-samples-ai.png)
+
+*Original AdsX illustration of a fictional market shift with one tracked variant at one location.*
+
+## Rebuild the shift before opening the quantity field
+
+Use the same unit everywhere. Here a bar is one sellable item. One box of twelve is twelve bars. If your team slices one full-size bar into 20 samples, work out how much of the tracked product you used. Twenty handouts don’t necessarily remove 20 products.
+
+Start by closing out the market shift. Let any offline sales sync, check that all devices have caught up and separate the market stock from anything that stayed at the shop. In this example there are no transfers, returns, held units, open commitments or other sales.
+
+| Evidence | Quantity | Meaning |
+| --- | --- | --- |
+| Opening count | 48 | Bars at the stall before the first sale |
+| Fulfilled sales already recorded | 18 | Shopify should have 30 left before the giveaways |
+| Sample tally | 12 | Expected stock falls from 30 to 18 |
+| Physical count | 17 | One bar still needs an explanation |
+
+Open the [inventory adjustment history](https://help.shopify.com/en/manual/inventory-and-locations/adjusting-inventory/adjustment-history) for the exact variant. Look for the location, time, actor and quantity change. Shopify keeps 180 days in the product or variant history and shows tracked variants individually. Check the sale records as well. A separate event app or a zero-dollar order may have accounted for some of the samples.
+
+For example, suppose a coworker recorded five of those twelve samples earlier. The system now shows 25. Subtract only the **seven** remaining giveaways to get to 18. Entering all twelve again would drive the system down to 13. A count of 17 would then look like four extra bars.
+
+## Use AI to challenge the adjustment
+
+An assistant is useful when the closing notes mix transactions, samples and counts. It can make the assumptions visible before anyone changes stock. Keep customer records, order numbers and private staff details out of the worksheet.
+
+Try this [sample reconciliation prompt](/resources/shopify-merchant-prompt-library#shopify-inventory-free-samples-ai). It’s illustrative and hasn’t been execution-tested.
+
+> One market location started with 48 bars of a single tracked variant. Eighteen fulfilled sales reduced stock. A signed tally lists 12 free bars, including five already removed in Shopify. The system shows 25 before closing and a recount finds 17. Reconcile opening units, recorded movements, outstanding giveaways and the remaining unexplained difference. Show each equation. Repeat with the five earlier removals marked unverified and say what evidence is missing. Do not invent a loss reason or update inventory.
+
+Check the reply against two independent calculations. Physical stock expected from the shift is 48 minus 18 minus 12, or 18. Expected stock from the current system is 25 minus seven, also 18. If the earlier five can’t be verified, the difference between 30 and 25 is a clue. You still need the original movement before deciding which bars it covered.
+
+## Record only what you can explain
+
+Ask someone with the [Manage inventory permission](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) to handle the change. Follow Shopify’s [quantity adjustment instructions](https://help.shopify.com/en/manual/inventory-and-locations/adjusting-inventory/adjusting-inventory-quantities). For the second example, the operator should see 25 available bars at the market location before starting.
+
+1. Open **Products → Inventory**. Select the correct location and variant, then open the quantity in **Available**.
+2. Change **Set to** to **Adjust by**. Enter seven as the quantity to remove. Select the market location as the origin and **Inventory removal** as the destination.
+3. Choose **Add reason → Promotion or donation**. Use the check mark to stage the adjustment. Confirm the preview takes the count from 25 to 18.
+4. Review any other pending changes and select **Save**. Reopen the history. With Adjust by, the activity can describe the movement even when you selected a reason. Match the time and quantity to your shift note.
+
+**Set to** would replace the count. Setting it to seven would leave seven units. If the preview shows that result, stop before saving.
+
+## Resolve the last bar
+
+Check the display tray, unopened bags and the other register. Have someone else [count the variant again](/blog/shopify-abc-cycle-count-ai). If 17 is the confirmed physical quantity and no movement is outstanding, follow your store’s approval process for a count discrepancy. Shopify provides a **Count** reason for that situation. If a later sync moves the number again, [trace the inventory changes](/blog/shopify-inventory-adjustment-keeps-reverting) before making another correction.
+
+At an illustrative $1.40 per bar, the promotion used $16.80 in product. Keep the separate $1.40 discrepancy visible. Next time you budget for the market, you’ll know what the sampling table actually used.

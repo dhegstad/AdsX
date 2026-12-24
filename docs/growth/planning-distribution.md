@@ -2,7 +2,13 @@
 
 The [profit calculator](https://www.adsx.com/tools/shopify-first-year-profit-calculator) and [launch planner](https://www.adsx.com/tools/shopify-launch-planner) stay free. The [placement registry](../../src/lib/planning-distribution.mjs) defines possible sources. Only the [directory ledger](directory-status.json) records submissions and verified listings. Record review receipts, public listing URLs, outbound link attributes, retained parameters and verification dates separately. Avoid repeat submissions and exclude reviewer visits where identifiable.
 
+## December 24 directory review
+
+The Tool Directory published both the [profit calculator](https://thetooldirectory.com/tools/adsx-shopify-first-year-profit-calculator/) and the [launch planner](https://thetooldirectory.com/tools/adsx-shopify-launch-planner/). Both public pages were first verified on December 24. Their outbound links retain the three submitted campaign tags and use `noopener external nofollow`. The publication time is unknown. Exclude earlier review activity from any claim of public exposure. Stop scheduled checks for these two entries.
+
 ## Placement and reporting
+
+The [store name guide](https://www.adsx.com/blog/shopify-change-store-name-after-signup) links to the launch planner as `planner-name`. Keep the first article and the final Shopify link in the same referral record.
 
 The [second staff account guide](https://www.adsx.com/blog/shopify-basic-second-staff-account-packing-orders) links to the first-year profit calculator as `profit-staff`. Preserve the guide as the article source when evaluating the calculator handoff.
 

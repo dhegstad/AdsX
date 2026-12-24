@@ -31,6 +31,7 @@ export const planningHosts = {
   saasuji: "saasuji.com",
 };
 const guides = {
+  name: ["planner", "shopify-change-store-name-after-signup"],
   staff: ["profit", "shopify-basic-second-staff-account-packing-orders"],
   "order-id": ["planner", "shopify-order-number-start-1001-prefix"],
   market: ["planner", "shopify-pos-tap-to-pay-iphone-first-market"],

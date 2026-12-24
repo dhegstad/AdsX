@@ -68,6 +68,10 @@ export const articleNewsletterSources = {
   'shopify-product-csv-weight-grams-ai': 'ai',
   'shopify-staff-new-order-notifications-pos-locations': 'support',
 
+  'shopify-change-store-name-after-signup': 'launch',
+  'shopify-inventory-free-samples-ai': 'ai',
+  'shopify-pos-digital-receipt-missing': 'support',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

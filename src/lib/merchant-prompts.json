@@ -1895,5 +1895,41 @@
     "review": "Verify recipient permissions, email aliases and actual delivery separately for each sales source. Keep customer details out.",
     "guide": "/blog/shopify-staff-new-order-notifications-pos-locations",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-change-store-name-after-signup",
+    "title": "Plan a Shopify name change before launch",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "A fictional working name, chosen name, public address and the screens that still show the old name",
+    "prompt": "A fictional shop changed its display name from Studio Sample to Alder Studio. The header logo still says Studio Sample. The address bar shows alder.example, the intended public domain. An integration asks for the original store ID. Make a checklist with the observed text, the setting or asset to inspect, changes to avoid and a verification step. Keep the store ID private. Don’t change settings or assume a domain change is needed.",
+    "output": "A checklist for the display name, customer address and account records, with one verification step for each.",
+    "review": "Check Settings in your own store before changing a domain. Keep the permanent identifier and all real account details private.",
+    "guide": "/blog/shopify-change-store-name-after-signup",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-inventory-free-samples-ai",
+    "title": "Reconcile free samples after a market",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Anonymous starting count, recorded sales, giveaways already entered, sample tally and final physical count for one variant and location",
+    "prompt": "One market location started with 48 bars of a single tracked variant. Eighteen fulfilled sales reduced stock. A signed tally lists 12 free bars, including five already removed in Shopify. The system shows 25 before closing and a recount finds 17. Reconcile opening units, recorded movements, outstanding giveaways and the remaining unexplained difference. Show each equation. Repeat with the five earlier removals marked unverified and say what evidence is missing. Do not invent a loss reason or update inventory.",
+    "output": "Expected stock, uncovered sample quantity, unresolved variance and the evidence to review before changing inventory.",
+    "review": "Check Shopify history and recount the stock. Never use a shortage as proof of a giveaway or let the assistant save an adjustment.",
+    "guide": "/blog/shopify-inventory-free-samples-ai",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-pos-digital-receipt-missing",
+    "title": "Trace a missing POS receipt without customer data",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional order origin, register location, delivery channel, staff permissions and timeline event type",
+    "prompt": "Case A has a text linking to order status after a Saturday POS sale. Case B paid in POS for a directly imported order and got a text receipt error. The Monday clerk can manage only main-store orders. Write a lookup sequence and a short customer reply for each case. Separate finding an existing receipt from resending a confirmation. Identify where manager help is needed. Never ask for card details, claim delivery or send a message.",
+    "output": "A lookup sequence, the reason a channel might fail and a short reply that leaves delivery unconfirmed.",
+    "review": "Verify the order, recipient and available action in Shopify. Never put a receipt link, payment details or a real customer address into the prompt.",
+    "guide": "/blog/shopify-pos-digital-receipt-missing",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]
