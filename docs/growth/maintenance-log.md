@@ -659,3 +659,9 @@ The [release record](publication-2026-12-21-shopify-shell.json) includes the Ind
 [Release #265](https://github.com/dhegstad/AdsX/pull/265) published three guides, illustrations and prompts, bringing the ungated library to 163. Verified mobile layouts, three internal links, newsletter sources and planner attribution. The [manifest](publication-2026-12-24-shopify-merchant-decisions.json) records the four-URL IndexNow receipt. Indexing remains unconfirmed.
 
 Reviewed 21 scheduled placements across 12 directories. The Tool Directory lists both tools with all campaign parameters intact. Recorded the [verified listings](planning-distribution.md) separately from the other 19 pending entries. No new submissions or outreach.
+
+## December 24, 2026 · Search reviews and wellness guide
+
+[Release #267](https://github.com/dhegstad/AdsX/pull/267) added two project workflows for choosing search improvements and reviewing completed releases. Both run against private reports. The daily and weekly schedules retain their existing timing.
+
+[One revised guide](publication-2026-12-24-wellness-store.json) went live with a worked budget and a corrected US selling checklist. This adds zero new articles to the morning batch of three. Verified the page, editorial illustration, consent and attribution paths, canonical and sitemap. IndexNow acknowledged the one changed URL. Check for recrawl and review once January 21 is final.

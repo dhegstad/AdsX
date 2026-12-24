@@ -502,6 +502,12 @@ The [release](publication-2026-12-23-shopify-merchant-decisions.json) adds a sta
 
 The [three guides](publication-2026-12-24-shopify-merchant-decisions.json) cover naming a store after signup, separating samples from count discrepancies and retrieving a digital POS receipt. The [merchant prompt library](https://www.adsx.com/resources/shopify-merchant-prompt-library) now has 163 prompts. The Tool Directory has listed both planning tools. Skip those two entries on December 31.
 
+## December 24, 2026 · Existing guide reviews
+
+The [wellness launch guide](publication-2026-12-24-wellness-store.json) now walks through one example from sample to checkout. Wait for final search dates through January 21 before reviewing the full window.
+
+Review the [side hustle guide](https://www.adsx.com/blog/shopify-side-hustle-guide) for a five-hour weekly fulfillment example. Check whether the [AI visibility app guide](https://www.adsx.com/blog/shopify-apps-ai-visibility) answers how to verify product mentions before paying for tracking. Recheck current evidence and holds first. Keep the existing URLs and avoid competing versions.
+
 ## Next research queue
 
 1. [Why is a Shopify store still showing a password page after plan selection?](https://help.shopify.com/en/manual/online-store/themes/password-page) Separate private mode, visitor access and checkout readiness. Use an outside shopper test and keep trial pricing in the existing offer guide.
