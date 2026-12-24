@@ -653,3 +653,9 @@ The [release record](publication-2026-12-21-shopify-shell.json) includes the Ind
 ## December 23, 2026 · Shopify staff access, CSV weights and POS notifications
 
 [Release #263](https://github.com/dhegstad/AdsX/pull/263) added three new guides, three original diagrams, three incoming links and three prompts. Verified live mobile layouts, prompt copying, consent and article sources, sponsored links and calculator attribution. Checked comparison calculator rates, voluntary sharing and the embedded example. The [manifest](publication-2026-12-23-shopify-merchant-decisions.json) records the IndexNow receipt for four URLs. Search indexing remains unconfirmed.
+
+## December 24, 2026 · Shopify store names, sample stock and receipts
+
+[Release #265](https://github.com/dhegstad/AdsX/pull/265) published three guides, illustrations and prompts, bringing the ungated library to 163. Verified mobile layouts, three internal links, newsletter sources and planner attribution. The [manifest](publication-2026-12-24-shopify-merchant-decisions.json) records the four-URL IndexNow receipt. Indexing remains unconfirmed.
+
+Reviewed 21 scheduled placements across 12 directories. The Tool Directory lists both tools with all campaign parameters intact. Recorded the [verified listings](planning-distribution.md) separately from the other 19 pending entries. No new submissions or outreach.

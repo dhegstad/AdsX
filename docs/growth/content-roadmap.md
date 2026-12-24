@@ -498,10 +498,14 @@ The [three published guides](publication-2026-12-22-shopify-merchant-decisions.j
 
 The [release](publication-2026-12-23-shopify-merchant-decisions.json) adds a staffing cost decision, a review of supplier weights and two-location POS notifications. The [CSV change guide](https://www.adsx.com/blog/shopify-ai-product-csv-change-review) already covers blank versus omitted fields. The [ungated library](https://www.adsx.com/resources/shopify-merchant-prompt-library) now has 160 prompts.
 
+## December 24, 2026 · Store names, sample stock and receipts
+
+The [three guides](publication-2026-12-24-shopify-merchant-decisions.json) cover naming a store after signup, separating samples from count discrepancies and retrieving a digital POS receipt. The [merchant prompt library](https://www.adsx.com/resources/shopify-merchant-prompt-library) now has 163 prompts. The Tool Directory has listed both planning tools. Skip those two entries on December 31.
+
 ## Next research queue
 
-1. [Can you change your Shopify store name after signing up?](https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-business-settings/) Separate the display name, account identifier and custom domain with a first-store naming checklist. Keep statement descriptors and email authentication in their existing guides.
-2. [How should a Shopify store record units given away as samples?](https://help.shopify.com/en/manual/inventory-and-locations/adjusting-inventory/adjusting-inventory-quantities) Ask AI to reconcile anonymous event notes against units returned and sold. Separate confirmed giveaways from unexplained shortages before choosing an inventory adjustment reason.
-3. [How can a shopper retrieve a digital receipt after a Shopify POS sale?](https://help.shopify.com/en/manual/sell-in-person/shopify-pos/receipt-management/managing-receipts) Trace a missing digital receipt through a Shop match and email or text delivery. Distinguish the POS request from an online buyer confirmation or a staff alert.
+1. [Why is a Shopify store still showing a password page after plan selection?](https://help.shopify.com/en/manual/online-store/themes/password-page) Separate private mode, visitor access and checkout readiness. Use an outside shopper test and keep trial pricing in the existing offer guide.
+2. [Should two products bought together become a bundle?](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/order-reports) Compare product and variant pairs in processed orders. Give an assistant an anonymous basket table and test whether the common pair still earns a margin at a discount.
+3. [Can the next shift recover a saved Shopify POS cart?](https://help.shopify.com/en/manual/sell-in-person/shopify-pos/order-management/manage-recent-carts) Follow a shopper who steps out during checkout. Check POS Pro eligibility and distinguish a saved cart from a completed sale or a stock reservation.
 
-Recheck official support, release overlap and referral and confirmed subscriber evidence before choosing topics. Review the [planning placement ledger](directory-status.json) on each scheduled date and check the separate platform calculator campaign on December 28. Avoid repeat submissions.
+Recheck product availability, existing guides and weekly attribution before selecting the next questions. Review the December 16 comparison calculator placements on December 28 and the remaining [planning listings](directory-status.json) on their own dates. Avoid repeat submissions.
