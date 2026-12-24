@@ -1,0 +1,70 @@
+---
+title: "How to Find a Missing Shopify POS Digital Receipt"
+excerpt: "Help a shopper find the receipt in email, a text or Shop. Look up a register number, check an imported order and decide which message you can resend."
+date: "2026-12-24"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store"]
+tags: ["Shopify POS","Digital receipts","Customer support"]
+image: "/images/editorial/shopify-pos-digital-receipt-missing.png"
+imageAlt: "Email opens View receipt directly. A text leads to the order status page first. A matching Shop account can show the receipt in the app."
+---
+
+A shopper bought a jacket at your Saturday pop-up. On Monday they call the permanent store. They have a text message with an order link, but they can’t find a receipt.
+
+**Ask them to open the order status page from the text and choose View receipt.** A Shopify POS receipt sent by email has a more direct link. If neither message arrived, find the sale and check where it started before offering to send anything again.
+
+## Start with the route the shopper chose
+
+![Email opens View receipt directly. A text leads to the order status page first. A matching Shop account can show the receipt in the app.](/images/editorial/shopify-pos-digital-receipt-missing.png)
+
+*Original AdsX illustration of the three digital paths described in Shopify’s receipt guidance.*
+
+Shopify’s [POS receipt guide](https://help.shopify.com/en/manual/sell-in-person/shopify-pos/receipt-management/managing-receipts) distinguishes the paths a shopper can take.
+
+| What the shopper has | What to ask them to do |
+| --- | --- |
+| A receipt email | Open **View receipt** in the email. Check filtered mail if the expected message is missing. |
+| A text message | Open the link to the order status page, then choose **View receipt** there. |
+| The Shop app | Check the account that uses the same email address they provided at checkout. Matching addresses can put the receipt in Shop automatically. |
+
+Avoid asking the customer to forward a full receipt link, paste a card number into chat or share access to their account. Confirm their identity using your store’s normal procedure before discussing order details or sending another message.
+
+## Find the sale using the number the buyer has
+
+The customer reads out `#2-1048`. The employee remembers an order in the 1700s. Both numbers could refer to the same jacket.
+
+A POS receipt number includes a register prefix and can differ from the order number. Shopify also documents cases where an offline or zero-total POS sale can appear with its register-prefixed number in the Orders list. Keep the prefix intact.
+
+1. Open **Orders** in Shopify POS. Follow [Shopify’s order search instructions](https://help.shopify.com/en/manual/sell-in-person/shopify-pos/order-management/search-orders) and try the complete receipt number. The global search bar is another option.
+2. If the shopper lacks a number, try the item name. Compare the store, approximate time, variant and total. A match on “denim jacket” alone is weak evidence.
+3. Check who can work with the sale. At a POS Pro location, the [Manage orders at all locations permission](https://help.shopify.com/en/manual/your-account/users/roles/permissions/pos-permissions) can limit staff to orders made at the device’s location. Ask an authorized colleague to handle a pop-up order if the permanent store can’t manage it.
+
+For this example, imagine the search returns a $96 indigo jacket sold at the pop-up and a $96 black jacket sold in the main store. Even a matching price and date leave two possibilities. Confirm the variant and location first.
+
+## Why the text option can fail
+
+The shopper might have paid at your counter for an order created elsewhere. Shopify says it can’t send a text receipt for an imported order or an order an app created directly outside checkout or Shopify POS. Collecting payment in POS doesn’t change that origin.
+
+That distinction matters for a retailer taking advance orders through an event app. If the sale came from a direct app import, check whether email is available for that order. Repeatedly entering the same phone number won’t resolve the origin restriction.
+
+For a new in-person sale, staff can use **Email receipt** or **Text** from the successful payment screen where those choices are available. Ask the customer to verify the destination. Never run a second sale to produce another receipt.
+
+## Check what you can resend
+
+If the shopper needs an earlier **order confirmation email**, an authorized admin user can open **Orders**, select the sale and find the actual email in the timeline. Choose **View email** and inspect the message before using [Shopify’s resend option](https://help.shopify.com/en/manual/fulfillment/managing-orders/managing-order-details). Verify the recipient and the selected action, especially if the dialog also offers a copy to staff.
+
+An order confirmation might be useful to the buyer, but it can differ from the receipt they asked for. If the original email is missing from the timeline, don’t promise a resend. Ask a manager to review the available receipt actions for that sale.
+
+## Fix a recurring problem at the counter
+
+If staff repeatedly need to explain missing choices, check [customer receipt selection](https://help.shopify.com/en/manual/sell-in-person/shopify-pos/receipt-management/customer-receipt-selection). Shopify lists an updated POS app, Shopify Payments, a Shopify card reader and a suitable display or a device you can turn toward the buyer. Offering Shop at the counter has additional requirements, including online Shop Pay, a connected customer-facing display and an active Shop user with a saved card.
+
+The digital selection flow can create a customer profile. Treat [marketing permission](/blog/shopify-checkout-email-or-phone-launch) separately from receipt delivery. A request for a transaction record gives staff one job to do.
+
+For a training exercise, use this [missing receipt prompt](/resources/shopify-merchant-prompt-library#shopify-pos-digital-receipt-missing). The example is untested and uses fictional cases.
+
+> Case A has a text linking to order status after a Saturday POS sale. Case B paid in POS for a directly imported order and got a text receipt error. The Monday clerk can manage only main-store orders. Write a lookup sequence and a short customer reply for each case. Separate finding an existing receipt from resending a confirmation. Identify where manager help is needed. Never ask for card details, claim delivery or send a message.
+
+If a buyer was looking for an online purchase all along, follow the [online order email checks](/blog/shopify-order-notification-launch-test) instead.
