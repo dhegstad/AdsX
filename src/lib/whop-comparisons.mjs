@@ -15,4 +15,11 @@ export const whopComparisons = [
   'whop-vs-gumroad',
   'whop-vs-stripe-payment-links',
   'whop-vs-thinkific',
+  'shopify-vs-square-vs-whop-classes',
+  'shopify-starter-vs-whop-social-selling',
+  'etsy-vs-shopify-vs-whop-digital-products',
+  'stripe-paypal-shopify-whop-nz-payment-links',
+  'shopify-subscriptions-vs-whop-memberships',
+  'squarespace-vs-shopify-vs-whop-paid-content',
+  'shopify-teachable-integration-vs-whop',
 ];
