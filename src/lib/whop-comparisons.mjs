@@ -1,6 +1,8 @@
 // Editorial order on the Whop hub is independent of partner tracking.
 export const whopComparisons = [
   'whop-vs-shopify',
+  'whop-vs-shopify-plus',
+  'whop-vs-shopify-membership-cost-breakdown',
   'whop-vs-shopify-checkout',
   'whop-vs-woocommerce',
   'whop-vs-checkout-champ',
