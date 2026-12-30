@@ -1931,5 +1931,41 @@
     "review": "Verify the order, recipient and available action in Shopify. Never put a receipt link, payment details or a real customer address into the prompt.",
     "guide": "/blog/shopify-pos-digital-receipt-missing",
     "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-checkout-tips-vs-pos",
+    "title": "Check for duplicate tip requests at pickup",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional order types, payment channels, balances, reader model and optional tip settings. Omit customer and card details.",
+    "prompt": "Review these fictional pickup tickets [tickets] against our verified payment channels and reader list [settings]. Give each purchase at most one optional tip opportunity. For a paid pickup show no new payment step. Separate any new sale from the original balance. If the payment status or reader is unclear, flag it for review. Give one refund question per channel. Never request card or customer details.",
+    "output": "A channel checklist with a single optional prompt per eligible purchase and a hold for any unverified setup.",
+    "review": "Compare each row with the actual payment status, supported hardware and refund policy before training staff.",
+    "guide": "/blog/shopify-checkout-tips-vs-pos",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-draft-invoice-payment-terms-currency",
+    "title": "Triage a missing draft invoice option",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional record type, store and draft currencies, requested terms, staff access and verified payment status.",
+    "prompt": "For each fictional row [record type, store currency, draft currency, exact payment terms or none, staff access, verified payment status], flag the combination of different currencies and explicit terms on a draft. Treat Due on receipt as a term. Separate access issues, existing orders and unknown fields. Give one check for the seller and one fact to confirm with the buyer. Never change terms, collect money or treat a promise as payment.",
+    "output": "A reason for each hold and the smallest check needed to resolve it, with no changes to the quote.",
+    "review": "Confirm currencies, role, written terms and funds in the original systems. Keep merchant and buyer details private.",
+    "guide": "/blog/shopify-draft-invoice-payment-terms-currency",
+    "status": "Illustrative prompt — not execution-tested"
+  },
+  {
+    "id": "shopify-local-delivery-ready-after-failed-attempt",
+    "title": "Sort local delivery stops after a failed attempt",
+    "category": "Merchant workflows",
+    "tool": "Approved analysis assistant",
+    "inputs": "Fictional stop codes with assigned state, attempt result, package location and receipt evidence. Exclude route and customer details.",
+    "prompt": "Group these fictional stops [rows] into active, first trip, retry review, receipt review or conflict. Use each code once. Put missing or contradictory evidence in conflict even if a driver says delivered. Require a failed attempt and confirmed return for retry review. Give the reason and next human check per row. Reconcile group counts to the input count and flag duplicate codes. Never dispatch, write to Shopify or send a message.",
+    "output": "One disposition per stop, a count check and an explicit review list for inconsistent reports.",
+    "review": "A dispatcher must verify the latest handoff and parcel location. Never use output to send a driver, update an order or contact a customer automatically.",
+    "guide": "/blog/shopify-local-delivery-ready-after-failed-attempt",
+    "status": "Illustrative prompt — not execution-tested"
   }
 ]

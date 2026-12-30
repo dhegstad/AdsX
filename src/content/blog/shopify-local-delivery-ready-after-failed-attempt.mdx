@@ -1,0 +1,68 @@
+---
+title: "Shopify local delivery still says “Ready” after a failed attempt"
+excerpt: "Reconcile six delivery stops before sending a driver back out. Separate failed handoffs from orders in transit and check when Shopify emails the customer."
+date: "2026-12-30"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store"]
+tags: ["Shopify","Local delivery","Fulfillment","AI workflows"]
+image: "/images/editorial/shopify-local-delivery-ready-after-failed-attempt.png"
+imageAlt: "Six ready orders include two in transit, one awaiting dispatch, one failed attempt, one confirmed receipt and one with conflicting records. Only one needs a retry review."
+---
+
+At 4 p.m. six Shopify orders still say **Ready for delivery**. One driver has returned with a parcel. Another is still on the road. A third says the customer already has the order. Which stops belong on the next run?
+
+Start with the parcel that came back. Confirm who has it, why the attempt failed and whether a new attempt has been agreed. Leave the other five off the retry list until you can account for each one.
+
+Shopify’s [local delivery status guide](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/local-delivery-fulfillment) explains the ambiguity. A ready order can be waiting to leave, out with a driver or back from an unsuccessful attempt. Counting the ready rows gives you no reliable measure of missed deliveries.
+
+## Reconcile the last handoff
+
+In Shopify admin, open **Orders** and use the **Local delivery** tab to see unfulfilled and ready orders. Open each order to check delivery instructions. Keep these details inside your approved fulfillment system. Ask the person who last handled the parcel for two facts. Where is it now, and what actually happened at the door?
+
+Here’s a fictional end-of-shift review. Each row has the same Shopify status. The letters are made up for this exercise.
+
+**A.** Driver has the parcel and is en route. Keep on the active run.
+
+**B.** Parcel is on the dispatch shelf, no attempt made. Assign a first trip.
+
+**C.** Driver couldn’t enter the building and returned the parcel to dispatch. Review for another attempt.
+
+**D.** Recipient confirmed receipt and the driver’s record agrees. Verify the right order, then close it.
+
+**E.** Driver is heading to the next stop with the parcel. Keep on the active run.
+
+**F.** Driver reports delivery but the same parcel code appears on the return shelf. Hold and investigate.
+
+![Six ready orders include two in transit, one awaiting dispatch, one failed attempt, one confirmed receipt and one with conflicting records. Only one needs a retry review.](/images/editorial/shopify-local-delivery-ready-after-failed-attempt.png)
+
+*Original AdsX illustration of the six fictional stops grouped by the next action.*
+
+The tally is two active, one awaiting a first trip, one failed attempt, one completed handoff awaiting an update and one conflict. All six are accounted for. Only C belongs in the retry review, and even C needs a workable access plan before dispatch.
+
+## Run the exception at the counter
+
+For **C**, ask the receiving staff member to confirm the returned parcel against the order. Record the failed attempt and remove any duplicate assignment in your dispatch process. An authorized colleague can use the existing customer contact channel to confirm access and an acceptable window. Keep one person responsible for booking the next attempt. Repeating the same trip without resolving access risks a second failed stop.
+
+For **F**, stop both the completion update and the second trip. Have a supervisor check whether a label was reused, a shelf scan was delayed or two parcels were mixed up. Match the physical contents and the latest handoff to the order. If evidence still conflicts, leave it in review with a named owner and a time to check again.
+
+Avoid switching fulfillment locations to tidy the list. Shopify locks the local delivery location after the order is placed. If your business also uses a dispatch app, compare its record with Shopify and identify which system sends customer updates. [Shopify’s setup notes](https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods/local-delivery) flag possible conflicts with third-party shipping apps.
+
+## What changes when you mark D delivered?
+
+After verifying receipt, an authorized staff member can open the order and select **Mark as delivered**. Shopify marks the order fulfilled and sends the customer a delivery confirmation email. Ask the store owner to check the [Orders permissions](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) for staff who need to view and fulfill orders.
+
+This email is easy to confuse with carrier updates. Shopify local delivery doesn’t produce the tracking events used by standard carrier notifications. A driver returning from the route doesn’t by itself trigger the local delivery confirmation. That’s why a customer who already has a parcel might still be waiting for the email.
+
+**Cancel delivery** has a different consequence. It takes a ready delivery back to Unfulfilled. Use it only when you intend to undo that preparation step. A failed attempt by itself gives no reason to cancel the customer’s purchase or start a refund.
+
+## Can AI help sort a longer list?
+
+For six stops, a count on a shared dispatch sheet may be quicker. For a longer handoff, try the following untested [sorting prompt](/resources/shopify-merchant-prompt-library#shopify-local-delivery-ready-after-failed-attempt) on the invented rows above first. Use an approved assistant with synthetic data. Exclude order numbers, names, addresses, door codes, location trails and customer messages.
+
+> Group these fictional stops [rows] into active, first trip, retry review, receipt review or conflict. Use each code once. Put missing or contradictory evidence in conflict even if a driver says delivered. Require a failed attempt and confirmed return for retry review. Give the reason and next human check per row. Reconcile group counts to the input count and flag duplicate codes. Never dispatch, write to Shopify or send a message.
+
+Check for the two errors that matter most. If the output sends A out again or marks F complete, reject the list. Remove the return confirmation from C and try again. C should move to conflict until someone finds the parcel. This is a proposed check, with no claim that a model passed it.
+
+If you can’t find an order because the customer never saw delivery at checkout, use the [local delivery eligibility checks](/blog/shopify-local-delivery-missing-checkout). For a buyer who actually wants to cancel after a failed attempt, review [cancellation and refund decisions](/blog/shopify-cancel-refund-archive-first-orders) separately.
