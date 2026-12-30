@@ -20,6 +20,8 @@ faqs:
     answer: "Slow pages hurt Core Web Vitals and quietly lower conversion rate, which means you pay the same cost per click for fewer sales. Protecting load speed protects your ad ROI. Validated, clean Liquid is less likely to introduce render-blocking or bloated markup that drags speed down."
   - question: "What is the Claude Code security plugin?"
     answer: "On May 26, 2026, Anthropic released a free Claude Code 'security-guidance' plugin that checks file edits against 25 known vulnerability patterns in real time. It saw 157,000-plus downloads in 24 hours. It acts as a guardrail while you edit, flagging risky patterns as they appear."
+intent: "learn"
+topics: ["ai-commerce"]
 ---
 
 If you've ever wanted to tweak your Shopify theme yourself but been scared of breaking your storefront, the tooling just changed in your favor. On April 9, 2026, Shopify open-sourced its AI Toolkit / Dev MCP (it shipped with Winter '26) — a free MCP server that connects AI coding agents like Claude Code to Shopify's docs, GraphQL schemas, and CLI. The killer feature for non-developers: it can validate AI-generated Liquid against live schemas before that code ever touches your store.
@@ -63,11 +65,11 @@ Liquid is forgiving enough to break quietly. AI agents, left to their own traini
 
 Here's how to make a contained theme change without wrecking your store:
 
-1. **Work on a draft theme, never live.** Duplicate your theme first. Every change happens on the copy.
+1. **Work on a draft theme, never live.** [Duplicate your theme](https://help.shopify.com/en/manual/online-store/themes/managing-themes/duplicating-themes) first. Every change happens on the copy.
 2. **Connect Claude Code to the Dev MCP.** Make sure you're on Node 18+. No API key needed for docs and schema.
 3. **Ask for small, specific changes.** "Add a trust-badge row under the add-to-cart button" beats "redesign my product page." Small diffs are easy to validate and easy to undo.
 4. **Always validate.** Have the agent run generated Liquid through `validate_theme_codeblocks` before you apply it.
-5. **Preview, then test speed.** Check the draft visually and run a page-speed check. A change that looks fine but adds half a second of load time is a bad change.
+5. **Preview, then test speed.** Open the [theme preview](https://help.shopify.com/en/manual/online-store/themes/adding-themes) and run a page-speed check. A change that looks fine but adds half a second of load time is a bad change.
 6. **Publish only after preview.** Push the draft live only once it renders and performs.
 
 For build-from-scratch storefront work, the no-code AI builders are often a better fit than hand-editing Liquid — see our [v0 vs Lovable vs Replit vs Manus bakeoff](/blog/shopify-v0-lovable-replit-manus-storefront-bakeoff). Use Claude Code + Dev MCP when you need surgical edits to an existing theme.
@@ -85,6 +87,8 @@ For theme work, treat it as a second guardrail running alongside the Dev MCP's v
 ---
 
 ## Where to Get a Developer Involved
+
+If a sizing tool is the only reason you’re considering a custom storefront, test the same product in a theme first. The [Lovable vs Shopify AI Store Builder comparison](/blog/lovable-vs-shopify-ai-store-builder) includes a shelf-fit example that catches a wrong size and a sold-out variant.
 
 Being honest about limits is the difference between a useful tool and a self-inflicted outage. Bring in a developer when:
 
