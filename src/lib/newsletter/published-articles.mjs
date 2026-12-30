@@ -686,6 +686,8 @@ export const publishedArticleSlugs = new Set([
   "whop-vs-reign",
   "whop-vs-shopify",
   "whop-vs-shopify-checkout",
+  "whop-vs-shopify-membership-cost-breakdown",
+  "whop-vs-shopify-plus",
   "whop-vs-skool",
   "whop-vs-stripe-payment-links",
   "whop-vs-tagada",
