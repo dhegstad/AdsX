@@ -73,6 +73,10 @@ export const articleNewsletterSources = {
   'shopify-inventory-free-samples-ai': 'ai',
   'shopify-pos-digital-receipt-missing': 'support',
 
+  'shopify-checkout-tips-vs-pos': 'launch',
+  'shopify-draft-invoice-payment-terms-currency': 'support',
+  'shopify-local-delivery-ready-after-failed-attempt': 'ai',
+
   // Outcome-led expansion requested November 28.
   'shopify-craft-fair-to-online-store': 'launch',
   'shopify-manual-vs-automatic-payment-capture': 'launch',

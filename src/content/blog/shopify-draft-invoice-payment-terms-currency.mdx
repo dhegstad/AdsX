@@ -1,0 +1,65 @@
+---
+title: "Why Shopify won’t send a draft order invoice with payment terms"
+excerpt: "Check store currency, the draft market and payment terms before changing a quote. Three quotes show when to pause and how to protect the agreed price."
+date: "2026-12-30"
+category: "Guides"
+author: {"name":"AdsX Team","role":"Ecommerce Editorial"}
+intent: "learn"
+topics: ["running-a-store"]
+tags: ["Shopify","Draft orders","Invoicing","Shopify Markets"]
+image: "/images/editorial/shopify-draft-invoice-payment-terms-currency.png"
+imageAlt: "In a USD store, a CAD draft with no terms or a USD draft with Net 30 passes the currency check. A CAD draft with Net 30 blocks the invoice."
+---
+
+If **Send invoice** disappears after you set payment terms on a Shopify draft order, check two currency codes before editing the quote. Shopify blocks the invoice when the draft uses a local currency different from the store currency **and** payment terms are set. A US store quoting in Canadian dollars on Net 30 can hit this restriction even when the buyer’s email, shipping address and prices are correct.
+
+That leaves an awkward question for the person who promised the quote. Can you still honor the price and due date? Work that out before changing a setting the buyer relied on.
+
+## Three quotes that look almost identical
+
+A US stationery shop sells custom notebooks. Its store currency is USD. Three Canadian customers ask for quotes, and the shop has agreed with one of them to bill in US dollars. All three orders are unpaid. These are fictional examples of [Shopify’s invoice rule](https://help.shopify.com/en/manual/fulfillment/managing-orders/create-orders/send-draft).
+
+**A · CAD · Pay at checkout, no terms set.** The currency difference alone doesn’t block an invoice.
+
+**B · USD · Net 30.** Terms alone don’t trigger this restriction.
+
+**C · CAD · Net 30.** The combination blocks the invoice. Pause before collecting.
+
+![In a USD store, a CAD draft with no terms or a USD draft with Net 30 passes the currency check. A CAD draft with Net 30 blocks the invoice.](/images/editorial/shopify-draft-invoice-payment-terms-currency.png)
+
+*Original AdsX illustration isolating two settings on a USD store. Other invoice requirements still apply.*
+
+Net 30 gives the buyer 30 days from the issue date. Shopify also treats **Due on receipt** as a payment term. That matters for quote A. Selecting that option to mean “pay now” would introduce the very setting you were trying to isolate. Read the actual Payment section instead of relying on the sales rep’s shorthand.
+
+## Check the record before asking someone to change it
+
+1. **Locate the order.** In Orders → Drafts, open the saved quote. If it has already become an order with payment pending, work from that order and its payment history. Creating another draft risks leaving two collectible records for one purchase.
+2. **Read the two codes.** Compare the store currency with the one on the draft. A dollar sign alone is ambiguous. With international sales tools, the customer’s shipping address helps determine the market and local prices. Check which market is on the draft, especially if someone added the buyer after pricing the goods.
+3. **Read the terms exactly.** Record any due date and the agreed currency. Check whether the customer accepted those terms or the seller simply used a default.
+4. **Check who can send.** Shopify’s [draft order permissions](https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions) place sending and sharing invoices under Create and edit. Set payment terms and Mark as paid are separate permissions. Have an authorized colleague verify access if the normal invoice action is missing across unrelated drafts.
+
+For a straightforward, eligible draft, go to Payment → Send invoice, review the recipient, products, shipping, currency and total, then send only the agreed version. If a previous link already reached the customer, check for payment before issuing anything again.
+
+## Why switching the market can create a second problem
+
+Suppose the notebook subtotal is US$200. At a fictional conversion rate of 1.35 Canadian dollars per US dollar, the draft shows CA$270 before shipping and tax. A later edit at 1.38 could put that same subtotal at CA$276 in a simple conversion with no market adjustments or rounding. That’s CA$6 more than the customer approved.
+
+[Shopify’s draft order documentation](https://help.shopify.com/en/manual/fulfillment/managing-orders/create-orders/create-draft) explains that creating a draft sets the exchange rate, and editing a saved draft can refresh pricing across the order. Market changes can also affect tax treatment. Capture the agreed total first. Keep the real delivery address and get approval for any revised quote. A [product price lock](/blog/shopify-draft-order-price-locks) answers a different question about catalog prices.
+
+## What to do with quote C
+
+**The buyer needs CAD and the full 30 days.** Preserve the agreement. Ask your payments lead to confirm an authorized collection method and due-date process before promising a Shopify invoice link. Shopify describes credit card collection or recording a payment already received for this case. Manual credit card entry requires verified Shopify Payments. Never request card details by email or paste them into a chat.
+
+**The buyer wants to pay now instead.** Confirm the new arrangement in writing. Have an authorized person review the terms, current pricing, taxes and shipping. Verify that the invoice option is available on the revised unpaid draft and check the final total before sharing it.
+
+**The buyer says they transferred the money.** Match the received funds, order and currency first. A transfer screenshot alone leaves the balance unverified. [Mark as paid](https://help.shopify.com/en/manual/fulfillment/managing-orders/create-orders/get-paid) records an existing payment and can disable the invoice checkout link. Leave the balance open until you can reconcile it.
+
+If the buyer already has a working link but can’t apply a code, follow the [invoice discount checks](/blog/shopify-draft-order-invoice-discount-codes). If stock ran out before checkout, review [draft order reservations](/blog/shopify-draft-order-inventory-reservations).
+
+## A quick check for the next quote
+
+Try this untested [invoice review prompt](/resources/shopify-merchant-prompt-library#shopify-draft-invoice-payment-terms-currency) with invented records only.
+
+> For each fictional row [record type, store currency, draft currency, exact payment terms or none, staff access, verified payment status], flag the combination of different currencies and explicit terms on a draft. Treat Due on receipt as a term. Separate access issues, existing orders and unknown fields. Give one check for the seller and one fact to confirm with the buyer. Never change terms, collect money or treat a promise as payment.
+
+A useful answer must distinguish A from C and flag a missing currency for review. If it tells you to mark an unpaid quote paid, discard it.
